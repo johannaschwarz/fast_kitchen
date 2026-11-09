@@ -1182,41 +1182,27 @@ body:has(.arcane) {
   }
 }
 
-/* Local experiment: dark wood top bars, no ornamental corner brackets */
+/* Local experiment: real CC0 wood texture on the top bars */
 
 .arcane {
   --arc-wood-deep: #2a170d;
   --arc-wood-mid: #5b351d;
-  --arc-wood-light: #8a5a2f;
-  --arc-wood-grain: rgba(0, 0, 0, 0.22);
-  --arc-wood-highlight: rgba(255, 220, 160, 0.08);
 }
 
 :root[data-theme="dark"] .arcane {
   --arc-wood-deep: #170d07;
   --arc-wood-mid: #332014;
-  --arc-wood-light: #4d2e1a;
-  --arc-wood-grain: rgba(0, 0, 0, 0.3);
-  --arc-wood-highlight: rgba(255, 220, 160, 0.06);
 }
 
 .arcane header {
-  background:
-    radial-gradient(ellipse at 18% 50%, rgba(0, 0, 0, 0.22), transparent 32%),
-    radial-gradient(ellipse at 74% 38%, rgba(255, 220, 160, 0.08), transparent 26%),
-    repeating-linear-gradient(
-      90deg,
-      var(--arc-wood-grain) 0 1px,
-      transparent 1px 9px,
-      var(--arc-wood-highlight) 9px 10px,
-      transparent 10px 20px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.06) 0 1px,
-      transparent 1px 4px
-    ),
-    linear-gradient(135deg, var(--arc-wood-deep), var(--arc-wood-mid) 50%, var(--arc-wood-light));
+  background-color: var(--arc-wood-deep);
+  background-image:
+    linear-gradient(180deg, rgba(12, 7, 3, 0.48), rgba(8, 5, 2, 0.66)),
+    radial-gradient(ellipse at 72% 22%, rgba(255, 220, 160, 0.12), transparent 38%),
+    url('/textures/wood-planks.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-color: var(--arc-gold-soft);
   box-shadow:
     0 20px 60px var(--arc-shadow),
@@ -1234,16 +1220,14 @@ body:has(.arcane) {
 }
 
 .arcane .filters {
-  background:
-    radial-gradient(ellipse at 15% 50%, rgba(0, 0, 0, 0.18), transparent 35%),
-    repeating-linear-gradient(
-      90deg,
-      var(--arc-wood-grain) 0 1px,
-      transparent 1px 10px,
-      var(--arc-wood-highlight) 10px 11px,
-      transparent 11px 21px
-    ),
-    linear-gradient(135deg, var(--arc-wood-deep), var(--arc-wood-mid));
+  background-color: var(--arc-wood-mid);
+  background-image:
+    linear-gradient(180deg, rgba(12, 7, 3, 0.38), rgba(8, 5, 2, 0.54)),
+    radial-gradient(ellipse at 18% 30%, rgba(255, 220, 160, 0.1), transparent 40%),
+    url('/textures/wood-planks.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-color: var(--arc-gold-soft);
   box-shadow:
     0 12px 40px var(--arc-shadow),
@@ -1256,16 +1240,14 @@ body:has(.arcane) {
   padding: 10px 14px;
   border: 1px solid var(--arc-gold-soft);
   border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 80% 50%, rgba(0, 0, 0, 0.16), transparent 38%),
-    repeating-linear-gradient(
-      90deg,
-      var(--arc-wood-grain) 0 1px,
-      transparent 1px 10px,
-      var(--arc-wood-highlight) 10px 11px,
-      transparent 11px 21px
-    ),
-    linear-gradient(135deg, var(--arc-wood-deep), var(--arc-wood-mid));
+  background-color: var(--arc-wood-mid);
+  background-image:
+    linear-gradient(180deg, rgba(12, 7, 3, 0.42), rgba(8, 5, 2, 0.58)),
+    radial-gradient(ellipse at 80% 50%, rgba(255, 220, 160, 0.08), transparent 42%),
+    url('/textures/wood-planks.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   box-shadow:
     0 12px 40px var(--arc-shadow),
     inset 0 1px 0 rgba(255, 220, 160, 0.12);
