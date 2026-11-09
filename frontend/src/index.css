@@ -1225,3 +1225,44 @@ body:has(.arcane) {
     padding: 12px;
   }
 }
+
+/* Local experiment: solid grainy background, header aligned to content width */
+
+.arcane {
+  background: var(--arc-bg);
+}
+
+:root[data-theme="dark"] .arcane {
+  background: var(--arc-bg);
+}
+
+.arcane::before {
+  display: none;
+}
+
+.arcane::after {
+  opacity: 0.07;
+}
+
+:root[data-theme="dark"] .arcane::after {
+  opacity: 0.09;
+}
+
+.arcane header {
+  width: min(1336px, calc(100% - 64px));
+  margin: 10px auto 0;
+}
+
+@media screen and (max-width: 1200px) {
+  .arcane header {
+    width: calc(100% - 64px);
+    margin: 10px auto 0;
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .arcane header {
+    width: calc(100% - 36px);
+  }
+}
