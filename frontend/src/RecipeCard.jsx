@@ -24,12 +24,16 @@ function RecipeCard({ recipe }) {
                 )}
             </div>
 
-            <h3>{recipe.title}</h3>
-            <span className="creator">{recipe.creator ? <>von {recipe.creator}</> : "Ein unbekannter Koch"}</span>
-            <p className="rating">{recipe.rating}</p>
-            {recipe.categories.map((label, index) => (
-                <span key={index} className="label">{label}</span>
-            ))}
+            <div className="recipe-card-body">
+                <h3>{recipe.title}</h3>
+                <span className="creator">{recipe.creator ? <>von {recipe.creator}</> : "Ein unbekannter Koch"}</span>
+                <p className="rating">{recipe.rating}</p>
+                <div className="recipe-card-tags">
+                    {recipe.categories.map((label, index) => (
+                        <span key={index} className="label">{label}</span>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 }

@@ -965,3 +965,239 @@ body:has(.arcane) {
     padding: 24px;
   }
 }
+
+/* ── Arcane HUD refinements (local experiment) ── */
+
+.arcane {
+  --arc-gold: #a8791f;
+  --arc-gold-soft: rgba(168, 121, 31, 0.32);
+}
+
+:root[data-theme="dark"] .arcane {
+  --arc-gold: #e8c46a;
+  --arc-gold-soft: rgba(232, 196, 106, 0.3);
+}
+
+.arcane h1,
+.arcane h2,
+.arcane h3,
+.arcane h4 {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.arcane h1,
+.arcane h2 {
+  text-shadow: 0 0 32px var(--arc-glow);
+}
+
+.arcane header {
+  border-color: var(--arc-gold-soft);
+}
+
+.arcane header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: min(180px, 34%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--arc-gold), transparent);
+  box-shadow: 0 0 14px var(--arc-gold);
+  pointer-events: none;
+}
+
+.arcane #logo img {
+  filter: drop-shadow(0 0 20px var(--arc-gold-soft));
+}
+
+.arcane #login button,
+.arcane #create-recipe button {
+  border: 1px solid transparent;
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background:
+    linear-gradient(var(--arc-surface-strong), var(--arc-surface-strong)) padding-box,
+    linear-gradient(135deg, var(--arc-gold), var(--arc-gold-soft)) border-box;
+  color: var(--arc-gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.arcane #login button:hover,
+.arcane #create-recipe button:hover {
+  background:
+    linear-gradient(var(--arc-gold), var(--arc-gold)) padding-box,
+    linear-gradient(135deg, var(--arc-gold), var(--arc-accent)) border-box;
+  color: var(--arc-bg);
+  box-shadow: 0 0 28px var(--arc-gold-soft);
+}
+
+.arcane .btn {
+  border: 1px solid transparent;
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  background:
+    linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2)) padding-box,
+    linear-gradient(135deg, var(--arc-gold), transparent) border-box;
+  color: #04110b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.arcane .btn:hover {
+  background:
+    linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2)) padding-box,
+    linear-gradient(135deg, var(--arc-gold), transparent) border-box;
+}
+
+.arcane .filters {
+  padding: 10px;
+  border-radius: 18px;
+  border-color: var(--arc-gold-soft);
+}
+
+.arcane .filter-chip {
+  border: 1px solid transparent;
+  border-radius: 0;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  background:
+    linear-gradient(var(--arc-surface), var(--arc-surface)) padding-box,
+    linear-gradient(135deg, var(--arc-gold-soft), transparent 70%) border-box;
+  color: var(--arc-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.arcane .filter-chip.active,
+:root:not([data-theme="dark"]) .arcane .filter-chip.active {
+  background: var(--arc-accent);
+  color: var(--arc-bg);
+  border-color: transparent;
+  box-shadow: 0 0 24px var(--arc-glow);
+}
+
+.arcane .card,
+.arcane .imageCard,
+.arcane .recipe-card {
+  box-shadow:
+    0 20px 60px var(--arc-shadow),
+    inset 0 0 0 1px var(--arc-gold-soft);
+}
+
+.arcane .recipe-card::before,
+.arcane .card::before,
+.arcane .imageCard:not(.recipeStepContent)::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--arc-gold), var(--arc-gold)) left top / 18px 1px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) left top / 1px 18px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) right top / 18px 1px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) right top / 1px 18px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) left bottom / 18px 1px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) left bottom / 1px 18px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) right bottom / 18px 1px no-repeat,
+    linear-gradient(var(--arc-gold), var(--arc-gold)) right bottom / 1px 18px no-repeat;
+  opacity: 0.6;
+}
+
+.arcane .recipe-card {
+  padding: 0;
+  min-height: 440px;
+}
+
+.arcane .recipe-card .image-container {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+}
+
+.arcane .recipe-card img,
+.arcane .recipe-card .missingImage {
+  height: 100%;
+  min-height: 440px;
+  border-radius: 0;
+}
+
+.arcane .recipe-card .recipe-card-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 120px 20px 20px;
+  background: linear-gradient(180deg, transparent, rgba(4, 11, 8, 0.84) 55%, rgba(4, 11, 8, 0.97));
+}
+
+.arcane .recipe-card h3 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 1.55rem;
+}
+
+.arcane .recipe-card .creator,
+.arcane .recipe-card .time {
+  margin: 0 0 6px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.arcane .recipe-card .rating {
+  margin: 0 0 10px;
+}
+
+.arcane .recipe-card .recipe-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.arcane .recipe-card .label {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.arcane .recipe-card:hover .recipe-card-body {
+  background: linear-gradient(180deg, transparent, rgba(4, 11, 8, 0.78) 50%, rgba(4, 11, 8, 0.96));
+}
+
+.arcane .imageCard:not(.recipeStepContent) > .image-carousel {
+  position: relative;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+}
+
+.arcane .imageCard:not(.recipeStepContent) > .image-carousel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--arc-surface));
+}
+
+@media screen and (max-width: 800px) {
+  .arcane .recipe-card {
+    min-height: 380px;
+  }
+
+  .arcane .recipe-card img,
+  .arcane .recipe-card .missingImage {
+    min-height: 380px;
+  }
+
+  .arcane .recipe-card .recipe-card-body {
+    padding: 90px 16px 16px;
+  }
+}
