@@ -105,7 +105,7 @@ const GateLayout = () => {
 
   if (gateChecking) {
     return (
-      <div className="main">
+      <div className="main arcane">
         <div className="content" style={{ display: 'flex', justifyContent: 'center' }}>
           <CircularProgress />
         </div>

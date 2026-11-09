@@ -4,9 +4,9 @@ import Header from './Header.jsx';
 
 function PrivacyPolicy() {
     return (
-        <div className="main">
+        <div className="main arcane">
             <Header showSearch={false} />
-            <div className='content'>
+            <div className='content arcane-prose'>
                 <h1>Datenschutzerklärung</h1>
 
                 <h2>1. Verantwortlicher</h2>

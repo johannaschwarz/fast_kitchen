@@ -4,9 +4,9 @@ import Header from './Header.jsx';
 
 function LegalNotice() {
     return (
-        <div className="main">
+        <div className="main arcane">
             <Header showSearch={false} />
-            <div className='content'>
+            <div className='content arcane-prose'>
                 <h1>Impressum</h1>
 
                 <h2>Angaben gemäß § 5 DDG</h2>

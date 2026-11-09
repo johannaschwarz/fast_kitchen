@@ -487,7 +487,7 @@ function RecipePage() {
     }, [recipeId]);
 
     return (
-        <div className="recipePage main">
+        <div className="recipePage main arcane">
             <Header />
             <div className='content'>
                 <Recipe recipe={recipe} />
