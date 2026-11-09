@@ -1093,26 +1093,6 @@ body:has(.arcane) {
     inset 0 0 0 1px var(--arc-gold-soft);
 }
 
-.arcane .recipe-card::before,
-.arcane .card::before,
-.arcane .imageCard:not(.recipeStepContent)::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--arc-gold), var(--arc-gold)) left top / 18px 1px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) left top / 1px 18px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) right top / 18px 1px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) right top / 1px 18px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) left bottom / 18px 1px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) left bottom / 1px 18px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) right bottom / 18px 1px no-repeat,
-    linear-gradient(var(--arc-gold), var(--arc-gold)) right bottom / 1px 18px no-repeat;
-  opacity: 0.6;
-}
-
 .arcane .recipe-card {
   padding: 0;
   min-height: 440px;
@@ -1200,4 +1180,93 @@ body:has(.arcane) {
   .arcane .recipe-card .recipe-card-body {
     padding: 90px 16px 16px;
   }
+}
+
+/* Local experiment: dark wood top bars, no ornamental corner brackets */
+
+.arcane {
+  --arc-wood-deep: #2a170d;
+  --arc-wood-mid: #5b351d;
+  --arc-wood-light: #8a5a2f;
+  --arc-wood-grain: rgba(0, 0, 0, 0.22);
+  --arc-wood-highlight: rgba(255, 220, 160, 0.08);
+}
+
+:root[data-theme="dark"] .arcane {
+  --arc-wood-deep: #170d07;
+  --arc-wood-mid: #332014;
+  --arc-wood-light: #4d2e1a;
+  --arc-wood-grain: rgba(0, 0, 0, 0.3);
+  --arc-wood-highlight: rgba(255, 220, 160, 0.06);
+}
+
+.arcane header {
+  background:
+    radial-gradient(ellipse at 18% 50%, rgba(0, 0, 0, 0.22), transparent 32%),
+    radial-gradient(ellipse at 74% 38%, rgba(255, 220, 160, 0.08), transparent 26%),
+    repeating-linear-gradient(
+      90deg,
+      var(--arc-wood-grain) 0 1px,
+      transparent 1px 9px,
+      var(--arc-wood-highlight) 9px 10px,
+      transparent 10px 20px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.06) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(135deg, var(--arc-wood-deep), var(--arc-wood-mid) 50%, var(--arc-wood-light));
+  border-color: var(--arc-gold-soft);
+  box-shadow:
+    0 20px 60px var(--arc-shadow),
+    inset 0 1px 0 rgba(255, 220, 160, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+}
+
+.arcane .theme-toggle {
+  color: #f6e8cf;
+}
+
+.arcane .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.arcane .filters {
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(0, 0, 0, 0.18), transparent 35%),
+    repeating-linear-gradient(
+      90deg,
+      var(--arc-wood-grain) 0 1px,
+      transparent 1px 10px,
+      var(--arc-wood-highlight) 10px 11px,
+      transparent 11px 21px
+    ),
+    linear-gradient(135deg, var(--arc-wood-deep), var(--arc-wood-mid));
+  border-color: var(--arc-gold-soft);
+  box-shadow:
+    0 12px 40px var(--arc-shadow),
+    inset 0 1px 0 rgba(255, 220, 160, 0.12);
+}
+
+.arcane .sort-controls {
+  width: fit-content;
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 1px solid var(--arc-gold-soft);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(0, 0, 0, 0.16), transparent 38%),
+    repeating-linear-gradient(
+      90deg,
+      var(--arc-wood-grain) 0 1px,
+      transparent 1px 10px,
+      var(--arc-wood-highlight) 10px 11px,
+      transparent 11px 21px
+    ),
+    linear-gradient(135deg, var(--arc-wood-deep), var(--arc-wood-mid));
+  box-shadow:
+    0 12px 40px var(--arc-shadow),
+    inset 0 1px 0 rgba(255, 220, 160, 0.12);
 }
