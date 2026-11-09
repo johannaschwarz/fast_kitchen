@@ -61,6 +61,7 @@ function Header({ searchInput = '', setSearchInput, showSearch = true }) {
                 <Link to="/"><img src="/logo_text.png" alt="FlotteKüche" /></Link>
             </div>
             {showSearch && setSearchInput === undefined && <Autocomplete
+                size="small"
                 className='search-bar'
                 options={results}
                 getOptionLabel={(option) =>
@@ -103,6 +104,7 @@ function Header({ searchInput = '', setSearchInput, showSearch = true }) {
                 }} />} />
             }
             {showSearch && setSearchInput !== undefined && <TextField
+                size="small"
                 className='search-bar'
                 value={searchInput}
                 placeholder="Rezepte suchen"

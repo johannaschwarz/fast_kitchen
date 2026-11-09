@@ -1182,73 +1182,46 @@ body:has(.arcane) {
   }
 }
 
-/* Local experiment: real CC0 wood texture on the top bars */
-
-.arcane {
-  --arc-wood-deep: #2a170d;
-  --arc-wood-mid: #5b351d;
-}
-
-:root[data-theme="dark"] .arcane {
-  --arc-wood-deep: #170d07;
-  --arc-wood-mid: #332014;
-}
+/* Local experiment: slim top bar */
 
 .arcane header {
-  background-color: var(--arc-wood-deep);
-  background-image:
-    linear-gradient(180deg, rgba(12, 7, 3, 0.48), rgba(8, 5, 2, 0.66)),
-    radial-gradient(ellipse at 72% 22%, rgba(255, 220, 160, 0.12), transparent 38%),
-    url('/textures/wood-planks.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-color: var(--arc-gold-soft);
-  box-shadow:
-    0 20px 60px var(--arc-shadow),
-    inset 0 1px 0 rgba(255, 220, 160, 0.16),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-  backdrop-filter: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.arcane #logo img {
+  height: 44px;
 }
 
 .arcane .theme-toggle {
-  color: #f6e8cf;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
 }
 
-.arcane .theme-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.14);
+.arcane .theme-toggle svg {
+  width: 18px;
+  height: 18px;
 }
 
-.arcane .filters {
-  background-color: var(--arc-wood-mid);
-  background-image:
-    linear-gradient(180deg, rgba(12, 7, 3, 0.38), rgba(8, 5, 2, 0.54)),
-    radial-gradient(ellipse at 18% 30%, rgba(255, 220, 160, 0.1), transparent 40%),
-    url('/textures/wood-planks.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-color: var(--arc-gold-soft);
-  box-shadow:
-    0 12px 40px var(--arc-shadow),
-    inset 0 1px 0 rgba(255, 220, 160, 0.12);
+.arcane #login button,
+.arcane #create-recipe button {
+  padding: 0.48rem 0.9rem;
+  font-size: 0.66rem;
 }
 
-.arcane .sort-controls {
-  width: fit-content;
-  margin-left: auto;
-  padding: 10px 14px;
-  border: 1px solid var(--arc-gold-soft);
-  border-radius: 16px;
-  background-color: var(--arc-wood-mid);
-  background-image:
-    linear-gradient(180deg, rgba(12, 7, 3, 0.42), rgba(8, 5, 2, 0.58)),
-    radial-gradient(ellipse at 80% 50%, rgba(255, 220, 160, 0.08), transparent 42%),
-    url('/textures/wood-planks.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow:
-    0 12px 40px var(--arc-shadow),
-    inset 0 1px 0 rgba(255, 220, 160, 0.12);
+.arcane .search-bar .MuiOutlinedInput-root {
+  min-height: 40px;
+}
+
+.arcane .search-bar .MuiInputBase-input {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-size: 0.85rem;
+}
+
+@media screen and (max-width: 1200px) {
+  .arcane header {
+    padding: 12px;
+  }
 }
