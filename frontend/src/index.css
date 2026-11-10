@@ -2512,3 +2512,26 @@ body:has(.arcane) {
   line-height: 1;
   text-transform: uppercase;
 }
+
+/* Local experiment: recipe hero tags match gallery label pills */
+
+.arcane .recipeHeroMeta > span {
+  padding: 5px 10px;
+  border: 1px solid rgba(114, 217, 154, 0.2);
+  border-radius: 999px;
+  background: rgba(114, 217, 154, 0.12);
+  color: var(--arc-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .arcane .recipeHeroMeta > span {
+  border-color: rgba(126, 240, 166, 0.18);
+  background: rgba(126, 240, 166, 0.1);
+}
+
+.arcane .recipeMetaCategory {
+  color: var(--arc-accent);
+}
