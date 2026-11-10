@@ -275,33 +275,42 @@ function RecipeContent({ recipe }) {
 
     return (
         <div>
-            <div className='imageCard'>
-                {galleryImages.length > 0 &&
-                    <ImageCarousel>
-                        {galleryImages.map((image, index) =>
-                            <img key={index} className="carousel-image" src={gateImageUrl(API_BASE + "image/" + image)} alt={recipe.title} />
-                        )}
-                    </ImageCarousel>
-                }
-                <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <div className='recipeHero'>
+                <div className="recipeHeroMedia">
+                    {galleryImages.length > 0 ? (
+                        <ImageCarousel>
+                            {galleryImages.map((image, index) =>
+                                <img key={index} className="carousel-image" src={gateImageUrl(API_BASE + "image/" + image)} alt={recipe.title} />
+                            )}
+                        </ImageCarousel>
+                    ) : (
+                        <div className="recipeHeroPlaceholder">Kein Bild vorhanden</div>
+                    )}
+                </div>
+                <div className="recipeHeroInfo">
+                    <div className="recipeHeroTopline">
+                        <span className="recipeHeroEyebrow">
+                            {recipe.creator_name ? `Rezept von ${recipe.creator_name}` : 'Rezept'}
+                        </span>
+                        {
+                            (isAdmin || parseInt(user) === recipe.creator_id) &&
+                            <Stack className="recipeHeroActions" direction="row" alignItems="center" gap={1}>
+                                <IconButton component={Link} to={"/edit/" + recipe.id_} aria-label="Rezept bearbeiten">
+                                    <EditIcon />
+                                </IconButton>
+                                <DeleteAlertDialog recipe_id={recipe.id_} token={token} />
+                            </Stack>
+                        }
+                    </div>
                     <h2>{recipe.title}</h2>
-                    {
-                        (isAdmin || parseInt(user) === recipe.creator_id) &&
-                        <Stack direction="row" alignItems="center" gap={1}>
-                            <IconButton component={Link} to={"/edit/" + recipe.id_} aria-label="Rezept bearbeiten">
-                                <EditIcon />
-                            </IconButton>
-                            <DeleteAlertDialog recipe_id={recipe.id_} token={token} />
-                        </Stack>
-                    }
-                </Stack>
-                <Stack direction="row" alignItems="center" gap={1}>
-                    <Chip className='recipeLabel' icon={<TimerOutlinedIcon sx={{ fontSize: 15 }} />} label={recipe.cooking_time + " min"} />
-                    {recipe.categories.map((category, index) => (
-                        <Chip key={index} className='recipeLabel' label={category} />
-                    ))}
-                </Stack>
-                <p className='recipeDescription'>{recipe.description}</p>
+                    <div className="recipeHeroMeta">
+                        <Chip className='recipeLabel' icon={<TimerOutlinedIcon sx={{ fontSize: 15 }} />} label={recipe.cooking_time + " min"} />
+                        {recipe.categories.map((category, index) => (
+                            <Chip key={index} className='recipeLabel' label={category} />
+                        ))}
+                    </div>
+                    {recipe.description && <p className='recipeDescription'>{recipe.description}</p>}
+                </div>
             </div>
             <div className='card'>
                 <h2>Zutaten:</h2>

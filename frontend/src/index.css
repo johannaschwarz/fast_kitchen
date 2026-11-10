@@ -1392,3 +1392,201 @@ body:has(.arcane) {
 :root[data-theme="dark"] .arcane .recipeLabel {
   border-color: var(--arc-accent-soft);
 }
+
+/* Local experiment: compact recipe hero and step rail */
+
+.arcane .recipeHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  min-height: 420px;
+  margin-bottom: 26px;
+  overflow: hidden;
+  background: var(--arc-surface);
+  border: 1px solid var(--arc-line);
+  border-radius: 32px;
+  box-shadow: 0 24px 80px var(--arc-shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.arcane .recipeHeroMedia {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--arc-surface-strong), var(--arc-line));
+}
+
+.arcane .recipeHeroMedia .image-carousel,
+.arcane .recipeHeroMedia .image-carousel-viewport,
+.arcane .recipeHeroMedia .image-carousel-track,
+.arcane .recipeHeroMedia .image-carousel-slide {
+  height: 100%;
+}
+
+.arcane .recipeHeroMedia .image-carousel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.arcane .recipeHeroMedia .carousel-image {
+  height: 100%;
+  min-height: 420px;
+  border-radius: 0;
+}
+
+.arcane .recipeHeroMedia .image-carousel-dots {
+  bottom: 14px;
+}
+
+.arcane .recipeHeroInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.arcane .recipeHeroTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arcane .recipeHeroEyebrow {
+  color: var(--arc-accent);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.arcane .recipeHeroInfo h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.arcane .recipeHeroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arcane .recipeHero .recipeLabel {
+  background: rgba(114, 217, 154, 0.12) !important;
+  border: 1px solid var(--arc-accent-soft);
+  color: var(--arc-accent) !important;
+  box-shadow: none;
+}
+
+.arcane .recipeHero .recipeLabel svg {
+  color: var(--arc-accent) !important;
+}
+
+:root[data-theme="dark"] .arcane .recipeHero .recipeLabel {
+  background: rgba(126, 240, 166, 0.1) !important;
+}
+
+.arcane .recipeHero .recipeDescription {
+  margin: 0;
+  padding: 0;
+  max-width: 58ch;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--arc-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.arcane .recipeHeroActions {
+  flex-shrink: 0;
+}
+
+.arcane .recipeHeroPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 420px;
+  color: var(--arc-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Compact numbered step rail */
+
+.arcane .recipeSteps {
+  margin-top: 26px;
+}
+
+.arcane .recipeStep {
+  position: relative;
+  isolation: isolate;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+
+.arcane .recipeStep:last-child {
+  padding-bottom: 0;
+}
+
+.arcane .stepCounter {
+  flex: 0 0 30px;
+  width: 30px;
+}
+
+.arcane .stepCounterCircle {
+  width: 30px;
+  height: 30px;
+  margin-right: 0;
+  border-width: 2px;
+  line-height: 26px;
+  font-size: 0.8rem;
+}
+
+.arcane .recipeStep:not(:first-child) .stepCounterTopLine,
+.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
+  left: 14px;
+  width: 2px;
+}
+
+.arcane .recipeStepContent {
+  margin: 0;
+  padding: 16px 18px;
+}
+
+.arcane .recipeStep .carousel-image {
+  width: 100%;
+  height: clamp(180px, 26vw, 300px);
+  border-radius: 14px;
+}
+
+@media screen and (max-width: 900px) {
+  .arcane .recipeHero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .arcane .recipeHeroMedia {
+    min-height: 280px;
+  }
+
+  .arcane .recipeHeroMedia .carousel-image {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .arcane .recipeHeroPlaceholder {
+    min-height: 280px;
+  }
+
+  .arcane .recipeHeroInfo {
+    padding: 24px;
+  }
+}
