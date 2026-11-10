@@ -1,6 +1,6 @@
 // Filters.js
 import React, { useEffect, useState } from 'react';
-import { ArrowDownward, ArrowUpward } from '@mui/icons-material';
+import { ArrowDownward, ArrowUpward, KeyboardArrowDown } from '@mui/icons-material';
 import { ToggleButton } from '@mui/material';
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
@@ -69,9 +69,11 @@ function Filters({
                         value={sortByOption}
                         onChange={handleSortByChange}
                         aria-label="Sortierung"
+                        IconComponent={() => null}
                         renderValue={(value) => (
                             <span className="sort-value">
                                 {SORT_LABELS[value] ?? value}
+                                <KeyboardArrowDown className="sort-chevron" />
                             </span>
                         )}
                         MenuProps={{ classes: { paper: 'sort-menu-paper' } }}

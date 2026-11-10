@@ -2830,3 +2830,23 @@ body:has(.arcane) {
 .arcane .sort-select .MuiSelect-select {
   padding-right: 60px;
 }
+
+/* Local experiment: chevron is part of the select content */
+
+.arcane .sort-value {
+  gap: 14px;
+}
+
+.arcane .sort-chevron {
+  flex-shrink: 0;
+  color: var(--arc-accent);
+  font-size: 18px;
+}
+
+.arcane .sort-select .MuiSelect-select {
+  padding: 0 14px;
+}
+
+.arcane .sort-select .MuiSelect-icon {
+  display: none;
+}
