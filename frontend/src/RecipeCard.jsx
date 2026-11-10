@@ -6,7 +6,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
 function RecipeCard({ recipe }) {
     return (
-        <div className="recipe-card">
+        <div className={`recipe-card${recipe.cover_image === null ? ' recipe-card-placeholder' : ''}`}>
             <div className="image-container">
                 {recipe.cover_image !== null ? (
                     <img src={gateImageUrl(API_BASE + "image/" + recipe.cover_image)} alt={recipe.title} />
