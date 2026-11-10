@@ -2460,3 +2460,22 @@ body:has(.arcane) {
   box-shadow: none;
   padding: 0 0 16px;
 }
+
+/* Local experiment: restore ingredient box and solid step counters */
+
+.arcane .recipeBody > .card {
+  background: var(--arc-surface);
+  border: 1px solid var(--arc-line);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 20px 60px var(--arc-shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.arcane .recipeBody .stepCounterCircle {
+  background: var(--arc-bg);
+  border-color: var(--arc-line);
+  color: var(--arc-accent);
+  line-height: 28px;
+  box-shadow: none;
+}
