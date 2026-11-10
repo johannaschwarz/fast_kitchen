@@ -2607,3 +2607,17 @@ body:has(.arcane) {
     padding: 12px;
   }
 }
+
+/* Local experiment: blurred guardian backdrop for no-image cards */
+
+.arcane .recipe-card .missingImage::after {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/le-grand-gardien.png') center 28% / cover no-repeat;
+  filter: blur(34px) saturate(0.85);
+  opacity: 0.38;
+  transform: scale(1.08);
+}
