@@ -2489,3 +2489,26 @@ body:has(.arcane) {
   backdrop-filter: none;
   box-shadow: none;
 }
+
+/* Local experiment: align and size the portions label */
+
+.arcane .recipeBody .portions-amount-and-label {
+  align-items: center;
+}
+
+.arcane .recipeBody .portions-label-container {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.arcane .recipeBody .portions-label {
+  display: inline-flex;
+  align-items: center;
+  color: var(--arc-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
