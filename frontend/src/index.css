@@ -1758,3 +1758,212 @@ body:has(.arcane) {
     top: auto;
   }
 }
+
+/* Local experiment: recipe page dark HUD panels */
+
+.arcane.recipePage {
+  --recipe-surface: rgba(8, 31, 22, 0.78);
+  --recipe-surface-strong: rgba(10, 39, 28, 0.92);
+  --recipe-border: rgba(126, 240, 166, 0.18);
+  --recipe-text: #e8f6ec;
+  --recipe-muted: #9fc0ac;
+}
+
+:root[data-theme="dark"] .arcane.recipePage {
+  --recipe-surface: rgba(6, 22, 16, 0.86);
+  --recipe-surface-strong: rgba(10, 30, 21, 0.94);
+  --recipe-border: rgba(126, 240, 166, 0.16);
+  --recipe-text: #e8f6ec;
+  --recipe-muted: #8fae9f;
+}
+
+.arcane .recipeHero {
+  background: var(--recipe-surface);
+  border-color: var(--recipe-border);
+  box-shadow:
+    0 24px 80px var(--arc-shadow),
+    0 0 50px var(--arc-glow);
+}
+
+.arcane .recipeHeroMedia {
+  background: linear-gradient(135deg, var(--recipe-surface-strong), var(--recipe-surface));
+}
+
+.arcane .recipeHeroInfo {
+  color: var(--recipe-text);
+}
+
+.arcane .recipeHeroInfo h2 {
+  color: var(--recipe-text);
+}
+
+.arcane .recipeHero .recipeDescription {
+  color: var(--recipe-muted);
+}
+
+.arcane .recipeHeroActions .MuiIconButton-root {
+  color: var(--recipe-muted);
+}
+
+.arcane .recipeHeroActions .MuiIconButton-root:hover {
+  color: var(--arc-accent);
+  background: rgba(126, 240, 166, 0.1);
+}
+
+.arcane .recipeBody > .card {
+  background: var(--recipe-surface);
+  border-color: var(--recipe-border);
+  color: var(--recipe-text);
+  box-shadow:
+    0 20px 60px var(--arc-shadow),
+    0 0 40px var(--arc-glow);
+}
+
+.arcane .recipeBody > .card > h2,
+.arcane .recipeBody .recipeSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--recipe-text);
+}
+
+.arcane .recipeBody > .card > h2::after,
+.arcane .recipeBody .recipeSectionTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--arc-accent-soft), transparent);
+}
+
+.arcane .recipeSectionCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--arc-accent);
+  color: #04110b;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.arcane .recipeBody .portions-row {
+  padding: 10px 12px;
+  border: 1px solid var(--recipe-border);
+  border-radius: 12px;
+  background: var(--recipe-surface-strong);
+}
+
+.arcane .recipeBody .portions-label {
+  color: var(--recipe-muted);
+}
+
+.arcane .recipeBody .clickable-portions {
+  color: var(--arc-accent);
+}
+
+.arcane .recipeBody .ingredient-item {
+  border-bottom-color: var(--recipe-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  transition: background 0.2s ease;
+}
+
+.arcane .recipeBody .ingredient-item:hover {
+  background: rgba(126, 240, 166, 0.07);
+}
+
+.arcane .recipeBody .ingredient-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 64px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(126, 240, 166, 0.1);
+  color: var(--arc-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.arcane .recipeBody .clickable-amount {
+  width: auto;
+  color: var(--arc-accent);
+  font-weight: 800;
+  text-align: center;
+}
+
+.arcane .recipeBody .ingredient-name {
+  color: var(--recipe-text);
+}
+
+.arcane .recipeBody .ingredients-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--recipe-muted);
+}
+
+.arcane .recipeBody .ingredients-list h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--recipe-border);
+}
+
+.arcane .recipeBody .yeast-conversion {
+  color: var(--recipe-muted);
+}
+
+.arcane .recipeBody .recipeStepContent {
+  padding: 18px 20px;
+  background: var(--recipe-surface);
+  border: 1px solid var(--recipe-border);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px var(--arc-shadow);
+  backdrop-filter: blur(16px);
+  color: var(--recipe-text);
+}
+
+.arcane .recipeBody .recipeStepContent .image-carousel {
+  margin-bottom: 14px;
+}
+
+.arcane .recipeBody .instructionText {
+  color: var(--recipe-text);
+}
+
+.arcane .recipeBody .stepCounterCircle {
+  background: var(--arc-accent);
+  border-color: var(--arc-accent);
+  color: #04110b;
+  box-shadow: 0 0 20px var(--arc-glow);
+}
+
+.arcane .recipeBody .recipeStep:not(:first-child) .stepCounterTopLine,
+.arcane .recipeBody .recipeStep:not(:last-child) .stepCounterBottomLine {
+  background: var(--arc-accent-soft);
+}
+
+.arcane .recipeBody .recipeStep {
+  padding-bottom: 18px;
+}
+
+.arcane.recipePage header {
+  background: var(--recipe-surface);
+  border-color: var(--recipe-border);
+}
+
+.arcane.recipePage .theme-toggle {
+  color: var(--recipe-text);
+}
+
+.arcane.recipePage .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
