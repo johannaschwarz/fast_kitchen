@@ -12,7 +12,10 @@ function RecipeCard({ recipe }) {
                 {recipe.cover_image !== null ? (
                     <img src={gateImageUrl(API_BASE + "image/" + recipe.cover_image)} alt={recipe.title} />
                 ) : (
-                    <div className="missingImage"><RamenDiningOutlinedIcon /></div>
+                    <div className="missingImage">
+                        <RamenDiningOutlinedIcon />
+                        <span className="missingImage-label">Kein Foto</span>
+                    </div>
                 )}
                 {recipe.cooking_time !== null && (
                     <div className="cooking-time-box">
