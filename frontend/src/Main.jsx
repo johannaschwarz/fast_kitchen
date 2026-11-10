@@ -28,14 +28,19 @@ function Main() {
     <div className="main arcane">
       <Header searchInput={search} setSearchInput={(value) => setParam('search', value)} />
       <div className='content'>
-        <Filters activeFilters={filters} setFilter={setFilter} />
+        <Filters
+          activeFilters={filters}
+          setFilter={setFilter}
+          sortByOption={sortByOption}
+          sortOrder={sortOrder}
+          setSortByOption={(value) => setParam('sort_by', value)}
+          setSortOrder={(value) => setParam('sort_order', value)}
+        />
         <Recipes
           filters={filters}
           search={search}
           sortByOption={sortByOption}
           sortOrder={sortOrder}
-          setSortByOption={(value) => setParam('sort_by', value)}
-          setSortOrder={(value) => setParam('sort_order', value)}
         />
       </div>
       <Footer />

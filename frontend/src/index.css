@@ -2710,3 +2710,33 @@ body:has(.arcane) {
   width: 100%;
   max-width: 100%;
 }
+
+/* Local experiment: filter chips and sort controls share one bar */
+
+.arcane .filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  overflow: visible;
+}
+
+.arcane .filter-list {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.arcane .filter-list::-webkit-scrollbar {
+  display: none;
+}
+
+.arcane .filters .sort-controls {
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
