@@ -312,8 +312,9 @@ function RecipeContent({ recipe }) {
                     {recipe.description && <p className='recipeDescription'>{recipe.description}</p>}
                 </div>
             </div>
+            <div className="recipeBody">
             <div className='card'>
-                <h2>Zutaten:</h2>
+                <h2>Zutaten</h2>
                 <div className="ingredients-list">
                     <div className="portions-row">
                         <div className="portions-amount-and-label">
@@ -396,6 +397,7 @@ function RecipeContent({ recipe }) {
 
             </div>
             <div className='recipeSteps'>
+                <h2 className="recipeSectionTitle">Zubereitung</h2>
                 {recipe.steps.sort(function (a, b) {
                     if (a.order_id < b.order_id) return -1
                     if (a.order_id > b.order_id) return 1
@@ -417,6 +419,7 @@ function RecipeContent({ recipe }) {
                         </div>
                     </div>
                 ))}
+            </div>
             </div>
         </div >
     );
