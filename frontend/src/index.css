@@ -2073,3 +2073,54 @@ body:has(.arcane) {
 .arcane.recipePage .theme-toggle:hover {
   background-color: var(--arc-line);
 }
+
+/* Local experiment: inline edit pills and section counters */
+
+.arcane .recipeBody .amount-input,
+.arcane .recipeBody .portions-input {
+  width: 68px;
+  min-width: 62px;
+  max-width: 78px;
+  padding: 3px 10px;
+  border: 1px solid var(--arc-accent-soft);
+  border-radius: 999px;
+  background: rgba(126, 240, 166, 0.1);
+  color: var(--arc-accent);
+  caret-color: var(--arc-accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.arcane .recipeBody .amount-input:focus,
+.arcane .recipeBody .portions-input:focus {
+  border-color: var(--arc-accent);
+  background: var(--arc-surface-strong);
+  box-shadow: 0 0 0 3px var(--arc-glow);
+}
+
+.arcane .recipeSectionCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--arc-accent-soft);
+  border-radius: 999px;
+  background: var(--arc-surface-strong);
+  color: var(--arc-accent);
+  font-family: inherit;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 12px var(--arc-glow);
+}
