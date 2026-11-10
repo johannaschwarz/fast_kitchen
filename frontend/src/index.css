@@ -2824,3 +2824,9 @@ body:has(.arcane) {
 :root[data-theme="dark"] .search-paper .MuiAutocomplete-loading {
   color: #8ca99a;
 }
+
+/* Local experiment: extra gap before the sort chevron */
+
+.arcane .sort-select .MuiSelect-select {
+  padding-right: 60px;
+}
