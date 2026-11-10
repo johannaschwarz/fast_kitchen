@@ -2703,3 +2703,10 @@ body:has(.arcane) {
 .arcane .sort-select .MuiSelect-icon {
   right: 14px;
 }
+
+/* Local experiment: full-width gallery filter bar */
+
+.arcane .filters {
+  width: 100%;
+  max-width: 100%;
+}
