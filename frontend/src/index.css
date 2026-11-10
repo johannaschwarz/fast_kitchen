@@ -2622,14 +2622,6 @@ body:has(.arcane) {
   font-weight: 700;
 }
 
-.arcane .sort-caption {
-  color: var(--arc-muted);
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .arcane .sort-controls .MuiToggleButton-root {
   width: 40px;
   height: 40px;

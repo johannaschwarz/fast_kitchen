@@ -76,7 +76,6 @@ function Recipes({ filters, search, sortByOption, sortOrder, setSortByOption, se
                         aria-label="Sortierung"
                         renderValue={(value) => (
                             <span className="sort-value">
-                                <span className="sort-caption">Sortieren</span>
                                 {SORT_LABELS[value] ?? value}
                             </span>
                         )}
