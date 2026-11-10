@@ -2479,3 +2479,13 @@ body:has(.arcane) {
   line-height: 28px;
   box-shadow: none;
 }
+
+/* Local experiment: ingredient list must share the outer card surface */
+
+.arcane .recipeBody .ingredients-list {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  box-shadow: none;
+}
