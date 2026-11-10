@@ -2124,3 +2124,99 @@ body:has(.arcane) {
   letter-spacing: 0.02em;
   box-shadow: inset 0 0 12px var(--arc-glow);
 }
+
+/* Local experiment: seamless portions/amount edit transition */
+
+.arcane .recipeBody .portions-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--arc-accent-soft);
+  border-radius: 999px;
+  background: rgba(126, 240, 166, 0.1);
+  box-shadow: inset 0 0 12px var(--arc-glow);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.arcane .recipeBody .portions-amount:hover {
+  border-color: var(--arc-accent);
+  box-shadow:
+    inset 0 0 12px var(--arc-glow),
+    0 0 18px var(--arc-glow);
+}
+
+.arcane .recipeBody .clickable-portions {
+  width: 100%;
+  color: var(--arc-accent);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.arcane .recipeBody .portions-input {
+  width: 68px;
+  min-width: 68px;
+  max-width: 78px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.arcane .recipeBody .amount-input {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.arcane .recipeBody .ingredient-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.arcane .recipeBody .ingredient-amount:hover {
+  border-color: var(--arc-accent);
+  box-shadow: 0 0 14px var(--arc-glow);
+}
+
+.arcane .recipeBody .amount-input,
+.arcane .recipeBody .portions-input {
+  animation: inline-edit-in 0.16s ease-out;
+}
+
+@keyframes inline-edit-in {
+  from {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcane .recipeBody .amount-input,
+  .arcane .recipeBody .portions-input {
+    animation: none;
+  }
+}
