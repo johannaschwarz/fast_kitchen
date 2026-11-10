@@ -2850,3 +2850,13 @@ body:has(.arcane) {
 .arcane .sort-select .MuiSelect-icon {
   display: none;
 }
+
+/* Local experiment: balance the sort chevron spacing */
+
+.arcane .sort-value {
+  gap: 10px;
+}
+
+.arcane .sort-select .MuiSelect-select {
+  padding: 0 8px 0 14px;
+}
