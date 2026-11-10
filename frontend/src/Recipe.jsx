@@ -218,43 +218,42 @@ function RecipeContent({ recipe }) {
         return (
             <div className="ingredient-row">
                 <div className="ingredient-amount-and-name">
-                    {editingIngredient === ingredient.id && (
-                        <input
-                            type="number"
-                            step="any"
-                            inputMode="decimal"
-                            // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
-                            name="ingredient-amount-search"
-                            autoComplete="off"
-                            data-1p-ignore
-                            data-lpignore="true"
-                            value={getDisplayAmountForInput(ingredient)}
-                            onChange={(e) => handleIngredientAmountChange(ingredient.id, e.target.value)}
-                            onBlur={() => {
-                                validateAndApplyIngredientChange(ingredient.id);
-                                setEditingIngredient(null);
-                            }}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
+                    <div className="ingredient-amount">
+                        {editingIngredient === ingredient.id ? (
+                            <input
+                                type="number"
+                                step="any"
+                                inputMode="decimal"
+                                // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
+                                name="ingredient-amount-search"
+                                autoComplete="off"
+                                data-1p-ignore
+                                data-lpignore="true"
+                                value={getDisplayAmountForInput(ingredient)}
+                                onChange={(e) => handleIngredientAmountChange(ingredient.id, e.target.value)}
+                                onBlur={() => {
                                     validateAndApplyIngredientChange(ingredient.id);
                                     setEditingIngredient(null);
-                                }
-                            }}
-                            autoFocus
-                            aria-label={"Menge für " + ingredient.name}
-                            className="amount-input"
-                        />
-                    )}
-                    {!(editingIngredient === ingredient.id) && (
-                        <div className="ingredient-amount">
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        validateAndApplyIngredientChange(ingredient.id);
+                                        setEditingIngredient(null);
+                                    }
+                                }}
+                                autoFocus
+                                aria-label={"Menge für " + ingredient.name}
+                                className="amount-input"
+                            />
+                        ) : (
                             <span
                                 className="clickable-amount"
                                 onClick={() => setEditingIngredient(ingredient.id)}
                             >
                                 {getDisplayAmount(ingredient)} {unitLabels[ingredient.unit] ?? ingredient.unit}
                             </span>
-                        </div>
-                    )}
+                        )}
+                    </div>
                     <div className="ingredient-name-container">
                         <span className="ingredient-name">{ingredient.name}</span>
                         {yeastConversion && (
@@ -318,43 +317,42 @@ function RecipeContent({ recipe }) {
                 <div className="ingredients-list">
                     <div className="portions-row">
                         <div className="portions-amount-and-label">
-                            {editingPortions && (
-                                <input
-                                    type="number"
-                                    step="any"
-                                    inputMode="decimal"
-                                    // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
-                                    name="portions-search"
-                                    autoComplete="off"
-                                    data-1p-ignore
-                                    data-lpignore="true"
-                                    value={getDisplayPortionsForInput()}
-                                    onChange={e => handlePortionsChange(e.target.value)}
-                                    onBlur={() => {
-                                        validateAndApplyPortionsChange();
-                                        setEditingPortions(false);
-                                    }}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter') {
+                            <div className="portions-amount">
+                                {editingPortions ? (
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        inputMode="decimal"
+                                        // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
+                                        name="portions-search"
+                                        autoComplete="off"
+                                        data-1p-ignore
+                                        data-lpignore="true"
+                                        value={getDisplayPortionsForInput()}
+                                        onChange={e => handlePortionsChange(e.target.value)}
+                                        onBlur={() => {
                                             validateAndApplyPortionsChange();
                                             setEditingPortions(false);
-                                        }
-                                    }}
-                                    autoFocus
-                                    aria-label="Portionsanzahl"
-                                    className="portions-input"
-                                />
-                            )}
-                            {!editingPortions && (
-                                <div className="portions-amount">
+                                        }}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                validateAndApplyPortionsChange();
+                                                setEditingPortions(false);
+                                            }
+                                        }}
+                                        autoFocus
+                                        aria-label="Portionsanzahl"
+                                        className="portions-input"
+                                    />
+                                ) : (
                                     <span
                                         className="clickable-portions"
                                         onClick={() => setEditingPortions(true)}
                                     >
                                         {getDisplayPortions()}
                                     </span>
-                                </div>
-                            )}
+                                )}
+                            </div>
                             <div className="portions-label-container">
                                 <span className="portions-label">Portionen</span>
                             </div>

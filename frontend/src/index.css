@@ -2271,3 +2271,79 @@ body:has(.arcane) {
   background: linear-gradient(90deg, var(--arc-line), transparent);
   opacity: 0.8;
 }
+
+/* Local experiment: stable inline-edit wrappers */
+
+.arcane .recipeBody .ingredient-amount-and-name {
+  align-items: center;
+}
+
+.arcane .recipeBody .ingredient-amount {
+  width: 76px;
+  min-width: 76px;
+  max-width: 76px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(126, 240, 166, 0.1);
+  color: var(--arc-accent);
+  box-shadow: inset 0 0 10px var(--arc-glow);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.arcane .recipeBody .ingredient-amount:hover {
+  border-color: var(--arc-accent);
+  box-shadow: 0 0 16px var(--arc-glow);
+}
+
+.arcane .recipeBody .ingredient-amount:focus-within {
+  border-color: var(--arc-accent);
+  background: var(--arc-surface-strong);
+  box-shadow: 0 0 0 3px var(--arc-glow);
+}
+
+.arcane .recipeBody .portions-amount {
+  width: 68px;
+  min-width: 68px;
+  max-width: 68px;
+  height: 28px;
+  padding: 0 10px;
+}
+
+.arcane .recipeBody .portions-amount:focus-within {
+  border-color: var(--arc-accent);
+  background: var(--arc-surface-strong);
+  box-shadow: 0 0 0 3px var(--arc-glow);
+}
+
+.arcane .recipeBody .ingredient-amount .amount-input,
+.arcane .recipeBody .portions-amount .portions-input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--arc-accent);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  outline: none;
+  box-shadow: none;
+  animation: none;
+}
+
+.arcane .recipeBody .clickable-amount,
+.arcane .recipeBody .clickable-portions {
+  width: 100%;
+  line-height: 1;
+  text-align: center;
+}
