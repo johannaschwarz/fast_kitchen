@@ -2544,23 +2544,8 @@ body:has(.arcane) {
   overflow: hidden;
   border: 1px solid var(--arc-line);
   border-radius: 0;
-  background:
-    radial-gradient(circle at 50% 36%, rgba(126, 240, 166, 0.14), transparent 34%),
-    radial-gradient(circle at 18% 82%, rgba(126, 240, 166, 0.08), transparent 42%),
-    linear-gradient(135deg, var(--arc-surface-strong), var(--arc-line));
+  background: #1b1e20;
   color: var(--arc-accent);
-}
-
-.arcane .recipe-card .missingImage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(126, 240, 166, 0.22) 1px, transparent 1.4px);
-  background-size: 18px 18px;
-  opacity: 0.35;
-  -webkit-mask-image: radial-gradient(circle at 50% 36%, #000, transparent 72%);
-  mask-image: radial-gradient(circle at 50% 36%, #000, transparent 72%);
 }
 
 /* Local experiment: blurred guardian backdrop for no-image cards */
@@ -2573,7 +2558,7 @@ body:has(.arcane) {
   pointer-events: none;
   background: url('/le-grand-gardien.png') center 38% / auto 46% no-repeat;
   filter: blur(8px) saturate(0.95);
-  opacity: 0.55;
+  opacity: 0.6;
   transform: scale(1.02);
 }
 
@@ -2753,4 +2738,14 @@ body:has(.arcane) {
     rgba(4, 11, 8, 0.42) 64%,
     rgba(4, 11, 8, 0.78) 100%
   );
+}
+
+/* Local experiment: no colored glows in dark mode */
+
+:root[data-theme="dark"] .arcane {
+  --arc-glow: transparent;
+}
+
+:root[data-theme="dark"] .arcane header::after {
+  box-shadow: none;
 }
