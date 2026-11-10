@@ -2220,3 +2220,54 @@ body:has(.arcane) {
     animation: none;
   }
 }
+
+/* Local experiment: softer ingredient list rhythm */
+
+.arcane .recipeBody .portions-row {
+  border: 0;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+}
+
+.arcane .recipeBody .ingredient-item {
+  border-bottom: 0;
+  margin: 0 0 2px;
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+
+.arcane .recipeBody .ingredient-item:hover {
+  background: var(--arc-line);
+}
+
+.arcane .recipeBody .ingredients-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 7px;
+  padding: 0 2px;
+  color: var(--arc-muted);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.arcane .recipeBody .ingredients-list h3::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--arc-accent);
+  box-shadow: 0 0 10px var(--arc-glow);
+}
+
+.arcane .recipeBody .ingredients-list h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--arc-line), transparent);
+  opacity: 0.8;
+}
