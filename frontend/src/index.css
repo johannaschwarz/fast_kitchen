@@ -2540,10 +2540,7 @@ body:has(.arcane) {
 
 .arcane .recipe-card .missingImage {
   position: relative;
-  flex-direction: column;
-  gap: 12px;
   margin: 0;
-  padding-bottom: 80px;
   overflow: hidden;
   border: 1px solid var(--arc-line);
   border-radius: 0;
@@ -2564,48 +2561,6 @@ body:has(.arcane) {
   opacity: 0.35;
   -webkit-mask-image: radial-gradient(circle at 50% 36%, #000, transparent 72%);
   mask-image: radial-gradient(circle at 50% 36%, #000, transparent 72%);
-}
-
-.arcane .recipe-card .missingImage > svg {
-  position: relative;
-  z-index: 1;
-  width: 56px;
-  height: 56px;
-  padding: 16px;
-  border: 1px solid var(--arc-accent-soft);
-  border-radius: 50%;
-  background: var(--arc-surface-strong);
-  box-sizing: content-box;
-  transition:
-    border-color 0.3s ease,
-    transform 0.3s ease;
-}
-
-.arcane .recipe-card:hover .missingImage > svg {
-  border-color: var(--arc-accent);
-  transform: scale(1.06);
-}
-
-.arcane .recipe-card .missingImage-label {
-  position: relative;
-  z-index: 1;
-  color: var(--arc-muted);
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-@media screen and (max-width: 800px) {
-  .arcane .recipe-card .missingImage {
-    padding-bottom: 60px;
-  }
-
-  .arcane .recipe-card .missingImage > svg {
-    width: 44px;
-    height: 44px;
-    padding: 12px;
-  }
 }
 
 /* Local experiment: blurred guardian backdrop for no-image cards */

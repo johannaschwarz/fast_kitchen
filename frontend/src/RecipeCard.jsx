@@ -1,4 +1,3 @@
-import RamenDiningOutlinedIcon from '@mui/icons-material/RamenDiningOutlined';
 import React from 'react';
 import { API_BASE, gateImageUrl } from './Config';
 import './RecipeCard.css';
@@ -12,10 +11,7 @@ function RecipeCard({ recipe }) {
                 {recipe.cover_image !== null ? (
                     <img src={gateImageUrl(API_BASE + "image/" + recipe.cover_image)} alt={recipe.title} />
                 ) : (
-                    <div className="missingImage">
-                        <RamenDiningOutlinedIcon />
-                        <span className="missingImage-label">Kein Foto</span>
-                    </div>
+                    <div className="missingImage" />
                 )}
                 {recipe.cooking_time !== null && (
                     <div className="cooking-time-box">
