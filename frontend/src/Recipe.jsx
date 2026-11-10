@@ -2,7 +2,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import { Stack } from '@mui/material';
-import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -303,9 +302,12 @@ function RecipeContent({ recipe }) {
                     </div>
                     <h2>{recipe.title}</h2>
                     <div className="recipeHeroMeta">
-                        <Chip className='recipeLabel' icon={<TimerOutlinedIcon sx={{ fontSize: 15 }} />} label={recipe.cooking_time + " min"} />
+                        <span className="recipeMetaTime">
+                            <TimerOutlinedIcon sx={{ fontSize: 14 }} />
+                            {recipe.cooking_time} min
+                        </span>
                         {recipe.categories.map((category, index) => (
-                            <Chip key={index} className='recipeLabel' label={category} />
+                            <span key={index} className="recipeMetaCategory">{category}</span>
                         ))}
                     </div>
                     {recipe.description && <p className='recipeDescription'>{recipe.description}</p>}
@@ -313,7 +315,7 @@ function RecipeContent({ recipe }) {
             </div>
             <div className="recipeBody">
             <div className='card'>
-                <h2>Zutaten <span className="recipeSectionCount">{recipe.ingredients.length}</span></h2>
+                <h2>Zutaten</h2>
                 <div className="ingredients-list">
                     <div className="portions-row">
                         <div className="portions-amount-and-label">
@@ -395,7 +397,7 @@ function RecipeContent({ recipe }) {
 
             </div>
             <div className='recipeSteps'>
-                <h2 className="recipeSectionTitle">Zubereitung <span className="recipeSectionCount">{recipe.steps.length}</span></h2>
+                <h2 className="recipeSectionTitle">Zubereitung</h2>
                 {recipe.steps.sort(function (a, b) {
                     if (a.order_id < b.order_id) return -1
                     if (a.order_id > b.order_id) return 1
