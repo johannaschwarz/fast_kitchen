@@ -80,6 +80,7 @@ function Header({ searchInput = '', setSearchInput, showSearch = true }) {
                 loading={loading}
                 noOptionsText="Keine passenden Rezepte gefunden."
                 popupIcon={null}
+                slotProps={{ paper: { className: 'search-paper' } }}
                 renderInput={(params) => <TextField {...params} placeholder="Rezepte suchen" slotProps={{
                     ...params.slotProps,
                     input: {

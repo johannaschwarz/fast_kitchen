@@ -2749,3 +2749,78 @@ body:has(.arcane) {
 :root[data-theme="dark"] .arcane header::after {
   box-shadow: none;
 }
+
+/* Local experiment: styled recipe search results */
+
+.search-paper {
+  margin-top: 6px;
+  border: 1px solid rgba(31, 143, 95, 0.18);
+  border-radius: 14px;
+  background: #f7fbf7 !important;
+  box-shadow: 0 18px 50px rgba(14, 36, 26, 0.18) !important;
+  color: #0e241a;
+}
+
+:root[data-theme="dark"] .search-paper {
+  border-color: rgba(126, 240, 166, 0.2);
+  background: #0f1f18 !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45) !important;
+  color: #e8f6ec;
+}
+
+.search-paper .MuiAutocomplete-listbox {
+  padding: 6px;
+  max-height: 320px;
+}
+
+.search-paper .MuiAutocomplete-option {
+  margin: 2px 0;
+  padding: 2px 4px;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+}
+
+.search-paper .MuiAutocomplete-option:hover,
+.search-paper .MuiAutocomplete-option[aria-selected="true"],
+.search-paper .MuiAutocomplete-option.Mui-focused {
+  background: transparent;
+}
+
+.search-paper .search-result {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.search-paper .MuiAutocomplete-option:hover .search-result,
+.search-paper .MuiAutocomplete-option.Mui-focused .search-result,
+.search-paper .MuiAutocomplete-option[aria-selected="true"] .search-result {
+  background: rgba(31, 143, 95, 0.1);
+  color: #1f8f5f;
+}
+
+:root[data-theme="dark"] .search-paper .MuiAutocomplete-option:hover .search-result,
+:root[data-theme="dark"] .search-paper .MuiAutocomplete-option.Mui-focused .search-result,
+:root[data-theme="dark"] .search-paper .MuiAutocomplete-option[aria-selected="true"] .search-result {
+  background: rgba(126, 240, 166, 0.1);
+  color: #7ef0a6;
+}
+
+.search-paper .MuiAutocomplete-noOptions,
+.search-paper .MuiAutocomplete-loading {
+  padding: 12px;
+  color: #6b7c72;
+  font-size: 0.8rem;
+}
+
+:root[data-theme="dark"] .search-paper .MuiAutocomplete-noOptions,
+:root[data-theme="dark"] .search-paper .MuiAutocomplete-loading {
+  color: #8ca99a;
+}
