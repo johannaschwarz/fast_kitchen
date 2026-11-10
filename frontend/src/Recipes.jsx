@@ -9,10 +9,16 @@ import './Recipes.css';
 import { ArrowDownward, ArrowUpward } from '@mui/icons-material';
 import { ToggleButton } from '@mui/material';
 import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
+
+const SORT_LABELS = {
+    Clicks: 'Aufrufe',
+    RecipeID: 'Datum',
+    Title: 'Titel',
+    CookingTime: 'Zeit',
+};
 
 function Recipes({ filters, search, sortByOption, sortOrder, setSortByOption, setSortOrder }) {
     const [result, setResult] = useState({ key: null, recipes: null });
@@ -62,14 +68,19 @@ function Recipes({ filters, search, sortByOption, sortOrder, setSortByOption, se
                     justifyContent: "flex-end",
                     alignItems: "center",
                 }}>
-                <FormControl size="small">
-                    <InputLabel id="sort-label">Sortierung</InputLabel>
+                <FormControl className="sort-select" size="small">
                     <Select
-                        labelId="sort-label"
                         id="sort-select"
                         value={sortByOption}
-                        label="Sortierung"
                         onChange={handleSortByChange}
+                        aria-label="Sortierung"
+                        renderValue={(value) => (
+                            <span className="sort-value">
+                                <span className="sort-caption">Sortieren</span>
+                                {SORT_LABELS[value] ?? value}
+                            </span>
+                        )}
+                        MenuProps={{ classes: { paper: 'sort-menu-paper' } }}
                     >
                         <MenuItem value={"Clicks"}>Aufrufe</MenuItem>
                         <MenuItem value={"RecipeID"}>Datum</MenuItem>
