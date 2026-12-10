@@ -1,13 +1,11 @@
 bcrypt~=5.0.0
 beautifulsoup4==4.15.0
 fastapi[standard]~=0.165.0
-mysql-connector-python==26.10.0
 pi-heif~=1.4.0
 pillow==13.0.0
 PyJWT~=2.15.1
 python-multipart~=0.0.34
 requests==2.34.2
-aiomysql==0.3.2
 langchain==1.5.2
 langchain-openai==1.8.5
 langchain-google-genai==4.5.2

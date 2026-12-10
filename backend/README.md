@@ -76,28 +76,35 @@ Set `GATE_MAX_FAILED_ATTEMPTS=0` to disable the limiter. The client IP is taken
 from the last `X-Forwarded-For` value (the one added by the trusted reverse
 proxy), falling back to the socket address.
 
-### Database connections
+## Database
 
-The MySQL pool is created once per backend process. Idle connections stay open,
-so the maximum number of connections used is `DB_POOL_SIZE` per process. The
-production and local backends share the same MySQL user and therefore the same
-`max_user_connections` budget.
+The API keeps everything (users, recipes and images) in one SQLite file. Its
+path comes from `DATABASE_PATH` and defaults to `assets/fastkitchen.sqlite3`.
+On startup the backend creates the file if needed and applies `db/schema.sql`,
+whose statements are all `IF NOT EXISTS`, so an empty file is a working
+database.
 
-The default pool size is conservative (`2`). For local development use one
-connection only:
+The file uses WAL mode, so copy it with SQLite's online backup, not `cp`, while
+the API runs. To work locally on a copy of production:
 
 ```bash
-DB_POOL_SIZE=1 task backend
+ssh tatooine "python3 -c \"import sqlite3; sqlite3.connect('/srv/fastkitchen-backend/data/fastkitchen.sqlite3').backup(sqlite3.connect('/tmp/fastkitchen-copy.sqlite3'))\""
+scp tatooine:/tmp/fastkitchen-copy.sqlite3 assets/fastkitchen.sqlite3
+ssh tatooine rm /tmp/fastkitchen-copy.sqlite3
 ```
 
-Idle connections are recycled every 30 seconds so MySQL's `wait_timeout` does
-not turn them into `Lost connection to MySQL server during query` errors. Both
-values can be overridden:
+All statements run on one connection on one thread, one at a time, so run a
+single backend worker per database file.
 
-```text
-DB_POOL_SIZE=2
-DB_POOL_RECYCLE_SECONDS=30
+Search and title sorting ignore case and accents (`fold` in `db/database.py`),
+as the former MariaDB collation did.
+
+Run the database tests with:
+
+```bash
+python -m unittest discover tests
 ```
 
-Do not raise `DB_POOL_SIZE` without accounting for every backend process and
-the MySQL user connection limit.
+`scripts/migrate_mysql_to_sqlite.py` is the one-off migration from the former
+MariaDB database. It needs `mysql-connector-python`, which is no longer a
+requirement of the API.

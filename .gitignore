@@ -11,6 +11,8 @@ __pycache__
 
 backend/assets/config.json
 backend/assets/creds.json
+# Local copy of the production database (with its WAL files)
+backend/assets/*.sqlite3*
 
 ############
 # FRONTEND #
