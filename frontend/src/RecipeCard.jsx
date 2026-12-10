@@ -1,4 +1,3 @@
-import RamenDiningOutlinedIcon from '@mui/icons-material/RamenDiningOutlined';
 import React from 'react';
 import { API_BASE, gateImageUrl } from './Config';
 import './RecipeCard.css';
@@ -7,12 +6,12 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
 function RecipeCard({ recipe }) {
     return (
-        <div className="recipe-card">
+        <div className={`recipe-card${recipe.cover_image === null ? ' recipe-card-placeholder' : ''}`}>
             <div className="image-container">
                 {recipe.cover_image !== null ? (
                     <img src={gateImageUrl(API_BASE + "image/" + recipe.cover_image)} alt={recipe.title} />
                 ) : (
-                    <div className="missingImage"><RamenDiningOutlinedIcon /></div>
+                    <div className={`missingImage${recipe.id_ % 2 ? ' missingImage-furious' : ''}`} />
                 )}
                 {recipe.cooking_time !== null && (
                     <div className="cooking-time-box">
@@ -24,12 +23,16 @@ function RecipeCard({ recipe }) {
                 )}
             </div>
 
-            <h3>{recipe.title}</h3>
-            <span className="creator">{recipe.creator ? <>von {recipe.creator}</> : "Ein unbekannter Koch"}</span>
-            <p className="rating">{recipe.rating}</p>
-            {recipe.categories.map((label, index) => (
-                <span key={index} className="label">{label}</span>
-            ))}
+            <div className="recipe-card-body">
+                <h3>{recipe.title}</h3>
+                <span className="creator">{recipe.creator ? <>von {recipe.creator}</> : "Ein unbekannter Koch"}</span>
+                <p className="rating">{recipe.rating}</p>
+                <div className="recipe-card-tags">
+                    {recipe.categories.map((label, index) => (
+                        <span key={index} className="label">{label}</span>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 }

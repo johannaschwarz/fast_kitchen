@@ -6,26 +6,10 @@ import { API_BASE, gateFetch } from './Config';
 import RecipeCard from './RecipeCard';
 import './Recipes.css';
 
-import { ArrowDownward, ArrowUpward } from '@mui/icons-material';
-import { ToggleButton } from '@mui/material';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
-import Stack from '@mui/material/Stack';
-
-function Recipes({ filters, search, sortByOption, sortOrder, setSortByOption, setSortOrder }) {
+function Recipes({ filters, search, sortByOption, sortOrder }) {
     const [result, setResult] = useState({ key: null, recipes: null });
     const queryKey = JSON.stringify([filters, search, sortByOption, sortOrder]);
     const recipes = result.key === queryKey ? result.recipes : null;
-
-    const handleSortByChange = (e) => {
-        setSortByOption(e.target.value);
-    };
-
-    const toggleSortOrder = () => {
-        setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
-    }
 
     useEffect(() => {
         let ignore = false;
@@ -54,35 +38,6 @@ function Recipes({ filters, search, sortByOption, sortOrder, setSortByOption, se
 
     return (
         <div>
-            <Stack
-                className='sort-controls'
-                direction="row"
-                spacing={2}
-                sx={{
-                    justifyContent: "flex-end",
-                    alignItems: "center",
-                }}>
-                <FormControl size="small">
-                    <InputLabel id="sort-label">Sortierung</InputLabel>
-                    <Select
-                        labelId="sort-label"
-                        id="sort-select"
-                        value={sortByOption}
-                        label="Sortierung"
-                        onChange={handleSortByChange}
-                    >
-                        <MenuItem value={"Clicks"}>Aufrufe</MenuItem>
-                        <MenuItem value={"RecipeID"}>Datum</MenuItem>
-                        <MenuItem value={"Title"}>Titel</MenuItem>
-                        <MenuItem value={"CookingTime"}>Zeit</MenuItem>
-                    </Select>
-                </FormControl>
-                <ToggleButton aria-label={sortOrder === 'ASC' ? 'Absteigend sortieren' : 'Aufsteigend sortieren'} value="ASC" onClick={toggleSortOrder} size="small">
-                    {sortOrder === 'ASC' ? <ArrowDownward /> : <ArrowUpward />}
-                </ToggleButton>
-
-            </Stack>
-
             <section id="recipes">
                 {recipes != null && recipes.length > 0 && recipes.map((recipe, index) => (
                     <Link key={index} to={'recipe/' + recipe.id_}><RecipeCard recipe={recipe} /></Link>

@@ -105,7 +105,7 @@ const GateLayout = () => {
 
   if (gateChecking) {
     return (
-      <div className="main">
+      <div className="main arcane">
         <div className="content" style={{ display: 'flex', justifyContent: 'center' }}>
           <CircularProgress />
         </div>
@@ -162,14 +162,23 @@ const router = createBrowserRouter([
 
 
 const ThemeModeProvider = ({ children }) => {
-  const [mode, setMode] = useState('light');
+  // Remember the choice; until there is one, follow the system setting.
+  const [mode, setMode] = useState(() => {
+    const saved = window.localStorage.getItem('theme-mode');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
   const theme = createTheme({
     palette: {
       mode,
     },
   }, deDE);
   const toggleThemeMode = () => {
-    setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
+    setMode((prevMode) => {
+      const nextMode = prevMode === 'light' ? 'dark' : 'light';
+      window.localStorage.setItem('theme-mode', nextMode);
+      return nextMode;
+    });
   };
   return (
     <ThemeModeContext.Provider value={{ mode, toggleThemeMode }}>

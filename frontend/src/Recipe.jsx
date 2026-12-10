@@ -2,7 +2,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import { Stack } from '@mui/material';
-import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -218,43 +217,42 @@ function RecipeContent({ recipe }) {
         return (
             <div className="ingredient-row">
                 <div className="ingredient-amount-and-name">
-                    {editingIngredient === ingredient.id && (
-                        <input
-                            type="number"
-                            step="any"
-                            inputMode="decimal"
-                            // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
-                            name="ingredient-amount-search"
-                            autoComplete="off"
-                            data-1p-ignore
-                            data-lpignore="true"
-                            value={getDisplayAmountForInput(ingredient)}
-                            onChange={(e) => handleIngredientAmountChange(ingredient.id, e.target.value)}
-                            onBlur={() => {
-                                validateAndApplyIngredientChange(ingredient.id);
-                                setEditingIngredient(null);
-                            }}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
+                    <div className="ingredient-amount">
+                        {editingIngredient === ingredient.id ? (
+                            <input
+                                type="number"
+                                step="any"
+                                inputMode="decimal"
+                                // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
+                                name="ingredient-amount-search"
+                                autoComplete="off"
+                                data-1p-ignore
+                                data-lpignore="true"
+                                value={getDisplayAmountForInput(ingredient)}
+                                onChange={(e) => handleIngredientAmountChange(ingredient.id, e.target.value)}
+                                onBlur={() => {
                                     validateAndApplyIngredientChange(ingredient.id);
                                     setEditingIngredient(null);
-                                }
-                            }}
-                            autoFocus
-                            aria-label={"Menge für " + ingredient.name}
-                            className="amount-input"
-                        />
-                    )}
-                    {!(editingIngredient === ingredient.id) && (
-                        <div className="ingredient-amount">
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        validateAndApplyIngredientChange(ingredient.id);
+                                        setEditingIngredient(null);
+                                    }
+                                }}
+                                autoFocus
+                                aria-label={"Menge für " + ingredient.name}
+                                className="amount-input"
+                            />
+                        ) : (
                             <span
                                 className="clickable-amount"
                                 onClick={() => setEditingIngredient(ingredient.id)}
                             >
                                 {getDisplayAmount(ingredient)} {unitLabels[ingredient.unit] ?? ingredient.unit}
                             </span>
-                        </div>
-                    )}
+                        )}
+                    </div>
                     <div className="ingredient-name-container">
                         <span className="ingredient-name">{ingredient.name}</span>
                         {yeastConversion && (
@@ -275,76 +273,88 @@ function RecipeContent({ recipe }) {
 
     return (
         <div>
-            <div className='imageCard'>
-                {galleryImages.length > 0 &&
-                    <ImageCarousel>
-                        {galleryImages.map((image, index) =>
-                            <img key={index} className="carousel-image" src={gateImageUrl(API_BASE + "image/" + image)} alt={recipe.title} />
-                        )}
-                    </ImageCarousel>
-                }
-                <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <div className='recipeHero'>
+                <div className="recipeHeroMedia">
+                    {galleryImages.length > 0 ? (
+                        <ImageCarousel>
+                            {galleryImages.map((image, index) =>
+                                <img key={index} className="carousel-image" src={gateImageUrl(API_BASE + "image/" + image)} alt={recipe.title} />
+                            )}
+                        </ImageCarousel>
+                    ) : (
+                        <div className="recipeHeroPlaceholder">Kein Bild vorhanden</div>
+                    )}
+                </div>
+                <div className="recipeHeroInfo">
+                    <div className="recipeHeroTopline">
+                        <span className="recipeHeroEyebrow">
+                            {recipe.creator_name ? `Rezept von ${recipe.creator_name}` : 'Rezept'}
+                        </span>
+                        {
+                            (isAdmin || parseInt(user) === recipe.creator_id) &&
+                            <Stack className="recipeHeroActions" direction="row" alignItems="center" gap={1}>
+                                <IconButton component={Link} to={"/edit/" + recipe.id_} aria-label="Rezept bearbeiten">
+                                    <EditIcon />
+                                </IconButton>
+                                <DeleteAlertDialog recipe_id={recipe.id_} token={token} />
+                            </Stack>
+                        }
+                    </div>
                     <h2>{recipe.title}</h2>
-                    {
-                        (isAdmin || parseInt(user) === recipe.creator_id) &&
-                        <Stack direction="row" alignItems="center" gap={1}>
-                            <IconButton component={Link} to={"/edit/" + recipe.id_} aria-label="Rezept bearbeiten">
-                                <EditIcon />
-                            </IconButton>
-                            <DeleteAlertDialog recipe_id={recipe.id_} token={token} />
-                        </Stack>
-                    }
-                </Stack>
-                <Stack direction="row" alignItems="center" gap={1}>
-                    <Chip className='recipeLabel' icon={<TimerOutlinedIcon sx={{ fontSize: 15 }} />} label={recipe.cooking_time + " min"} />
-                    {recipe.categories.map((category, index) => (
-                        <Chip key={index} className='recipeLabel' label={category} />
-                    ))}
-                </Stack>
-                <p className='recipeDescription'>{recipe.description}</p>
+                    <div className="recipeHeroMeta">
+                        <span className="recipeMetaTime">
+                            <TimerOutlinedIcon sx={{ fontSize: 14 }} />
+                            {recipe.cooking_time} min
+                        </span>
+                        {recipe.categories.map((category, index) => (
+                            <span key={index} className="recipeMetaCategory">{category}</span>
+                        ))}
+                    </div>
+                    {recipe.description && <p className='recipeDescription'>{recipe.description}</p>}
+                </div>
             </div>
+            <div className="recipeBody">
             <div className='card'>
-                <h2>Zutaten:</h2>
+                <h2>Zutaten</h2>
                 <div className="ingredients-list">
                     <div className="portions-row">
                         <div className="portions-amount-and-label">
-                            {editingPortions && (
-                                <input
-                                    type="number"
-                                    step="any"
-                                    inputMode="decimal"
-                                    // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
-                                    name="portions-search"
-                                    autoComplete="off"
-                                    data-1p-ignore
-                                    data-lpignore="true"
-                                    value={getDisplayPortionsForInput()}
-                                    onChange={e => handlePortionsChange(e.target.value)}
-                                    onBlur={() => {
-                                        validateAndApplyPortionsChange();
-                                        setEditingPortions(false);
-                                    }}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter') {
+                            <div className="portions-amount">
+                                {editingPortions ? (
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        inputMode="decimal"
+                                        // iOS Safari ignores autocomplete="off"; a "search" name keeps it from offering passwords
+                                        name="portions-search"
+                                        autoComplete="off"
+                                        data-1p-ignore
+                                        data-lpignore="true"
+                                        value={getDisplayPortionsForInput()}
+                                        onChange={e => handlePortionsChange(e.target.value)}
+                                        onBlur={() => {
                                             validateAndApplyPortionsChange();
                                             setEditingPortions(false);
-                                        }
-                                    }}
-                                    autoFocus
-                                    aria-label="Portionsanzahl"
-                                    className="portions-input"
-                                />
-                            )}
-                            {!editingPortions && (
-                                <div className="portions-amount">
+                                        }}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                validateAndApplyPortionsChange();
+                                                setEditingPortions(false);
+                                            }
+                                        }}
+                                        autoFocus
+                                        aria-label="Portionsanzahl"
+                                        className="portions-input"
+                                    />
+                                ) : (
                                     <span
                                         className="clickable-portions"
                                         onClick={() => setEditingPortions(true)}
                                     >
                                         {getDisplayPortions()}
                                     </span>
-                                </div>
-                            )}
+                                )}
+                            </div>
                             <div className="portions-label-container">
                                 <span className="portions-label">Portionen</span>
                             </div>
@@ -387,6 +397,7 @@ function RecipeContent({ recipe }) {
 
             </div>
             <div className='recipeSteps'>
+                <h2 className="recipeSectionTitle">Zubereitung</h2>
                 {recipe.steps.sort(function (a, b) {
                     if (a.order_id < b.order_id) return -1
                     if (a.order_id > b.order_id) return 1
@@ -408,6 +419,7 @@ function RecipeContent({ recipe }) {
                         </div>
                     </div>
                 ))}
+            </div>
             </div>
         </div >
     );
@@ -487,7 +499,7 @@ function RecipePage() {
     }, [recipeId]);
 
     return (
-        <div className="recipePage main">
+        <div className="recipePage main arcane">
             <Header />
             <div className='content'>
                 <Recipe recipe={recipe} />

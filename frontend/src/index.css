@@ -315,3 +315,1354 @@ footer .link {
     margin: 0 7%;
   }
 }
+/* ── Arcane greenhouse theme (gallery, recipe, gate, login and legal pages) ──
+ * One set of tokens per theme; every rule below reads them. Pages opt in with
+ * the .arcane class. MUI popovers render outside .arcane, so .search-paper and
+ * .sort-menu-paper repeat the tokens on :root.
+ */
+
+:root {
+  --arc-bg: #edf2ea;
+  --arc-surface: #ffffff;
+  --arc-surface-2: #f4f8f2;
+  --arc-header: rgba(255, 255, 255, 0.82);
+  --arc-text: #14271d;
+  --arc-muted: #5b6f63;
+  --arc-accent: #1d7a50;
+  --arc-accent-hover: #166340;
+  --arc-on-accent: #ffffff;
+  --arc-accent-soft: rgba(29, 122, 80, 0.1);
+  --arc-accent-line: rgba(29, 122, 80, 0.28);
+  --arc-line: rgba(20, 39, 29, 0.1);
+  --arc-shadow-sm: 0 1px 2px rgba(20, 39, 29, 0.06);
+  --arc-shadow: 0 1px 2px rgba(20, 39, 29, 0.05), 0 10px 30px rgba(20, 39, 29, 0.08);
+  --arc-shadow-lg: 0 2px 4px rgba(20, 39, 29, 0.06), 0 18px 44px rgba(20, 39, 29, 0.14);
+  --arc-radius: 22px;
+  --arc-radius-sm: 12px;
+  --arc-display: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --arc-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --arc-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  /* Neutral warm charcoal; green is only the accent. */
+  --arc-bg: #151614;
+  --arc-surface: #1e201d;
+  --arc-surface-2: #262925;
+  --arc-header: rgba(30, 32, 29, 0.86);
+  --arc-text: #ecebe5;
+  --arc-muted: #a2a59c;
+  --arc-accent: #94c9a3;
+  --arc-accent-hover: #acd8b8;
+  --arc-on-accent: #121a14;
+  --arc-accent-soft: rgba(148, 201, 163, 0.12);
+  --arc-accent-line: rgba(148, 201, 163, 0.3);
+  --arc-line: rgba(236, 235, 229, 0.08);
+  --arc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --arc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --arc-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Page ── */
+
+body:has(.arcane) {
+  background-color: var(--arc-bg);
+}
+
+.arcane {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  font-family: var(--arc-sans);
+  line-height: 1.55;
+  color: var(--arc-text);
+  background: var(--arc-bg);
+  scrollbar-color: var(--arc-accent-line) transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Fine paper grain over the whole page. */
+.arcane::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--arc-noise), var(--arc-noise);
+  background-size: 150px 150px, 280px 280px;
+  background-position: 0 0, 70px 90px;
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+}
+
+:root[data-theme="dark"] .arcane::after {
+  opacity: 0.06;
+}
+
+.arcane > * {
+  position: relative;
+  z-index: 1;
+}
+
+.arcane ::selection {
+  background: var(--arc-accent);
+  color: var(--arc-on-accent);
+}
+
+.arcane h1,
+.arcane h2,
+.arcane h3,
+.arcane h4 {
+  font-family: var(--arc-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--arc-text);
+  text-wrap: balance;
+}
+
+.arcane h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+}
+
+.arcane h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+}
+
+.arcane h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+}
+
+.arcane .link {
+  color: var(--arc-accent);
+}
+
+.arcane .link:hover {
+  color: var(--arc-accent-hover);
+  text-decoration: underline;
+}
+
+.arcane .MuiCircularProgress-root {
+  color: var(--arc-accent);
+}
+
+.arcane .content {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 32px 72px;
+}
+
+/* ── Header ── */
+
+.arcane header {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  width: min(1296px, calc(100% - 64px));
+  margin: 12px auto 0;
+  padding: 8px 10px 8px 18px;
+  border: 1px solid var(--arc-line);
+  border-radius: 18px;
+  background: var(--arc-header);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--arc-shadow);
+}
+
+.arcane #logo {
+  grid-column: 1;
+  margin: 0;
+}
+
+/* The logo PNG is pale sage with ragged edges; use it as a mask so it takes
+   the theme's accent colour and stays crisp on both backgrounds. */
+.arcane #logo a {
+  display: block;
+  width: 100px;
+  height: 40px;
+  background-color: var(--arc-accent);
+  /* The artwork fills the middle ~78% x 62% of the PNG, slightly left of centre. */
+  -webkit-mask: url('/logo_text.png') calc(50% + 3px) 50% / auto 160% no-repeat;
+  mask: url('/logo_text.png') calc(50% + 3px) 50% / auto 160% no-repeat;
+}
+
+.arcane #logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.arcane .search-bar {
+  grid-column: 2;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  margin: 0 !important;
+}
+
+.arcane .header-buttons {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcane .theme-toggle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--arc-muted);
+}
+
+.arcane .theme-toggle:hover {
+  background-color: var(--arc-accent-soft);
+  color: var(--arc-accent);
+}
+
+.arcane .theme-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.arcane #login button,
+.arcane #create-recipe button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--arc-accent-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--arc-accent);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  box-shadow: none;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.arcane #create-recipe button {
+  border-color: transparent;
+  background: var(--arc-accent);
+  color: var(--arc-on-accent);
+}
+
+.arcane #login button:hover,
+.arcane #create-recipe button:hover {
+  border-color: transparent;
+  background: var(--arc-accent-hover);
+  color: var(--arc-on-accent);
+  box-shadow: none;
+}
+
+/* ── Inputs (search, sort, forms) ── */
+
+.arcane .MuiOutlinedInput-root {
+  border-radius: 999px;
+  background: var(--arc-surface) !important;
+  font-family: inherit;
+}
+
+.arcane .MuiOutlinedInput-root fieldset {
+  border-color: var(--arc-line) !important;
+  transition: border-color 0.18s ease;
+}
+
+.arcane .MuiOutlinedInput-root:hover fieldset {
+  border-color: var(--arc-accent-line) !important;
+}
+
+.arcane .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: var(--arc-accent) !important;
+  border-width: 1px !important;
+}
+
+.arcane .MuiInputBase-input,
+.arcane .MuiInputLabel-root,
+.arcane .MuiFormControlLabel-label {
+  color: var(--arc-text) !important;
+  font-family: inherit;
+}
+
+.arcane .MuiInputBase-input::placeholder {
+  color: var(--arc-muted);
+  opacity: 1;
+}
+
+.arcane .MuiInputLabel-root.Mui-focused {
+  color: var(--arc-accent) !important;
+}
+
+.arcane .search-bar .MuiOutlinedInput-root {
+  min-height: 40px;
+  background: var(--arc-surface-2) !important;
+}
+
+.arcane .search-bar .MuiOutlinedInput-root.Mui-focused {
+  background: var(--arc-surface) !important;
+}
+
+.arcane .search-bar .MuiInputAdornment-root {
+  color: var(--arc-muted) !important;
+}
+
+.arcane .search-bar .MuiInputBase-input {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-size: 0.92rem;
+}
+
+/* ── Buttons ── */
+
+.arcane .btn {
+  padding: 0.75rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--arc-accent);
+  color: var(--arc-on-accent);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  box-shadow: var(--arc-shadow-sm);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.arcane .btn:hover {
+  background: var(--arc-accent-hover);
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .deleteButton {
+  background: #b74444;
+}
+
+.arcane .deleteButton:hover {
+  background: #a33a3a;
+}
+
+/* ── Gallery filter bar ── */
+
+.arcane .filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.arcane .filter-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Fade the chips out at the edge instead of cutting them off. */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  padding-right: 32px;
+}
+
+.arcane .filter-list::-webkit-scrollbar {
+  display: none;
+}
+
+.arcane .filter-chip {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 7px 15px;
+  border: 1px solid var(--arc-line);
+  border-radius: 999px;
+  background: var(--arc-surface);
+  color: var(--arc-text);
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: var(--arc-shadow-sm);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.arcane .filter-chip:hover {
+  border-color: var(--arc-accent-line);
+  color: var(--arc-accent);
+}
+
+.arcane .filter-chip.active,
+:root:not([data-theme="dark"]) .arcane .filter-chip.active {
+  border-color: var(--arc-accent);
+  background: var(--arc-accent);
+  color: var(--arc-on-accent);
+  font-weight: 650;
+}
+
+.arcane .filters .sort-controls {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.arcane .sort-select .MuiOutlinedInput-root {
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .sort-select .MuiSelect-select {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px 0 15px !important;
+  cursor: pointer;
+}
+
+.arcane .sort-select .MuiSelect-icon {
+  display: none;
+}
+
+.arcane .sort-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--arc-text);
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+
+.arcane .sort-value::before {
+  content: "Sortieren:";
+  color: var(--arc-muted);
+  font-weight: 450;
+}
+
+.arcane .sort-chevron {
+  flex-shrink: 0;
+  color: var(--arc-muted);
+  font-size: 18px !important;
+}
+
+.arcane .sort-controls .MuiToggleButton-root {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--arc-line);
+  border-radius: 999px;
+  background: var(--arc-surface);
+  color: var(--arc-accent);
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .sort-controls .MuiToggleButton-root:hover {
+  border-color: var(--arc-accent-line);
+  background: var(--arc-accent-soft);
+}
+
+.arcane .sort-controls .MuiToggleButton-root svg {
+  font-size: 18px;
+}
+
+/* ── Recipe cards ── */
+
+.arcane #recipes {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.arcane #recipes > a {
+  display: block;
+  border-radius: var(--arc-radius);
+}
+
+.arcane #recipes > a:focus-visible {
+  outline: 3px solid var(--arc-accent);
+  outline-offset: 3px;
+}
+
+.arcane .recipe-card {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--arc-radius);
+  background: var(--arc-surface-2);
+  text-align: center;
+  box-shadow: var(--arc-shadow);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.arcane .recipe-card:hover {
+  background: var(--arc-surface-2);
+  box-shadow: var(--arc-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.arcane .recipe-card .image-container {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+}
+
+.arcane .recipe-card img,
+.arcane .recipe-card .missingImage {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.arcane .recipe-card:hover img {
+  transform: scale(1.03);
+}
+
+.arcane .recipe-card .recipe-card-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 20px 20px;
+  background: linear-gradient(180deg, rgba(6, 14, 10, 0) 0%, rgba(6, 14, 10, 0.55) 40%, rgba(6, 14, 10, 0.86) 100%);
+}
+
+.arcane .recipe-card h3 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 1.45rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.arcane .recipe-card .creator {
+  display: block;
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  font-style: normal;
+}
+
+.arcane .recipe-card .rating {
+  --color-bright: #d9ffe8;
+  --color-dark: #6fd99b;
+  margin: 0 0 8px;
+}
+
+.arcane .recipe-card .rating:empty {
+  display: none;
+}
+
+.arcane .recipe-card .recipe-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.arcane .recipe-card .label {
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.arcane .cooking-time-box {
+  top: 12px;
+  right: 12px;
+  min-height: auto;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(6, 14, 10, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+}
+
+.arcane .cooking-time-box svg {
+  font-size: 15px;
+}
+
+.arcane .cooking-time-box p {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+/* Recipes without a photo: the guardian hides behind a soft blur, a small
+   easter egg for anyone who looks closely. */
+.arcane .recipe-card .missingImage {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #1b1e20;
+}
+
+.arcane .recipe-card .missingImage::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  background: url('/le-grand-gardien.png') center 62% / auto 88% no-repeat;
+  filter: blur(24px) saturate(0.95);
+  opacity: 0.6;
+  transform: scale(1.02);
+  transition: transform 0.5s ease;
+}
+
+.arcane .recipe-card .missingImage-furious::after {
+  background-image: url('/le-grand-gardien-furieux.png');
+}
+
+.arcane .recipe-card-placeholder:hover .missingImage::after {
+  transform: scale(1.06);
+}
+
+.arcane .recipe-card-placeholder .recipe-card-body {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 11, 8, 0) 0%,
+    rgba(4, 11, 8, 0.03) 20%,
+    rgba(4, 11, 8, 0.16) 42%,
+    rgba(4, 11, 8, 0.42) 64%,
+    rgba(4, 11, 8, 0.78) 100%
+  );
+}
+
+/* ── Recipe page: hero ── */
+
+.arcane .recipePage {
+  background: transparent;
+}
+
+.arcane .recipeHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+  /* The text sets the height; the photo only fills it, so portrait photos
+     can't stretch the hero and long titles grow it instead of being cut. */
+  min-height: clamp(340px, 52vh, 480px);
+  margin-bottom: 28px;
+  overflow: hidden;
+  border: 1px solid var(--arc-line);
+  border-radius: 26px;
+  background: var(--arc-surface);
+  box-shadow: var(--arc-shadow);
+}
+
+/* Without photos the hero is just the title card. */
+.arcane .recipeHero:has(.recipeHeroPlaceholder) {
+  grid-template-columns: 1fr;
+  min-height: 0;
+}
+
+.arcane .recipeHero:has(.recipeHeroPlaceholder) .recipeHeroMedia {
+  display: none;
+}
+
+.arcane .recipeHeroMedia {
+  position: relative;
+  overflow: hidden;
+  background: var(--arc-surface-2);
+}
+
+.arcane .recipeHeroMedia > .image-carousel {
+  position: absolute;
+  inset: 0;
+}
+
+.arcane .recipeHeroMedia .image-carousel,
+.arcane .recipeHeroMedia .image-carousel-viewport,
+.arcane .recipeHeroMedia .image-carousel-track,
+.arcane .recipeHeroMedia .image-carousel-slide {
+  height: 100%;
+}
+
+.arcane .recipeHeroMedia .image-carousel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.arcane .recipeHeroMedia .carousel-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.arcane .recipeHeroMedia .image-carousel-dots {
+  bottom: 14px;
+}
+
+.arcane .recipeHeroInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 44px);
+  color: var(--arc-text);
+}
+
+.arcane .recipeHeroTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.arcane .recipeHeroEyebrow {
+  color: var(--arc-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.arcane .recipeHeroInfo {
+  min-width: 0;
+}
+
+.arcane .recipeHeroInfo h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  /* Only breaks a word that would not fit on a line by itself. */
+  overflow-wrap: break-word;
+}
+
+.arcane .recipeHeroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.arcane .recipeHeroMeta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.arcane .recipeHero .recipeDescription {
+  max-width: 60ch;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--arc-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.arcane .recipeHeroActions {
+  flex-shrink: 0;
+}
+
+.arcane .recipeHeroActions .MuiIconButton-root {
+  color: var(--arc-muted);
+}
+
+.arcane .recipeHeroActions .MuiIconButton-root:hover {
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+}
+
+/* ── Recipe page: ingredients and steps ── */
+
+.arcane .recipeBody {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.arcane .recipeBody > .card {
+  position: sticky;
+  top: 92px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--arc-line);
+  border-radius: var(--arc-radius);
+  background: var(--arc-surface);
+  color: var(--arc-text);
+  box-shadow: var(--arc-shadow);
+}
+
+.arcane .recipeBody > .card > h2,
+.arcane .recipeBody .recipeSectionTitle {
+  margin: 0 0 16px;
+  font-size: 1.45rem;
+}
+
+.arcane .recipeBody .ingredients-list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.arcane .recipeBody .portions-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0 8px 16px;
+  border-bottom: 1px solid var(--arc-line);
+}
+
+.arcane .recipeBody .portions-row .warning-message {
+  flex-basis: 100%;
+  margin-left: 0;
+}
+
+.arcane .recipeBody .portions-amount-and-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  gap: 12px;
+}
+
+.arcane .recipeBody .portions-label-container {
+  display: flex;
+  align-items: center;
+}
+
+.arcane .recipeBody .portions-label {
+  color: var(--arc-text);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+/* Amounts are editable: a quiet tinted pill, outlined on hover and focus. */
+.arcane .recipeBody .portions-amount,
+.arcane .recipeBody .ingredient-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: text;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.arcane .recipeBody .portions-amount,
+.arcane .recipeBody .ingredient-amount {
+  width: 80px;
+  min-width: 80px;
+  height: 26px;
+  font-size: 0.82rem;
+}
+
+.arcane .recipeBody .portions-amount:hover,
+.arcane .recipeBody .ingredient-amount:hover {
+  border-color: var(--arc-accent-line);
+}
+
+.arcane .recipeBody .portions-amount:focus-within,
+.arcane .recipeBody .ingredient-amount:focus-within {
+  border-color: var(--arc-accent);
+  background: var(--arc-surface);
+}
+
+.arcane .recipeBody .clickable-amount,
+.arcane .recipeBody .clickable-portions {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+}
+
+.arcane .recipeBody .ingredient-amount .amount-input,
+.arcane .recipeBody .portions-amount .portions-input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--arc-accent);
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  outline: none;
+  box-shadow: none;
+}
+
+.arcane .recipeBody .ingredient-item {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition: background 0.15s ease;
+}
+
+.arcane .recipeBody .ingredient-item:hover {
+  background: var(--arc-surface-2);
+}
+
+.arcane .recipeBody .ingredient-amount-and-name {
+  align-items: center;
+  gap: 12px;
+}
+
+.arcane .recipeBody .ingredient-name {
+  color: var(--arc-text);
+}
+
+.arcane .recipeBody .yeast-conversion {
+  color: var(--arc-muted);
+  font-size: 0.78rem;
+}
+
+.arcane .recipeBody .ingredients-list h3 {
+  margin: 20px 0 6px;
+  padding: 0 8px;
+  color: var(--arc-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.arcane .recipeBody .recipeSteps {
+  margin-top: 0;
+}
+
+.arcane .recipeStep {
+  position: relative;
+  isolation: isolate;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+}
+
+.arcane .recipeStep:last-child {
+  padding-bottom: 0;
+}
+
+.arcane .stepCounter {
+  flex: 0 0 32px;
+  width: 32px;
+  padding-top: 14px;
+}
+
+.arcane .stepCounterCircle {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border: 1px solid var(--arc-accent-line);
+  border-radius: 50%;
+  background: var(--arc-surface);
+  color: var(--arc-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 30px;
+  box-shadow: none;
+}
+
+.arcane .recipeStep:not(:first-child) .stepCounterTopLine,
+.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
+  left: 15px;
+  width: 2px;
+  background: var(--arc-line);
+}
+
+.arcane .recipeStep:not(:first-child) .stepCounterTopLine {
+  height: 30px;
+}
+
+.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
+  top: 46px;
+  height: auto;
+}
+
+.arcane .recipeStepContent {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--arc-line);
+  border-radius: 16px;
+  background: var(--arc-surface);
+  color: var(--arc-text);
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .recipeStepContent > .image-carousel {
+  margin-bottom: 14px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.arcane .recipeStep .carousel-image {
+  width: 100%;
+  height: clamp(180px, 24vw, 300px);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.arcane .instructionText {
+  display: block;
+  max-width: 70ch;
+  margin: 0;
+  color: var(--arc-text);
+  font-family: var(--arc-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Legacy labels still used on recipe pages. */
+.arcane .recipeLabel {
+  border: 0;
+  background: var(--arc-accent-soft) !important;
+  color: var(--arc-accent) !important;
+  box-shadow: none;
+}
+
+.arcane .recipeLabel svg {
+  color: var(--arc-accent) !important;
+}
+
+/* ── Image carousel controls ── */
+
+.arcane .image-carousel-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 14, 10, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.arcane .image-carousel-btn:hover {
+  background: rgba(6, 14, 10, 0.75);
+}
+
+.arcane .image-carousel-dot {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.arcane .image-carousel-dot.active {
+  background: #fff;
+}
+
+/* ── Forms (login, registration) and legal pages ── */
+
+.arcane .content > form {
+  max-width: 440px;
+  margin: 8vh auto;
+  padding: 32px;
+  border: 1px solid var(--arc-line);
+  border-radius: 24px;
+  background: var(--arc-surface);
+  box-shadow: var(--arc-shadow);
+}
+
+.arcane .content > form .MuiOutlinedInput-root {
+  border-radius: var(--arc-radius-sm);
+}
+
+.arcane .content > form h3 {
+  margin-top: 0;
+  font-size: 1.9rem;
+}
+
+.arcane .content > .MuiAlert-root {
+  max-width: 440px;
+  margin: 20px auto 0;
+  border-radius: 14px;
+}
+
+.arcane .arcane-prose {
+  max-width: 860px;
+  margin: 40px auto 72px;
+  padding: clamp(24px, 4vw, 52px);
+  border: 1px solid var(--arc-line);
+  border-radius: 26px;
+  background: var(--arc-surface);
+  box-shadow: var(--arc-shadow);
+}
+
+.arcane .arcane-prose h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+.arcane .arcane-prose h2 {
+  margin-top: 2.2rem;
+  font-size: 1.35rem;
+}
+
+.arcane .arcane-prose p,
+.arcane .arcane-prose li {
+  color: var(--arc-text);
+  line-height: 1.75;
+}
+
+/* ── Footer ── */
+
+.arcane footer {
+  border-top: 1px solid var(--arc-line);
+  background: transparent;
+  color: var(--arc-muted);
+  font-size: 0.82rem;
+}
+
+.arcane footer .link {
+  color: var(--arc-muted);
+}
+
+.arcane footer .link:hover {
+  color: var(--arc-accent);
+}
+
+/* ── Popovers rendered outside .arcane ── */
+
+.sort-menu-paper,
+.search-paper {
+  margin-top: 6px;
+  border: 1px solid var(--arc-line);
+  border-radius: 14px !important;
+  background: var(--arc-surface) !important;
+  color: var(--arc-text) !important;
+  box-shadow: var(--arc-shadow-lg) !important;
+}
+
+.sort-menu-paper .MuiMenuItem-root {
+  margin: 2px 6px;
+  border-radius: 8px;
+  color: inherit;
+  font-family: var(--arc-sans);
+  font-size: 0.88rem;
+}
+
+.sort-menu-paper .MuiMenuItem-root:hover {
+  background: var(--arc-surface-2);
+}
+
+.sort-menu-paper .MuiMenuItem-root.Mui-selected,
+.sort-menu-paper .MuiMenuItem-root.Mui-selected:hover {
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+  font-weight: 600;
+}
+
+.search-paper .MuiAutocomplete-listbox {
+  max-height: 320px;
+  padding: 6px;
+}
+
+.search-paper .MuiAutocomplete-option {
+  margin: 2px 0;
+  padding: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: inherit;
+}
+
+.search-paper .search-result {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: inherit;
+  font-family: var(--arc-sans);
+  font-size: 0.9rem;
+  font-weight: 550;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.search-paper .MuiAutocomplete-option:hover .search-result,
+.search-paper .MuiAutocomplete-option.Mui-focused .search-result,
+.search-paper .MuiAutocomplete-option[aria-selected="true"] .search-result {
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+}
+
+.search-paper .MuiAutocomplete-noOptions,
+.search-paper .MuiAutocomplete-loading {
+  padding: 12px;
+  color: var(--arc-muted);
+  font-family: var(--arc-sans);
+  font-size: 0.86rem;
+}
+
+/* ── Responsive ── */
+
+@media screen and (max-width: 1200px) {
+  .arcane header {
+    width: calc(100% - 48px);
+    gap: 16px;
+  }
+
+  .arcane .content {
+    padding: 24px 24px 64px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .arcane .recipeHero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .arcane .recipeHeroMedia {
+    height: clamp(240px, 45vw, 340px);
+  }
+
+  .arcane .recipeHeroInfo {
+    padding: 24px;
+  }
+
+  .arcane .recipeBody {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .arcane .recipeBody > .card {
+    position: static;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  /* Two rows: logo and actions, then a full-width search. */
+  .arcane header {
+    position: sticky;
+    top: 8px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    width: calc(100% - 24px);
+    margin: 8px auto 0;
+    padding: 8px 8px 10px 14px;
+    border-radius: 16px;
+  }
+
+  .arcane #logo a {
+    width: 85px;
+    height: 34px;
+  }
+
+  .arcane .header-buttons {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .arcane .search-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+  }
+
+  .arcane .content {
+    padding: 18px 12px 56px;
+  }
+
+  /* Chips scroll in their own row; sorting sits below them. */
+  .arcane .filters {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .arcane .filter-list {
+    flex-basis: 100%;
+    margin-right: -12px;
+  }
+
+  .arcane #recipes {
+    gap: 16px;
+  }
+
+  .arcane .recipe-card,
+  .arcane .recipe-card img,
+  .arcane .recipe-card .missingImage {
+    min-height: 320px;
+  }
+
+  .arcane .recipe-card .recipe-card-body {
+    padding: 80px 16px 16px;
+  }
+
+  .arcane .recipeHero {
+    border-radius: 20px;
+  }
+
+
+  .arcane .recipeHeroInfo {
+    padding: 20px;
+  }
+
+  .arcane .recipeBody > .card {
+    padding: 18px;
+  }
+
+  .arcane .recipeStep {
+    gap: 10px;
+  }
+
+  .arcane .recipeStepContent {
+    padding: 14px 16px;
+  }
+
+  .arcane .content > form {
+    margin: 4vh auto;
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcane .recipe-card,
+  .arcane .recipe-card img,
+  .arcane .recipe-card .missingImage::after {
+    transition: none;
+  }
+
+  .arcane .recipe-card:hover,
+  .arcane .recipe-card:hover img {
+    transform: none;
+  }
+}
