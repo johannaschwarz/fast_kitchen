@@ -17,3 +17,16 @@ export function parseRecipeListParams(params) {
     sortOrder: sortOrders.includes(order) ? order : 'DESC',
   };
 }
+
+// API path for a gallery listing; shared by the page and server rendering.
+export function recipeListPath({ filters, search, sortByOption, sortOrder }) {
+  const params = new URLSearchParams();
+  params.append('sort_by', sortByOption);
+  params.append('sort_order', sortOrder);
+  filters.forEach((filter) => params.append('categories', filter));
+  if (search) {
+    params.append('search', search);
+  }
+  const filtered = filters.length > 0 || search.length > 0;
+  return (filtered ? 'recipe/filtered?' : 'recipe/all?') + params;
+}

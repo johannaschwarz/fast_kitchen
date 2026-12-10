@@ -85,6 +85,13 @@ class Recipe(RecipeBase):
     clicks: int | None = None
 
 
+class RecipePreview(BaseModel):
+    """The public part of a recipe, shown in link previews without the gate."""
+
+    title: str
+    description: str | None = None
+
+
 class RecipeListing(BaseModel):
     """A slimmer recipe model for listings."""
 

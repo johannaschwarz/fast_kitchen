@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseRecipeListParams, recipeCategories } from './recipeListParams.js';
+import { parseRecipeListParams, recipeCategories, recipeListPath } from './recipeListParams.js';
 
 test('invalid URL values fall back to a usable recipe list', () => {
   assert.deepEqual(parseRecipeListParams(new URLSearchParams(
@@ -29,4 +29,13 @@ test('missing parameters use the default list selections', () => {
   assert.deepEqual(parseRecipeListParams(new URLSearchParams()), {
     filters: [], search: '', sortByOption: 'Clicks', sortOrder: 'DESC',
   });
+});
+
+test('listing path uses the filtered endpoint only when filtering or searching', () => {
+  const base = { filters: [], search: '', sortByOption: 'Clicks', sortOrder: 'DESC' };
+  assert.equal(recipeListPath(base), 'recipe/all?sort_by=Clicks&sort_order=DESC');
+  assert.equal(
+    recipeListPath({ ...base, filters: ['Vegan', 'Asia'], search: 'Tofu' }),
+    'recipe/filtered?sort_by=Clicks&sort_order=DESC&categories=Vegan&categories=Asia&search=Tofu',
+  );
 });

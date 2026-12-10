@@ -1,5 +1,5 @@
 // Filters.js
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { ArrowDownward, ArrowUpward, KeyboardArrowDown } from '@mui/icons-material';
 import { ToggleButton } from '@mui/material';
 import FormControl from '@mui/material/FormControl';
@@ -8,9 +8,12 @@ import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import { API_BASE, gateFetch } from './Config';
 import Filter from './Filter';
+import { InitialDataContext } from './contexts.js';
 import { recipeCategories } from './recipeListParams.js';
 
 const defaultFilters = ['Vegan', 'Vegetarisch'];
+const withCategories = (categories) => [...new Set([...defaultFilters, ...categories])]
+    .filter((category) => recipeCategories.includes(category));
 
 const SORT_LABELS = {
     Clicks: 'Aufrufe',
@@ -27,20 +30,20 @@ function Filters({
     setSortByOption,
     setSortOrder,
 }) {
-    const [filters, setFilters] = useState(defaultFilters);
+    const initialData = useContext(InitialDataContext);
+    const [filters, setFilters] = useState(() => (
+        initialData.categories ? withCategories(initialData.categories) : defaultFilters
+    ));
 
     useEffect(() => {
+        if (initialData.categories) return;
         gateFetch(API_BASE + 'category/all')
             .then((response) => response.json())
-            .then((categories) => {
-                let newFilters = [...new Set([...defaultFilters, ...categories])]
-                    .filter((category) => recipeCategories.includes(category));
-                setFilters(newFilters);
-            })
+            .then((categories) => setFilters(withCategories(categories)))
             .catch((err) => {
                 console.log(err.message);
             });
-    }, []);
+    }, [initialData.categories]);
 
     const handleSortByChange = (event) => {
         setSortByOption(event.target.value);

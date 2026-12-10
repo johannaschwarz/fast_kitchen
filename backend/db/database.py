@@ -11,6 +11,7 @@ from models.recipe import (
     Recipe,
     RecipeBase,
     RecipeListing,
+    RecipePreview,
     RecipeStep,
     UnitEnum,
 )
@@ -45,6 +46,15 @@ class Database(ABC):
 
         Returns:
             The ID of the new recipe.
+        """
+
+    @abstractmethod
+    async def get_recipe_preview(self, recipe_id: int) -> RecipePreview:
+        """
+        Get the title and description of a recipe, without counting a view.
+
+        Raises:
+            NotFoundException if the recipe could not be found.
         """
 
     @abstractmethod
@@ -274,6 +284,24 @@ class MySQLDatabase(Database):
         await asyncio.gather(*queries)
 
         return id_
+
+    async def get_recipe_preview(self, recipe_id: int) -> RecipePreview:
+        """
+        Get the title and description of a recipe, without counting a view.
+
+        Raises:
+            NotFoundException: if the recipe could not be found.
+        """
+        rows = await self._run_query(
+            "SELECT Title, Description FROM Recipes WHERE RecipeID = %s",
+            (recipe_id,),
+        )
+        if not rows:
+            raise NotFoundException(
+                f"Recipe with id {recipe_id} not found in database."
+            )
+        title, description = rows[0]
+        return RecipePreview(title=title, description=description)
 
     async def get_recipe(self, recipe_id: int) -> Recipe:
         """
