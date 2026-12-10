@@ -1,9 +1,13 @@
 import asyncio
 import os
+import sqlite3
+import unicodedata
 from abc import ABC, abstractmethod
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from enum import StrEnum
+from pathlib import Path
 
-import aiomysql
 from exceptions import NotFoundException
 from models.recipe import (
     CategoryEnum,
@@ -17,7 +21,7 @@ from models.recipe import (
 )
 from models.user import UserInDB
 from pydantic import ValidationError
-from utils import load_config, load_credentials, run_background_task
+from utils import run_background_task
 
 
 class SortByEnum(StrEnum):
@@ -37,7 +41,7 @@ class SortOrderEnum(StrEnum):
 
 
 class Database(ABC):
-    """A MySQL database class."""
+    """The recipe database."""
 
     @abstractmethod
     async def create_recipe(self, recipe: RecipeBase, user: UserInDB):
@@ -194,43 +198,77 @@ class Database(ABC):
         """
 
 
-class MySQLDatabase(Database):
-    """A MySQL database class."""
+SCHEMA = (Path(__file__).parent / "schema.sql").read_text(encoding="utf-8")
 
-    CONFIG = load_config()
-    CREDENTIALS = load_credentials()
-    # The pool is per backend process and keeps idle connections open. Two
-    # processes with 7 connections each can exhaust a small MySQL user limit.
-    MAX_POOL_SIZE = max(1, int(os.getenv("DB_POOL_SIZE", "2")))
-    # Recycle idle connections before MySQL's wait_timeout closes them.
-    POOL_RECYCLE_SECONDS = max(1, int(os.getenv("DB_POOL_RECYCLE_SECONDS", "30")))
 
-    def __init__(self, mysql_pool):
-        self.pool = mysql_pool
+def fold(value: str | None) -> str | None:
+    """Lower-case and drop accents, so "Müsli" matches "musli" as it did in MariaDB."""
+    if value is None:
+        return None
+    decomposed = unicodedata.normalize("NFKD", value)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+def _compare_folded(left: str, right: str) -> int:
+    left_key, right_key = fold(left), fold(right)
+    return (left_key > right_key) - (left_key < right_key)
+
+
+@dataclass
+class _Result:
+    rows: list[tuple]
+    lastrowid: int | None
+    rowcount: int
+
+
+class SQLiteDatabase(Database):
+    """The recipe database in a local SQLite file.
+
+    One connection on one thread: statements run one at a time off the event
+    loop, so concurrent requests need no locking of their own.
+    """
+
+    PATH = os.getenv("DATABASE_PATH", "assets/fastkitchen.sqlite3")
+
+    def __init__(self, path: str):
+        self._path = path
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sqlite")
+        self._conn: sqlite3.Connection | None = None
 
     @staticmethod
-    async def create():
-        pool = await aiomysql.create_pool(
-            minsize=1,
-            maxsize=MySQLDatabase.MAX_POOL_SIZE,
-            pool_recycle=MySQLDatabase.POOL_RECYCLE_SECONDS,
-            host=MySQLDatabase.CONFIG["database_ip"],
-            port=int(MySQLDatabase.CONFIG["database_port"]),
-            user=MySQLDatabase.CREDENTIALS["database_user"],
-            password=MySQLDatabase.CREDENTIALS["database_password"],
-            db=MySQLDatabase.CREDENTIALS["database_name"],
-            autocommit=True,
-            connect_timeout=10,
-        )
-        return MySQLDatabase(pool)
+    async def create(path: str | None = None) -> "SQLiteDatabase":
+        database = SQLiteDatabase(path or SQLiteDatabase.PATH)
+        await database._call(database._open)
+        return database
 
-    async def _run_query(self, query, values=None):
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cur:
-                await cur.execute(query, values)
+    def _open(self) -> None:
+        # isolation_level=None: autocommit, like the former MySQL pool.
+        conn = sqlite3.connect(self._path, isolation_level=None)
+        conn.execute("PRAGMA journal_mode = WAL")
+        conn.execute("PRAGMA synchronous = NORMAL")
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.create_function("fold", 1, fold, deterministic=True)
+        conn.create_collation("fold", _compare_folded)
+        conn.executescript(SCHEMA)
+        self._conn = conn
 
-                rows = await cur.fetchall()
-                return rows
+    async def _call(self, function, *args):
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(self._executor, function, *args)
+
+    def _execute_sync(self, sql: str, values: tuple) -> _Result:
+        cursor = self._conn.execute(sql, values)
+        try:
+            return _Result(cursor.fetchall(), cursor.lastrowid, cursor.rowcount)
+        finally:
+            cursor.close()
+
+    async def _execute(self, sql: str, values: tuple = ()) -> _Result:
+        return await self._call(self._execute_sync, sql, tuple(values))
+
+    async def _run_query(self, query: str, values: tuple = ()) -> list[tuple]:
+        return (await self._execute(query, values)).rows
 
     async def create_recipe(self, recipe: RecipeBase, user: UserInDB) -> int:
         """
@@ -239,49 +277,29 @@ class MySQLDatabase(Database):
         Returns:
             The ID of the new recipe.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "INSERT INTO Recipes (Title, Description, CookingTime, CoverImage, Portions, UserID) VALUES (%s, %s, %s, %s, %s, %s)"
-                val = (
-                    recipe.title,
-                    recipe.description,
-                    recipe.cooking_time,
-                    recipe.cover_image
-                    if recipe.cover_image and recipe.cover_image > 0
-                    else None,
-                    recipe.portions,
-                    user.id_,
-                )
-                await cursor.execute(sql, val)
-
-                id_ = cursor.lastrowid
-
-        queries = [
-            asyncio.gather(
-                *(self.create_category(category, id_) for category in recipe.categories)
+        result = await self._execute(
+            "INSERT INTO Recipes (Title, Description, CookingTime, CoverImage, Portions, UserID) VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                recipe.title,
+                recipe.description,
+                recipe.cooking_time,
+                recipe.cover_image
+                if recipe.cover_image and recipe.cover_image > 0
+                else None,
+                recipe.portions,
+                user.id_,
             ),
-            asyncio.gather(
-                *(
-                    self._create_ingredient(ingredient, id_)
-                    for ingredient in recipe.ingredients
-                )
-            ),
-            asyncio.gather(
-                *(self._create_recipe_step(step, id_) for step in recipe.steps)
-            ),
-        ]
+        )
+        id_ = result.lastrowid
 
-        if recipe.gallery_images:
-            queries.append(
-                asyncio.gather(
-                    *(
-                        self._add_recipe_to_image(id_, image_id)
-                        for image_id in recipe.gallery_images
-                    )
-                )
-            )
-
-        await asyncio.gather(*queries)
+        for category in recipe.categories:
+            await self.create_category(category, id_)
+        for ingredient in recipe.ingredients:
+            await self._create_ingredient(ingredient, id_)
+        for step in recipe.steps:
+            await self._create_recipe_step(step, id_)
+        for image_id in recipe.gallery_images or []:
+            await self._add_recipe_to_image(id_, image_id)
 
         return id_
 
@@ -293,7 +311,7 @@ class MySQLDatabase(Database):
             NotFoundException: if the recipe could not be found.
         """
         rows = await self._run_query(
-            "SELECT Title, Description FROM Recipes WHERE RecipeID = %s",
+            "SELECT Title, Description FROM Recipes WHERE RecipeID = ?",
             (recipe_id,),
         )
         if not rows:
@@ -318,7 +336,7 @@ class MySQLDatabase(Database):
 
         recipe, categories, ingredients, images, steps = await asyncio.gather(
             self._run_query(
-                "SELECT r.RecipeID, r.Title, r.Description, r.CookingTime, r.CoverImage, r.Portions, u.Username, u.UserID, r.Clicks FROM Recipes r, Users u WHERE r.RecipeID = %s AND r.UserID = u.UserID",
+                "SELECT r.RecipeID, r.Title, r.Description, r.CookingTime, r.CoverImage, r.Portions, u.Username, u.UserID, r.Clicks FROM Recipes r, Users u WHERE r.RecipeID = ? AND r.UserID = u.UserID",
                 (recipe_id,),
             ),
             self.get_categories_by_recipe(recipe_id),
@@ -365,7 +383,7 @@ class MySQLDatabase(Database):
         Increase the number of clicks for a recipe in the database.
         """
         await self._run_query(
-            "UPDATE Recipes SET Clicks = Clicks + 1 WHERE RecipeID = %s", (recipe_id,)
+            "UPDATE Recipes SET Clicks = Clicks + 1 WHERE RecipeID = ?", (recipe_id,)
         )
 
     async def get_all_recipes(
@@ -385,36 +403,39 @@ class MySQLDatabase(Database):
         """
         if not search_string:
             search_string = ""
+        # Both are enum values, never user text.
+        order_by = f"{SortByEnum(sort_by)}"
+        if order_by == SortByEnum.TITLE:
+            order_by += " COLLATE fold"
+        order_by += f" {SortOrderEnum(sort_order)}"
 
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                if limit:
-                    limitation_query = " LIMIT %s"
-                    limit_parameters = (limit,)
-                    if page:
-                        limitation_query += " OFFSET %s"
-                        limit_parameters = (limit, (page - 1) * limit)
-                else:
-                    limitation_query = ""
-                    limit_parameters = tuple()
+        if limit:
+            limitation_query = " LIMIT ?"
+            limit_parameters = (limit,)
+            if page:
+                limitation_query += " OFFSET ?"
+                limit_parameters = (limit, (page - 1) * limit)
+        else:
+            limitation_query = ""
+            limit_parameters = tuple()
 
-                if filter_categories:
-                    await cursor.execute(
-                        f"SELECT DISTINCT r.RecipeID, r.Title, r.Description, r.CoverImage, r.UserID, r.Clicks, r.CookingTime FROM Recipes r, Categories c WHERE (r.Title LIKE CONCAT('%%', %s, '%%') OR r.Description LIKE CONCAT('%%', %s, '%%')) AND c.RecipeID = r.RecipeID AND c.Category IN ({', '.join(['%s'] * len(filter_categories))}) GROUP BY r.RecipeID HAVING COUNT(c.Category) = %s ORDER BY {sort_by} {sort_order} {limitation_query};",
-                        (
-                            search_string,
-                            search_string,
-                            *filter_categories,
-                            len(filter_categories),
-                        )
-                        + limit_parameters,
-                    )
-                else:
-                    await cursor.execute(
-                        f"SELECT RecipeID, Title, Description, CoverImage, UserID, Clicks, CookingTime FROM Recipes WHERE Title LIKE CONCAT('%%', %s, '%%') OR Description LIKE CONCAT('%%', %s, '%%') ORDER BY {sort_by} {sort_order} {limitation_query}",
-                        (search_string, search_string) + limit_parameters,
-                    )
-                result = await cursor.fetchall()
+        matches = "(fold(r.Title) LIKE '%' || fold(?) || '%' OR fold(r.Description) LIKE '%' || fold(?) || '%')"
+        if filter_categories:
+            result = await self._run_query(
+                f"SELECT DISTINCT r.RecipeID, r.Title, r.Description, r.CoverImage, r.UserID, r.Clicks, r.CookingTime FROM Recipes r, Categories c WHERE {matches} AND c.RecipeID = r.RecipeID AND c.Category IN ({', '.join(['?'] * len(filter_categories))}) GROUP BY r.RecipeID HAVING COUNT(c.Category) = ? ORDER BY {order_by}{limitation_query}",
+                (
+                    search_string,
+                    search_string,
+                    *filter_categories,
+                    len(filter_categories),
+                )
+                + limit_parameters,
+            )
+        else:
+            result = await self._run_query(
+                f"SELECT r.RecipeID, r.Title, r.Description, r.CoverImage, r.UserID, r.Clicks, r.CookingTime FROM Recipes r WHERE {matches} ORDER BY {order_by}{limitation_query}",
+                (search_string, search_string) + limit_parameters,
+            )
         recipes = []
         recipe_categories, creators = await asyncio.gather(
             asyncio.gather(*(self.get_categories_by_recipe(r[0]) for r in result)),
@@ -433,9 +454,6 @@ class MySQLDatabase(Database):
             categories,
             creator,
         ) in zip(result, recipe_categories, creators):
-            # if not image:
-            #     images = await self._get_gallery_images_by_recipe(id_)
-            #     image = images[0] if images else None
             try:
                 recipes.append(
                     RecipeListing(
@@ -462,12 +480,9 @@ class MySQLDatabase(Database):
         Returns:
             A list of recipe IDs.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "SELECT RecipeID FROM Categories WHERE Category = %s"
-                val = (category,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchall()
+        result = await self._run_query(
+            "SELECT RecipeID FROM Categories WHERE Category = ?", (category,)
+        )
         return [recipe_id for (recipe_id,) in result]
 
     async def update_recipe(self, recipe: Recipe):
@@ -477,20 +492,19 @@ class MySQLDatabase(Database):
         Raises:
             UpdateFailedException: if the recipe could not be updated.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "UPDATE Recipes SET Title = %s, Description = %s, CookingTime = %s, CoverImage = %s, Portions = %s WHERE RecipeID = %s"
-                val = (
-                    recipe.title,
-                    recipe.description,
-                    recipe.cooking_time,
-                    recipe.cover_image
-                    if recipe.cover_image and recipe.cover_image > 0
-                    else None,
-                    recipe.portions,
-                    recipe.id_,
-                )
-                await cursor.execute(sql, val)
+        await self._execute(
+            "UPDATE Recipes SET Title = ?, Description = ?, CookingTime = ?, CoverImage = ?, Portions = ? WHERE RecipeID = ?",
+            (
+                recipe.title,
+                recipe.description,
+                recipe.cooking_time,
+                recipe.cover_image
+                if recipe.cover_image and recipe.cover_image > 0
+                else None,
+                recipe.portions,
+                recipe.id_,
+            ),
+        )
 
         await self._update_categories_by_recipe(recipe)
         await self._update_ingredients_by_recipe(recipe)
@@ -504,36 +518,28 @@ class MySQLDatabase(Database):
         Returns:
             True if the recipe was deleted, False otherwise.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "DELETE FROM Recipes WHERE RecipeID = %s"
-                val = (recipe_id,)
-                await cursor.execute(sql, val)
-
-                if cursor.rowcount == 0:
-                    raise NotFoundException(
-                        f"Recipe with id {recipe_id} not found in database."
-                    )
+        result = await self._execute(
+            "DELETE FROM Recipes WHERE RecipeID = ?", (recipe_id,)
+        )
+        if result.rowcount == 0:
+            raise NotFoundException(
+                f"Recipe with id {recipe_id} not found in database."
+            )
 
     async def is_authorized(self, user_id: int, recipe_id: int) -> bool:
         """Check if the user is authorized to access the recipe."""
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "SELECT IsAdmin, Disabled FROM Users WHERE UserID = %s"
-                val = (user_id,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchone()
-                is_admin, disabled = result
-                if disabled:
-                    return False
-                if is_admin:
-                    return True
-            async with conn.cursor() as cursor:
-                sql = "SELECT UserId FROM Recipes WHERE RecipeID = %s"
-                val = (recipe_id,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchone()
-                return result[0] == user_id
+        rows = await self._run_query(
+            "SELECT IsAdmin, Disabled FROM Users WHERE UserID = ?", (user_id,)
+        )
+        is_admin, disabled = rows[0]
+        if disabled:
+            return False
+        if is_admin:
+            return True
+        rows = await self._run_query(
+            "SELECT UserID FROM Recipes WHERE RecipeID = ?", (recipe_id,)
+        )
+        return rows[0][0] == user_id
 
     async def _create_recipe_step(self, recipe_step: RecipeStep, recipe_id: int):
         """
@@ -542,13 +548,11 @@ class MySQLDatabase(Database):
         Returns:
             The ID of the new recipe step.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "INSERT INTO RecipeSteps (RecipeID, OrderID, Step) VALUES (%s, %s, %s)"
-                val = (recipe_id, recipe_step.order_id, recipe_step.step)
-                await cursor.execute(sql, val)
-
-                id_ = cursor.lastrowid
+        result = await self._execute(
+            "INSERT INTO RecipeSteps (RecipeID, OrderID, Step) VALUES (?, ?, ?)",
+            (recipe_id, recipe_step.order_id, recipe_step.step),
+        )
+        id_ = result.lastrowid
         if not recipe_step.images:
             return
         for image_id in recipe_step.images:
@@ -561,14 +565,10 @@ class MySQLDatabase(Database):
         Returns:
             A list of recipe steps.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = (
-                    "SELECT StepID, OrderID, Step FROM RecipeSteps WHERE RecipeID = %s"
-                )
-                val = (recipe_id,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchall()
+        result = await self._run_query(
+            "SELECT StepID, OrderID, Step FROM RecipeSteps WHERE RecipeID = ? ORDER BY StepID",
+            (recipe_id,),
+        )
         steps = []
         for step_id, order_id, step in result:
             images = await self._get_images_by_recipe_step(step_id)
@@ -577,12 +577,9 @@ class MySQLDatabase(Database):
 
     async def _update_recipe_steps_by_recipe(self, recipe: Recipe):
         """Update the steps for a recipe in the database."""
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "Delete FROM RecipeSteps WHERE RecipeID = %s"
-                val = (recipe.id_,)
-                await cursor.execute(sql, val)
-
+        await self._execute(
+            "DELETE FROM RecipeSteps WHERE RecipeID = ?", (recipe.id_,)
+        )
         for step in recipe.steps:
             await self._create_recipe_step(step, recipe.id_)
 
@@ -593,16 +590,10 @@ class MySQLDatabase(Database):
         Returns:
             The ID of the new image.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                # aiomysql's bytes escaper is incompatible with PyMySQL 1.2.3.
-                # Bind hex text and decode in MySQL to preserve the original bytes.
-                sql = "INSERT INTO Images (Image) VALUES (UNHEX(%s))"
-                val = (image.hex(),)
-                await cursor.execute(sql, val)
-
-                id_ = cursor.lastrowid
-        return id_
+        result = await self._execute(
+            "INSERT INTO Images (Image) VALUES (?)", (sqlite3.Binary(image),)
+        )
+        return result.lastrowid
 
     async def get_image(self, image_id: int) -> bytes:
         """
@@ -610,22 +601,16 @@ class MySQLDatabase(Database):
 
         Raises:
             NotFoundException: if the image could not be found.
-            ValidationError: if the image could not be validated.
 
         Returns:
             The image object.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "SELECT Image FROM Images WHERE ImageID = %s"
-                val = (image_id,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchone()
-                if cursor.rowcount == 0:
-                    raise NotFoundException(
-                        f"Image with id {image_id} not found in database."
-                    )
-        return result[0]
+        rows = await self._run_query(
+            "SELECT Image FROM Images WHERE ImageID = ?", (image_id,)
+        )
+        if not rows:
+            raise NotFoundException(f"Image with id {image_id} not found in database.")
+        return bytes(rows[0][0])
 
     async def delete_image(self, image_id: int):
         """
@@ -634,7 +619,7 @@ class MySQLDatabase(Database):
         Raises:
             NotFoundException: if the image could not be found.
         """
-        await self._run_query("DELETE FROM Images WHERE ImageID = %s", (image_id,))
+        await self._run_query("DELETE FROM Images WHERE ImageID = ?", (image_id,))
 
     async def get_images_by_recipe(self, recipe_id: int) -> list[int]:
         """
@@ -643,8 +628,10 @@ class MySQLDatabase(Database):
         Returns:
             A list of image IDs.
         """
-        sql = "SELECT ImageID FROM Images WHERE RecipeID = %s ORDER BY ImageID"
-        result = await self._run_query(sql, (recipe_id,))
+        result = await self._run_query(
+            "SELECT ImageID FROM Images WHERE RecipeID = ? ORDER BY ImageID",
+            (recipe_id,),
+        )
         return [image_id for (image_id,) in result]
 
     async def _get_gallery_images_by_recipe(self, recipe_id: int) -> list[int]:
@@ -654,20 +641,22 @@ class MySQLDatabase(Database):
         Returns:
             A list of images.
         """
-        sql = "SELECT i.ImageID FROM Images i, Recipes r WHERE i.RecipeID = %s AND r.RecipeID = i.RecipeID AND i.StepID IS NULL AND i.ImageID != r.CoverImage"
-        result = await self._run_query(sql, (recipe_id,))
+        result = await self._run_query(
+            "SELECT i.ImageID FROM Images i, Recipes r WHERE i.RecipeID = ? AND r.RecipeID = i.RecipeID AND i.StepID IS NULL AND i.ImageID != r.CoverImage ORDER BY i.ImageID",
+            (recipe_id,),
+        )
         return [image_id for (image_id,) in result]
 
     async def _update_images_by_recipe(self, recipe: Recipe):
         """
         Update the images for a recipe in the database.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "SELECT ImageID FROM Images WHERE RecipeID = %s"
-                val = (recipe.id_,)
-                await cursor.execute(sql, val)
-                current_images = [image_id for (image_id,) in await cursor.fetchall()]
+        current_images = [
+            image_id
+            for (image_id,) in await self._run_query(
+                "SELECT ImageID FROM Images WHERE RecipeID = ?", (recipe.id_,)
+            )
+        ]
         recipe_images = set(recipe.gallery_images) | {recipe.cover_image}
         deleted_images = [
             image_id for image_id in current_images if image_id not in recipe_images
@@ -684,21 +673,17 @@ class MySQLDatabase(Database):
         """
         Add a recipe to an image in the database.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "UPDATE Images SET RecipeID = %s WHERE ImageID = %s"
-                val = (recipe_id, image_id)
-                await cursor.execute(sql, val)
+        await self._execute(
+            "UPDATE Images SET RecipeID = ? WHERE ImageID = ?", (recipe_id, image_id)
+        )
 
     async def _add_recipe_step_to_image(self, step_id: int, image_id: int):
         """
         Add a recipe step to an image in the database.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "UPDATE Images SET StepID = %s WHERE ImageID = %s"
-                val = (step_id, image_id)
-                await cursor.execute(sql, val)
+        await self._execute(
+            "UPDATE Images SET StepID = ? WHERE ImageID = ?", (step_id, image_id)
+        )
 
     async def _get_images_by_recipe_step(self, step_id: int) -> list[int]:
         """
@@ -707,12 +692,9 @@ class MySQLDatabase(Database):
         Returns:
             A list of images.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "SELECT ImageID FROM Images WHERE StepID = %s"
-                val = (step_id,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchall()
+        result = await self._run_query(
+            "SELECT ImageID FROM Images WHERE StepID = ? ORDER BY ImageID", (step_id,)
+        )
         return [image_id for (image_id,) in result]
 
     async def _delete_image(self, image_id: int):
@@ -722,25 +704,19 @@ class MySQLDatabase(Database):
         Raises:
             NotFoundException: if the image could not be found.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "DELETE FROM Images WHERE ImageID = %s"
-                val = (image_id,)
-                await cursor.execute(sql, val)
-
-                if cursor.rowcount == 0:
-                    raise NotFoundException(
-                        f"Image with id {image_id} not found in database."
-                    )
+        result = await self._execute(
+            "DELETE FROM Images WHERE ImageID = ?", (image_id,)
+        )
+        if result.rowcount == 0:
+            raise NotFoundException(f"Image with id {image_id} not found in database.")
 
     async def delete_unused_images(self):
         """
         Delete all images that are not used in any recipe.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "DELETE FROM Images WHERE RecipeID IS NULL AND TimeStamp < DATE_SUB(NOW(), INTERVAL 1 DAY)"
-                await cursor.execute(sql)
+        await self._execute(
+            "DELETE FROM Images WHERE RecipeID IS NULL AND TimeStamp < datetime('now', '-1 day')"
+        )
 
     async def create_category(self, category: CategoryEnum, recipe_id: int):
         """
@@ -748,11 +724,10 @@ class MySQLDatabase(Database):
         """
         if category not in CategoryEnum:
             return
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "INSERT INTO Categories (RecipeID, Category) VALUES (%s, %s)"
-                val = (recipe_id, category)
-                await cursor.execute(sql, val)
+        await self._execute(
+            "INSERT INTO Categories (RecipeID, Category) VALUES (?, ?)",
+            (recipe_id, category),
+        )
 
     async def get_categories_by_recipe(self, recipe_id: int) -> list[CategoryEnum]:
         """
@@ -762,7 +737,7 @@ class MySQLDatabase(Database):
             A list of categories.
         """
         result = await self._run_query(
-            "SELECT Category FROM Categories WHERE RecipeID = %s", (recipe_id,)
+            "SELECT Category FROM Categories WHERE RecipeID = ?", (recipe_id,)
         )
         return [category for (category,) in result]
 
@@ -770,12 +745,9 @@ class MySQLDatabase(Database):
         """
         Update the categories for a recipe in the database.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "DELETE FROM Categories WHERE RecipeID = %s"
-                val = (recipe.id_,)
-                await cursor.execute(sql, val)
-
+        await self._execute(
+            "DELETE FROM Categories WHERE RecipeID = ?", (recipe.id_,)
+        )
         for category in recipe.categories:
             await self.create_category(category, recipe.id_)
 
@@ -784,7 +756,7 @@ class MySQLDatabase(Database):
         Delete a category from the database.
         """
         await self._run_query(
-            "DELETE FROM Categories WHERE RecipeID = %s AND Category = %s",
+            "DELETE FROM Categories WHERE RecipeID = ? AND Category = ?",
             (recipe_id, category),
         )
 
@@ -806,15 +778,16 @@ class MySQLDatabase(Database):
         """
         Create a new ingredient in the database.
         """
-        sql = "INSERT INTO Ingredients (RecipeID, Ingredient, Unit, Amount, IngredientGroup) VALUES (%s, %s, %s, %s, %s)"
-        val = (
-            recipe_id,
-            ingredient.name,
-            str(ingredient.unit),
-            ingredient.amount,
-            ingredient.group,
+        await self._execute(
+            "INSERT INTO Ingredients (RecipeID, Ingredient, Unit, Amount, IngredientGroup) VALUES (?, ?, ?, ?, ?)",
+            (
+                recipe_id,
+                ingredient.name,
+                str(ingredient.unit),
+                ingredient.amount,
+                ingredient.group,
+            ),
         )
-        await self._run_query(sql, val)
 
     async def _get_ingredients_by_recipe(self, recipe_id: int) -> list[Ingredient]:
         """
@@ -824,7 +797,7 @@ class MySQLDatabase(Database):
             A list of ingredients.
         """
         result = await self._run_query(
-            "SELECT Ingredient, Unit, Amount, IngredientGroup FROM Ingredients WHERE RecipeID = %s",
+            "SELECT Ingredient, Unit, Amount, IngredientGroup FROM Ingredients WHERE RecipeID = ? ORDER BY IngredientID",
             (recipe_id,),
         )
         return [
@@ -836,12 +809,9 @@ class MySQLDatabase(Database):
         """
         Update the ingredients for a recipe in the database.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "DELETE FROM Ingredients WHERE RecipeID = %s"
-                val = (recipe.id_,)
-                await cursor.execute(sql, val)
-
+        await self._execute(
+            "DELETE FROM Ingredients WHERE RecipeID = ?", (recipe.id_,)
+        )
         for ingredient in recipe.ingredients:
             await self._create_ingredient(ingredient, recipe.id_)
 
@@ -855,17 +825,15 @@ class MySQLDatabase(Database):
         Returns:
             The user object.
         """
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "SELECT UserID, Username, Password, IsAdmin, Disabled FROM Users WHERE Username = %s"
-                val = (username,)
-                await cursor.execute(sql, val)
-                result = await cursor.fetchone()
-                if cursor.rowcount == 0:
-                    raise NotFoundException(
-                        f"User with username {username} not found in database."
-                    )
-                user_id, username, password, is_admin, disabled = result
+        rows = await self._run_query(
+            "SELECT UserID, Username, Password, IsAdmin, Disabled FROM Users WHERE Username = ?",
+            (username,),
+        )
+        if not rows:
+            raise NotFoundException(
+                f"User with username {username} not found in database."
+            )
+        user_id, username, password, is_admin, disabled = rows[0]
         return UserInDB(
             username=username,
             disabled=disabled,
@@ -886,11 +854,10 @@ class MySQLDatabase(Database):
         """
         if user_id is None:
             return None
-        sql = (
-            "SELECT Username, Password, IsAdmin, Disabled FROM Users WHERE UserID = %s"
+        result = await self._run_query(
+            "SELECT Username, Password, IsAdmin, Disabled FROM Users WHERE UserID = ?",
+            (user_id,),
         )
-        val = (user_id,)
-        result = await self._run_query(sql, val)
         if len(result) == 0:
             raise NotFoundException(f"User with id {user_id} not found in database.")
         username, password, is_admin, disabled = result[0]
@@ -905,29 +872,26 @@ class MySQLDatabase(Database):
     async def create_user(
         self, username: str, password: str, is_admin: bool
     ) -> UserInDB | None:
-        async with self.pool.acquire() as conn:
-            async with conn.cursor() as cursor:
-                sql = "INSERT INTO Users (Username, Password, IsAdmin, Disabled) VALUES (%s, %s, %s, 0)"
-                val = (username, password, is_admin)
-                try:
-                    await cursor.execute(sql, val)
-                except Exception as e:
-                    # aiomysql does not expose mysql.connector.errors.IntegrityError, so catch all and check message
-                    if "Duplicate entry" in str(e):
-                        raise ValueError("User already exists in database.")
-                    raise
+        try:
+            result = await self._execute(
+                "INSERT INTO Users (Username, Password, IsAdmin, Disabled) VALUES (?, ?, ?, 0)",
+                (username, password, int(is_admin)),
+            )
+        except sqlite3.IntegrityError as e:
+            raise ValueError("User already exists in database.") from e
 
-                if cursor.rowcount == 0:
-                    return None
-                user_id = cursor.lastrowid
+        if result.rowcount == 0:
+            return None
         return UserInDB(
             username=username,
             disabled=False,
-            id_=user_id,
+            id_=result.lastrowid,
             is_admin=is_admin,
             hashed_password=password,
         )
 
     async def close(self):
-        self.pool.close()
-        await self.pool.wait_closed()
+        if self._conn is not None:
+            await self._call(self._conn.close)
+            self._conn = None
+        self._executor.shutdown(wait=True)

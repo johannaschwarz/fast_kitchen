@@ -1,33 +1,33 @@
-from db.database import MySQLDatabase
+from db.database import SQLiteDatabase
 
-_db: MySQLDatabase | None = None
+_db: SQLiteDatabase | None = None
 
 
 async def init_database() -> None:
-    """Create the shared connection pool (call once at app startup)."""
+    """Open the shared database (call once at app startup)."""
     global _db
     if _db is None:
-        _db = await MySQLDatabase.create()
+        _db = await SQLiteDatabase.create()
 
 
 async def shutdown_database() -> None:
-    """Close the shared connection pool (call once at app shutdown)."""
+    """Close the shared database (call once at app shutdown)."""
     global _db
     if _db is not None:
         await _db.close()
         _db = None
 
 
-def _require_database() -> MySQLDatabase:
+def _require_database() -> SQLiteDatabase:
     if _db is None:
-        raise RuntimeError("Database pool is not initialized")
+        raise RuntimeError("Database is not initialized")
     return _db
 
 
 class AsyncDatabaseContextManager:
     """Async context manager that yields the shared database instance."""
 
-    async def __aenter__(self) -> MySQLDatabase:
+    async def __aenter__(self) -> SQLiteDatabase:
         return _require_database()
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
