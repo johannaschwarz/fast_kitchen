@@ -44,8 +44,8 @@ per-user login used for creating and editing recipes.
 
 ### How the browser gets access
 
-`POST /gate/unlock` sets a host-only `gate_token` cookie for the API domain
-(`api.flottekueche.de`). The cookie is `HttpOnly`, `SameSite=Lax`, and `Secure`
+`POST /gate/unlock` sets a host-only `gate_token` cookie for the API's host
+(`flottekueche.de`, where the API is served under `/api`). The cookie is `HttpOnly`, `SameSite=Lax`, and `Secure`
 when the request is HTTPS, so the frontend never handles the token itself. Image
 tags pointing at the API automatically send this cookie, and normal API calls
 use `credentials: 'include'`.
