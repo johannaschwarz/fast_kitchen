@@ -3,11 +3,11 @@ from typing import Annotated
 from db.database import Database, SortByEnum, SortOrderEnum
 from db.database_handler import AsyncDatabaseContextManager, get_database_connection
 from exceptions import NotFoundException, UpdateFailedException
-from fastapi import BackgroundTasks, Depends, HTTPException, Query, status
+from fastapi import BackgroundTasks, Depends, HTTPException, Query, Response, status
 from fastapi.routing import APIRouter
 from fastapi.security import OAuth2PasswordBearer
 from gate import GateRequired
-from models.recipe import CategoryEnum, Recipe, RecipeBase, RecipeListing
+from models.recipe import CategoryEnum, Recipe, RecipeBase, RecipeListing, RecipePreview
 from models.user import UserInDB
 from pydantic import ValidationError
 from routers.user_router import get_current_active_user
@@ -35,6 +35,21 @@ async def create_recipe(
     background_tasks.add_task(remove_unused_images)
 
     return Recipe(id_=id_, **recipe.model_dump())
+
+
+@recipe_router.get("/recipe/preview/{recipe_id}")
+async def get_recipe_preview(
+    recipe_id: int,
+    database: Annotated[Database, Depends(get_database_connection)],
+    response: Response,
+) -> RecipePreview:
+    """Title and description for link previews. Public: everything else needs the gate."""
+    try:
+        preview = await database.get_recipe_preview(recipe_id)
+    except NotFoundException as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from e
+    response.headers["Cache-Control"] = "public, max-age=300"
+    return preview
 
 
 @recipe_router.get("/recipe/specific/{recipe_id}")
