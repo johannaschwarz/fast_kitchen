@@ -1667,6 +1667,16 @@ body:has(.arcane) {
   }
 }
 
+/* On a recipe the header scrolls away with the page; only the list keeps it
+   in view. The ingredients card then sticks to the top instead of below it. */
+.arcane.recipePage header {
+  position: relative;
+}
+
+.arcane.recipePage .recipeBody > .card {
+  top: 24px;
+}
+
 /* iOS Safari zooms into any focused field whose text is under 16px. On touch
    screens, keep text fields at 16px or more (1em: never smaller than the
    text around them). */
