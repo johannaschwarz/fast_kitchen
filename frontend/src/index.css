@@ -315,89 +315,87 @@ footer .link {
     margin: 0 7%;
   }
 }
-/* ── Arcane greenhouse theme (non-editor pages, local experiment) ── */
+/* ── Arcane greenhouse theme (gallery, recipe, gate, login and legal pages) ──
+ * One set of tokens per theme; every rule below reads them. Pages opt in with
+ * the .arcane class. MUI popovers render outside .arcane, so .search-paper and
+ * .sort-menu-paper repeat the tokens on :root.
+ */
 
 :root {
-  --arc-page-bg: #e9f2ea;
+  --arc-bg: #edf2ea;
+  --arc-surface: #ffffff;
+  --arc-surface-2: #f4f8f2;
+  --arc-header: rgba(255, 255, 255, 0.82);
+  --arc-text: #14271d;
+  --arc-muted: #5b6f63;
+  --arc-accent: #1d7a50;
+  --arc-accent-hover: #166340;
+  --arc-on-accent: #ffffff;
+  --arc-accent-soft: rgba(29, 122, 80, 0.1);
+  --arc-accent-line: rgba(29, 122, 80, 0.28);
+  --arc-line: rgba(20, 39, 29, 0.1);
+  --arc-shadow-sm: 0 1px 2px rgba(20, 39, 29, 0.06);
+  --arc-shadow: 0 1px 2px rgba(20, 39, 29, 0.05), 0 10px 30px rgba(20, 39, 29, 0.08);
+  --arc-shadow-lg: 0 2px 4px rgba(20, 39, 29, 0.06), 0 18px 44px rgba(20, 39, 29, 0.14);
+  --arc-radius: 22px;
+  --arc-radius-sm: 12px;
+  --arc-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --arc-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --arc-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
 }
 
 :root[data-theme="dark"] {
-  --arc-page-bg: #050d0a;
+  --arc-bg: #0b1510;
+  --arc-surface: #13211a;
+  --arc-surface-2: #182a20;
+  --arc-header: rgba(19, 33, 26, 0.84);
+  --arc-text: #e5f1e9;
+  --arc-muted: #93ab9c;
+  --arc-accent: #6fd99b;
+  --arc-accent-hover: #8fe6b2;
+  --arc-on-accent: #07140d;
+  --arc-accent-soft: rgba(111, 217, 155, 0.12);
+  --arc-accent-line: rgba(111, 217, 155, 0.3);
+  --arc-line: rgba(229, 241, 233, 0.09);
+  --arc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --arc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
+  --arc-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 
+/* ── Page ── */
+
 body:has(.arcane) {
-  background-color: var(--arc-page-bg);
+  background-color: var(--arc-bg);
 }
 
 .arcane {
-  --arc-bg: #e9f2ea;
-  --arc-surface: rgba(255, 255, 255, 0.58);
-  --arc-surface-strong: rgba(255, 255, 255, 0.82);
-  --arc-text: #0e241a;
-  --arc-muted: #5f7a6d;
-  --arc-accent: #1f8f5f;
-  --arc-accent-2: #72d99a;
-  --arc-amber: #d97a2e;
-  --arc-line: rgba(14, 36, 26, 0.12);
-  --arc-glow: rgba(72, 205, 138, 0.22);
-  --arc-shadow: rgba(14, 36, 26, 0.14);
-
   position: relative;
   isolation: isolate;
-  font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+  min-height: 100vh;
+  font-family: var(--arc-sans);
   line-height: 1.55;
   color: var(--arc-text);
-  background:
-    radial-gradient(1000px 700px at 8% -10%, rgba(114, 217, 154, 0.28), transparent 60%),
-    radial-gradient(800px 600px at 95% 5%, rgba(217, 122, 46, 0.12), transparent 55%),
-    radial-gradient(900px 700px at 50% 110%, rgba(31, 143, 95, 0.16), transparent 60%),
-    var(--arc-bg);
-  transition: background-color 0.4s ease, color 0.4s ease;
+  background: var(--arc-bg);
+  scrollbar-color: var(--arc-accent-line) transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-:root[data-theme="dark"] .arcane {
-  --arc-bg: #050d0a;
-  --arc-surface: rgba(10, 26, 20, 0.64);
-  --arc-surface-strong: rgba(14, 34, 26, 0.84);
-  --arc-text: #e8f6ec;
-  --arc-muted: #8ca99a;
-  --arc-accent: #7ef0a6;
-  --arc-accent-2: #45c98a;
-  --arc-amber: #ffb45c;
-  --arc-line: rgba(232, 246, 236, 0.12);
-  --arc-glow: rgba(126, 240, 166, 0.2);
-  --arc-shadow: rgba(0, 0, 0, 0.45);
-
-  background:
-    radial-gradient(1100px 800px at 8% -10%, rgba(126, 240, 166, 0.16), transparent 60%),
-    radial-gradient(800px 600px at 95% 5%, rgba(255, 180, 92, 0.1), transparent 55%),
-    radial-gradient(1000px 800px at 50% 110%, rgba(69, 201, 138, 0.14), transparent 60%),
-    var(--arc-bg);
-}
-
-.arcane::before {
-  content: "";
-  position: fixed;
-  inset: -15%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 30% at 20% 30%, rgba(126, 240, 166, 0.18), transparent 70%),
-    radial-gradient(35% 28% at 80% 20%, rgba(255, 180, 92, 0.12), transparent 70%),
-    radial-gradient(45% 35% at 60% 80%, rgba(69, 201, 138, 0.16), transparent 70%);
-  filter: blur(50px);
-  opacity: 0.9;
-  animation: arcane-aurora 26s ease-in-out infinite alternate;
-}
-
+/* Fine paper grain over the whole page. */
 .arcane::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-image: var(--arc-noise), var(--arc-noise);
+  background-size: 150px 150px, 280px 280px;
+  background-position: 0 0, 70px 90px;
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+}
+
+:root[data-theme="dark"] .arcane::after {
+  opacity: 0.06;
 }
 
 .arcane > * {
@@ -405,53 +403,33 @@ body:has(.arcane) {
   z-index: 1;
 }
 
-@keyframes arcane-aurora {
-  0% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-
-  100% {
-    transform: translate3d(2%, 2%, 0) scale(1.08);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arcane::before {
-    animation: none;
-  }
-}
-
 .arcane ::selection {
   background: var(--arc-accent);
-  color: var(--arc-bg);
-}
-
-.arcane {
-  scrollbar-color: var(--arc-accent) transparent;
+  color: var(--arc-on-accent);
 }
 
 .arcane h1,
 .arcane h2,
 .arcane h3,
 .arcane h4 {
-  font-family: 'Avenir Next', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  font-family: var(--arc-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--arc-text);
   text-wrap: balance;
 }
 
 .arcane h1 {
-  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
 }
 
 .arcane h2 {
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
 }
 
 .arcane h3 {
-  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
 }
 
 .arcane .link {
@@ -459,75 +437,147 @@ body:has(.arcane) {
 }
 
 .arcane .link:hover {
-  color: var(--arc-amber);
-}
-
-.arcane header {
-  position: sticky;
-  top: 14px;
-  z-index: 30;
-  width: min(1400px, calc(100% - 28px));
-  margin: 14px auto 0;
-  padding: 10px 18px;
-  border: 1px solid var(--arc-line);
-  border-radius: 24px;
-  background: var(--arc-surface);
-  backdrop-filter: blur(24px) saturate(160%);
-  box-shadow: 0 20px 60px var(--arc-shadow);
-}
-
-@media screen and (max-width: 1200px) {
-  .arcane header {
-    position: static;
-    width: auto;
-    margin: 12px;
-    padding: 16px;
-    border-radius: 22px;
-  }
-}
-
-.arcane #logo img {
-  height: 56px;
-  filter: drop-shadow(0 0 18px var(--arc-glow));
-}
-
-.arcane .theme-toggle {
-  color: var(--arc-text);
-}
-
-.arcane .theme-toggle:hover {
-  background-color: var(--arc-line);
+  color: var(--arc-accent-hover);
+  text-decoration: underline;
 }
 
 .arcane .MuiCircularProgress-root {
   color: var(--arc-accent);
 }
 
-.arcane .search-bar .MuiOutlinedInput-root,
-.arcane .sort-controls .MuiOutlinedInput-root {
+.arcane .content {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 32px 72px;
+}
+
+/* ── Header ── */
+
+.arcane header {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  width: min(1296px, calc(100% - 64px));
+  margin: 12px auto 0;
+  padding: 8px 10px 8px 18px;
+  border: 1px solid var(--arc-line);
+  border-radius: 18px;
+  background: var(--arc-header);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--arc-shadow);
+}
+
+.arcane #logo {
+  grid-column: 1;
+  margin: 0;
+}
+
+/* The logo PNG is pale sage with ragged edges; use it as a mask so it takes
+   the theme's accent colour and stays crisp on both backgrounds. */
+.arcane #logo a {
+  display: block;
+  width: 100px;
+  height: 40px;
+  background-color: var(--arc-accent);
+  /* The artwork fills the middle ~78% x 62% of the PNG, slightly left of centre. */
+  -webkit-mask: url('/logo_text.png') calc(50% + 3px) 50% / auto 160% no-repeat;
+  mask: url('/logo_text.png') calc(50% + 3px) 50% / auto 160% no-repeat;
+}
+
+.arcane #logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.arcane .search-bar {
+  grid-column: 2;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  margin: 0 !important;
+}
+
+.arcane .header-buttons {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcane .theme-toggle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--arc-muted);
+}
+
+.arcane .theme-toggle:hover {
+  background-color: var(--arc-accent-soft);
+  color: var(--arc-accent);
+}
+
+.arcane .theme-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.arcane #login button,
+.arcane #create-recipe button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--arc-accent-line);
   border-radius: 999px;
-  background: var(--arc-surface-strong) !important;
-  box-shadow: inset 0 0 0 1px var(--arc-line);
+  background: transparent;
+  color: var(--arc-accent);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  box-shadow: none;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.arcane .search-bar .MuiOutlinedInput-root fieldset,
-.arcane .sort-controls .MuiOutlinedInput-root fieldset,
-.arcane .MuiOutlinedInput-root fieldset {
-  border-color: transparent !important;
+.arcane #create-recipe button {
+  border-color: transparent;
+  background: var(--arc-accent);
+  color: var(--arc-on-accent);
 }
 
-.arcane .search-bar .MuiOutlinedInput-root:hover fieldset,
-.arcane .search-bar .MuiOutlinedInput-root.Mui-focused fieldset,
-.arcane .sort-controls .MuiOutlinedInput-root:hover fieldset,
-.arcane .sort-controls .MuiOutlinedInput-root.Mui-focused fieldset,
-.arcane .MuiOutlinedInput-root:hover fieldset,
-.arcane .MuiOutlinedInput-root.Mui-focused fieldset {
-  border-color: var(--arc-accent) !important;
+.arcane #login button:hover,
+.arcane #create-recipe button:hover {
+  border-color: transparent;
+  background: var(--arc-accent-hover);
+  color: var(--arc-on-accent);
+  box-shadow: none;
 }
+
+/* ── Inputs (search, sort, forms) ── */
 
 .arcane .MuiOutlinedInput-root {
   border-radius: 999px;
-  background: var(--arc-surface-strong) !important;
+  background: var(--arc-surface) !important;
+  font-family: inherit;
+}
+
+.arcane .MuiOutlinedInput-root fieldset {
+  border-color: var(--arc-line) !important;
+  transition: border-color 0.18s ease;
+}
+
+.arcane .MuiOutlinedInput-root:hover fieldset {
+  border-color: var(--arc-accent-line) !important;
+}
+
+.arcane .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: var(--arc-accent) !important;
+  border-width: 1px !important;
 }
 
 .arcane .MuiInputBase-input,
@@ -537,305 +587,52 @@ body:has(.arcane) {
   font-family: inherit;
 }
 
+.arcane .MuiInputBase-input::placeholder {
+  color: var(--arc-muted);
+  opacity: 1;
+}
+
 .arcane .MuiInputLabel-root.Mui-focused {
   color: var(--arc-accent) !important;
 }
 
-.arcane .sort-controls .MuiToggleButton-root {
-  border: 1px solid var(--arc-line);
-  border-radius: 999px;
-  background: var(--arc-surface);
-  color: var(--arc-accent);
+.arcane .search-bar .MuiOutlinedInput-root {
+  min-height: 40px;
+  background: var(--arc-surface-2) !important;
 }
 
-.arcane .sort-controls .MuiToggleButton-root:hover {
-  background: var(--arc-line);
+.arcane .search-bar .MuiOutlinedInput-root.Mui-focused {
+  background: var(--arc-surface) !important;
 }
 
-.arcane #login button,
-.arcane #create-recipe button {
-  padding: 0.7rem 1.2rem;
-  border: 1px solid var(--arc-line);
-  border-radius: 999px;
-  background: var(--arc-surface-strong);
-  color: var(--arc-text);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: none;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+.arcane .search-bar .MuiInputAdornment-root {
+  color: var(--arc-muted) !important;
 }
 
-.arcane #login button:hover,
-.arcane #create-recipe button:hover {
-  background: var(--arc-accent);
-  color: var(--arc-bg);
-  box-shadow: 0 0 28px var(--arc-glow);
-  transform: translateY(-1px);
+.arcane .search-bar .MuiInputBase-input {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-size: 0.92rem;
 }
+
+/* ── Buttons ── */
 
 .arcane .btn {
-  padding: 0.8rem 1.3rem;
+  padding: 0.75rem 1.4rem;
   border: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2));
-  color: #04110b;
+  background: var(--arc-accent);
+  color: var(--arc-on-accent);
   font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  box-shadow: 0 12px 36px var(--arc-glow);
-  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.92rem;
+  font-weight: 650;
+  box-shadow: var(--arc-shadow-sm);
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
 .arcane .btn:hover {
-  background: linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2));
-  filter: brightness(1.08);
-  box-shadow: 0 16px 44px var(--arc-glow);
-  transform: translateY(-1px);
-}
-
-.arcane .filters {
-  position: relative;
-  z-index: 2;
-  width: fit-content;
-  max-width: 100%;
-  flex-wrap: nowrap;
-  padding: 8px;
-  border: 1px solid var(--arc-line);
-  border-radius: 999px;
-  background: var(--arc-surface);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 12px 40px var(--arc-shadow);
-  overflow-x: auto;
-}
-
-.arcane .filter-chip {
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--arc-text);
-  padding: 8px 15px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.arcane .filter-chip:hover {
-  background: var(--arc-line);
-  border-color: transparent;
-  box-shadow: none;
-  transform: none;
-}
-
-.arcane .filter-chip.active,
-:root:not([data-theme="dark"]) .arcane .filter-chip.active {
-  background: var(--arc-accent);
-  color: var(--arc-bg);
-  border-color: transparent;
-  box-shadow: 0 0 22px var(--arc-glow);
-}
-
-.arcane #recipes {
-  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-  gap: 28px;
-}
-
-.arcane .sort-controls {
-  padding: 18px 0;
-}
-
-.arcane .card,
-.arcane .imageCard,
-.arcane .recipe-card {
-  background: var(--arc-surface);
-  border: 1px solid var(--arc-line);
-  border-radius: 28px;
-  box-shadow: 0 20px 60px var(--arc-shadow);
-  backdrop-filter: blur(18px) saturate(140%);
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.arcane .recipe-card {
-  padding: 12px;
-  overflow: hidden;
-}
-
-.arcane .recipe-card:hover {
-  background: var(--arc-surface-strong);
-  border-color: var(--arc-line);
-  box-shadow: 0 28px 80px var(--arc-shadow), 0 0 40px var(--arc-glow);
-  transform: translateY(-6px);
-}
-
-.arcane .recipe-card img {
-  height: 260px;
-  border-radius: 20px;
-  transition: transform 0.5s ease;
-}
-
-.arcane .recipe-card:hover img {
-  transform: scale(1.04);
-}
-
-.arcane .recipe-card .image-container {
-  border-radius: 20px;
-}
-
-.arcane .recipe-card h3 {
-  margin: 14px 6px 2px;
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
-  color: var(--arc-text);
-}
-
-.arcane .recipe-card .creator,
-.arcane .recipe-card .time {
-  display: block;
-  margin: 0 6px 8px;
-  color: var(--arc-muted);
-  font-size: 0.68rem;
-  font-style: normal;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.arcane .recipe-card .rating {
-  --color-bright: #ffd58a;
-  --color-dark: var(--arc-amber);
-  margin: 0 6px 8px;
-}
-
-.arcane .recipe-card .label {
-  background: rgba(114, 217, 154, 0.12);
-  border: 1px solid rgba(114, 217, 154, 0.2);
-  border-radius: 999px;
-  color: var(--arc-accent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 5px 10px;
-  margin: 2px 3px 8px;
-  box-shadow: none;
-}
-
-:root[data-theme="dark"] .arcane .recipe-card .label {
-  background: rgba(126, 240, 166, 0.1);
-  border-color: rgba(126, 240, 166, 0.18);
-  color: var(--arc-accent);
-}
-
-.arcane .recipe-card .missingImage {
-  height: 260px;
-  background: linear-gradient(135deg, var(--arc-surface-strong), var(--arc-line));
-  border: 1px solid var(--arc-line);
-  color: var(--arc-accent);
-}
-
-.arcane .cooking-time-box {
-  top: 12px;
-  right: 12px;
-  min-height: auto;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(5, 13, 10, 0.58);
-  backdrop-filter: blur(12px);
-  color: #fff;
-}
-
-.arcane .cooking-time-box p {
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.arcane .recipePage {
-  background: transparent;
-}
-
-.arcane .imageCard:not(.recipeStepContent) {
-  padding: 0 28px 28px;
-  border-radius: 34px;
-  overflow: hidden;
-}
-
-.arcane .imageCard:not(.recipeStepContent) > .image-carousel {
-  margin: 0 -28px 24px;
-  border: none;
-  border-radius: 0 0 28px 28px;
-  box-shadow: none;
-}
-
-.arcane .imageCard:not(.recipeStepContent) .carousel-image {
-  height: clamp(320px, 48vw, 560px);
-  border-radius: 0;
-}
-
-.arcane .imageCard:not(.recipeStepContent) h2 {
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  letter-spacing: -0.05em;
-}
-
-.arcane .imageCard > p,
-.arcane .recipeDescription,
-.arcane .ingredients-list {
-  background: var(--arc-surface-strong);
-  border: 1px solid var(--arc-line);
-  border-radius: 18px;
-}
-
-.arcane .ingredients-list,
-.arcane .recipeDescription {
-  backdrop-filter: blur(14px);
-}
-
-.arcane .recipeStepContent {
-  padding: 20px;
-}
-
-.arcane .recipeStepContent > .image-carousel {
-  border: none;
-  box-shadow: none;
-}
-
-.arcane .instructionText {
-  display: block;
-  margin-top: 6px;
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  font-size: 1.06rem;
-  line-height: 1.7;
-}
-
-.arcane .stepCounterCircle {
-  border: 2px solid var(--arc-accent);
-  background: var(--arc-surface-strong);
-  color: var(--arc-accent);
-  box-shadow: 0 0 24px var(--arc-glow);
-}
-
-.arcane .recipeStep:not(:first-child) .stepCounterTopLine,
-.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
-  width: 2px;
-  background: linear-gradient(var(--arc-accent), transparent);
-}
-
-.arcane .recipeLabel {
-  background: rgba(114, 217, 154, 0.14) !important;
-  border: 1px solid rgba(114, 217, 154, 0.24);
-  color: var(--arc-accent) !important;
-  box-shadow: none;
-}
-
-.arcane .recipeLabel svg {
-  color: var(--arc-accent) !important;
-}
-
-:root[data-theme="dark"] .arcane .recipeLabel {
-  background: rgba(126, 240, 166, 0.1) !important;
-  border-color: rgba(126, 240, 166, 0.2);
+  background: var(--arc-accent-hover);
+  box-shadow: var(--arc-shadow-sm);
 }
 
 .arcane .deleteButton {
@@ -843,259 +640,169 @@ body:has(.arcane) {
 }
 
 .arcane .deleteButton:hover {
-  background: #ca5050;
+  background: #a33a3a;
 }
 
-.arcane .image-carousel-btn {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(5, 13, 10, 0.5);
-  backdrop-filter: blur(10px);
-}
-
-.arcane .image-carousel-btn:hover {
-  background: rgba(5, 13, 10, 0.78);
-}
-
-.arcane .image-carousel-dot {
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.arcane .image-carousel-dot.active {
-  background: var(--arc-accent);
-  box-shadow: 0 0 12px var(--arc-glow);
-}
-
-.arcane .content > form {
-  max-width: 460px;
-  margin: 10vh auto;
-  padding: 32px;
-  border: 1px solid var(--arc-line);
-  border-radius: 28px;
-  background: var(--arc-surface);
-  backdrop-filter: blur(24px);
-  box-shadow: 0 24px 80px var(--arc-shadow);
-}
-
-.arcane .content > form h3 {
-  margin-top: 0;
-  font-size: 2rem;
-}
-
-.arcane .content > .MuiAlert-root {
-  max-width: 460px;
-  margin: 20px auto 0;
-  border-radius: 16px;
-}
-
-.arcane .arcane-prose {
-  max-width: 900px;
-  margin: 48px auto 80px;
-  padding: clamp(24px, 4vw, 56px);
-  border: 1px solid var(--arc-line);
-  border-radius: 32px;
-  background: var(--arc-surface);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 24px 80px var(--arc-shadow);
-}
-
-.arcane .arcane-prose h1 {
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-}
-
-.arcane .arcane-prose h2 {
-  margin-top: 2.2rem;
-  font-size: 1.4rem;
-  letter-spacing: -0.02em;
-}
-
-.arcane .arcane-prose p,
-.arcane .arcane-prose li {
-  color: var(--arc-text);
-  line-height: 1.75;
-}
-
-.arcane footer {
-  border-top: 1px solid var(--arc-line);
-  background: transparent;
-  color: var(--arc-muted);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-}
-
-.arcane footer .link {
-  color: var(--arc-muted);
-}
-
-.arcane footer .link:hover {
-  color: var(--arc-accent);
-}
-
-.arcane .content {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 42px 32px 80px;
-}
-
-@media screen and (max-width: 800px) {
-  .arcane .content {
-    padding: 28px 18px 64px;
-  }
-
-  .arcane .filters {
-    width: 100%;
-    border-radius: 24px;
-  }
-
-  .arcane .recipe-card img,
-  .arcane .recipe-card .missingImage {
-    height: 220px;
-  }
-
-  .arcane .imageCard:not(.recipeStepContent) {
-    padding: 0 18px 20px;
-  }
-
-  .arcane .imageCard:not(.recipeStepContent) > .image-carousel {
-    margin: 0 -18px 18px;
-  }
-
-  .arcane .content > form {
-    margin: 4vh auto;
-    padding: 24px;
-  }
-}
-
-/* ── Arcane HUD refinements (local experiment) ── */
-
-.arcane {
-  --arc-gold: #a8791f;
-  --arc-gold-soft: rgba(168, 121, 31, 0.32);
-}
-
-:root[data-theme="dark"] .arcane {
-  --arc-gold: #e8c46a;
-  --arc-gold-soft: rgba(232, 196, 106, 0.3);
-}
-
-.arcane h1,
-.arcane h2,
-.arcane h3,
-.arcane h4 {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-
-.arcane h1,
-.arcane h2 {
-  text-shadow: 0 0 32px var(--arc-glow);
-}
-
-.arcane header {
-  border-color: var(--arc-gold-soft);
-}
-
-.arcane header::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -1px;
-  width: min(180px, 34%);
-  height: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, var(--arc-gold), transparent);
-  box-shadow: 0 0 14px var(--arc-gold);
-  pointer-events: none;
-}
-
-.arcane #logo img {
-  filter: drop-shadow(0 0 20px var(--arc-gold-soft));
-}
-
-.arcane #login button,
-.arcane #create-recipe button {
-  border: 1px solid transparent;
-  border-radius: 0;
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  background:
-    linear-gradient(var(--arc-surface-strong), var(--arc-surface-strong)) padding-box,
-    linear-gradient(135deg, var(--arc-gold), var(--arc-gold-soft)) border-box;
-  color: var(--arc-gold);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.arcane #login button:hover,
-.arcane #create-recipe button:hover {
-  background:
-    linear-gradient(var(--arc-gold), var(--arc-gold)) padding-box,
-    linear-gradient(135deg, var(--arc-gold), var(--arc-accent)) border-box;
-  color: var(--arc-bg);
-  box-shadow: 0 0 28px var(--arc-gold-soft);
-}
-
-.arcane .btn {
-  border: 1px solid transparent;
-  border-radius: 0;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  background:
-    linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2)) padding-box,
-    linear-gradient(135deg, var(--arc-gold), transparent) border-box;
-  color: #04110b;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.arcane .btn:hover {
-  background:
-    linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2)) padding-box,
-    linear-gradient(135deg, var(--arc-gold), transparent) border-box;
-}
+/* ── Gallery filter bar ── */
 
 .arcane .filters {
-  padding: 10px;
-  border-radius: 18px;
-  border-color: var(--arc-gold-soft);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.arcane .filter-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Fade the chips out at the edge instead of cutting them off. */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  padding-right: 32px;
+}
+
+.arcane .filter-list::-webkit-scrollbar {
+  display: none;
 }
 
 .arcane .filter-chip {
-  border: 1px solid transparent;
-  border-radius: 0;
-  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
-  background:
-    linear-gradient(var(--arc-surface), var(--arc-surface)) padding-box,
-    linear-gradient(135deg, var(--arc-gold-soft), transparent 70%) border-box;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 7px 15px;
+  border: 1px solid var(--arc-line);
+  border-radius: 999px;
+  background: var(--arc-surface);
   color: var(--arc-text);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: var(--arc-shadow-sm);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.arcane .filter-chip:hover {
+  border-color: var(--arc-accent-line);
+  color: var(--arc-accent);
 }
 
 .arcane .filter-chip.active,
 :root:not([data-theme="dark"]) .arcane .filter-chip.active {
+  border-color: var(--arc-accent);
   background: var(--arc-accent);
-  color: var(--arc-bg);
-  border-color: transparent;
-  box-shadow: 0 0 24px var(--arc-glow);
+  color: var(--arc-on-accent);
+  font-weight: 650;
 }
 
-.arcane .card,
-.arcane .imageCard,
-.arcane .recipe-card {
-  box-shadow:
-    0 20px 60px var(--arc-shadow),
-    inset 0 0 0 1px var(--arc-gold-soft);
-}
-
-.arcane .recipe-card {
+.arcane .filters .sort-controls {
+  flex-shrink: 0;
+  margin: 0;
   padding: 0;
-  min-height: 440px;
+}
+
+.arcane .sort-select .MuiOutlinedInput-root {
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .sort-select .MuiSelect-select {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px 0 15px !important;
+  cursor: pointer;
+}
+
+.arcane .sort-select .MuiSelect-icon {
+  display: none;
+}
+
+.arcane .sort-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--arc-text);
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+
+.arcane .sort-value::before {
+  content: "Sortieren:";
+  color: var(--arc-muted);
+  font-weight: 450;
+}
+
+.arcane .sort-chevron {
+  flex-shrink: 0;
+  color: var(--arc-muted);
+  font-size: 18px !important;
+}
+
+.arcane .sort-controls .MuiToggleButton-root {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--arc-line);
+  border-radius: 999px;
+  background: var(--arc-surface);
+  color: var(--arc-accent);
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .sort-controls .MuiToggleButton-root:hover {
+  border-color: var(--arc-accent-line);
+  background: var(--arc-accent-soft);
+}
+
+.arcane .sort-controls .MuiToggleButton-root svg {
+  font-size: 18px;
+}
+
+/* ── Recipe cards ── */
+
+.arcane #recipes {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.arcane #recipes > a {
+  display: block;
+  border-radius: var(--arc-radius);
+}
+
+.arcane #recipes > a:focus-visible {
+  outline: 3px solid var(--arc-accent);
+  outline-offset: 3px;
+}
+
+.arcane .recipe-card {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--arc-radius);
+  background: var(--arc-surface-2);
+  text-align: center;
+  box-shadow: var(--arc-shadow);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.arcane .recipe-card:hover {
+  background: var(--arc-surface-2);
+  box-shadow: var(--arc-shadow-lg);
+  transform: translateY(-3px);
 }
 
 .arcane .recipe-card .image-container {
@@ -1107,312 +814,158 @@ body:has(.arcane) {
 
 .arcane .recipe-card img,
 .arcane .recipe-card .missingImage {
+  width: 100%;
   height: 100%;
-  min-height: 440px;
+  min-height: 380px;
+  margin: 0;
   border-radius: 0;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.arcane .recipe-card:hover img {
+  transform: scale(1.03);
 }
 
 .arcane .recipe-card .recipe-card-body {
   position: absolute;
   inset: auto 0 0;
   z-index: 2;
-  padding: 120px 20px 20px;
-  background: linear-gradient(180deg, transparent, rgba(4, 11, 8, 0.84) 55%, rgba(4, 11, 8, 0.97));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 20px 20px;
+  background: linear-gradient(180deg, rgba(6, 14, 10, 0) 0%, rgba(6, 14, 10, 0.55) 40%, rgba(6, 14, 10, 0.86) 100%);
 }
 
 .arcane .recipe-card h3 {
   margin: 0 0 4px;
   color: #fff;
-  font-size: 1.55rem;
+  font-size: 1.45rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 
-.arcane .recipe-card .creator,
-.arcane .recipe-card .time {
-  margin: 0 0 6px;
-  color: rgba(255, 255, 255, 0.62);
+.arcane .recipe-card .creator {
+  display: block;
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  font-style: normal;
 }
 
 .arcane .recipe-card .rating {
-  margin: 0 0 10px;
+  --color-bright: #d9ffe8;
+  --color-dark: #6fd99b;
+  margin: 0 0 8px;
+}
+
+.arcane .recipe-card .rating:empty {
+  display: none;
 }
 
 .arcane .recipe-card .recipe-card-tags {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
 }
 
 .arcane .recipe-card .label {
   margin: 0;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.arcane .cooking-time-box {
+  top: 12px;
+  right: 12px;
+  min-height: auto;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(6, 14, 10, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #fff;
 }
 
-.arcane .recipe-card:hover .recipe-card-body {
-  background: linear-gradient(180deg, transparent, rgba(4, 11, 8, 0.78) 50%, rgba(4, 11, 8, 0.96));
+.arcane .cooking-time-box svg {
+  font-size: 15px;
 }
 
-.arcane .imageCard:not(.recipeStepContent) > .image-carousel {
+.arcane .cooking-time-box p {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+/* Recipes without a photo: the guardian keeps watch on a deep green tile. */
+.arcane .recipe-card .missingImage {
   position: relative;
-  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 25%, #2f5a43 0%, #1c3a2b 55%, #10241a 100%);
 }
 
-.arcane .imageCard:not(.recipeStepContent) > .image-carousel::after {
+.arcane .recipe-card .missingImage::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 46%;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, var(--arc-surface));
+  inset: 0;
+  background: url('/le-grand-gardien.png') center 30% / auto 52% no-repeat;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  transition: transform 0.5s ease;
 }
 
-@media screen and (max-width: 800px) {
-  .arcane .recipe-card {
-    min-height: 380px;
-  }
-
-  .arcane .recipe-card img,
-  .arcane .recipe-card .missingImage {
-    min-height: 380px;
-  }
-
-  .arcane .recipe-card .recipe-card-body {
-    padding: 90px 16px 16px;
-  }
+.arcane .recipe-card-placeholder:hover .missingImage::after {
+  transform: scale(1.04);
 }
 
-/* Local experiment: slim top bar */
-
-.arcane header {
-  padding: 6px 14px;
-  border-radius: 20px;
+.arcane .recipe-card-placeholder .recipe-card-body {
+  background: linear-gradient(180deg, rgba(6, 14, 10, 0) 0%, rgba(6, 14, 10, 0.45) 55%, rgba(6, 14, 10, 0.7) 100%);
 }
 
-.arcane #logo img {
-  height: 44px;
+/* ── Recipe page: hero ── */
+
+.arcane .recipePage {
+  background: transparent;
 }
-
-.arcane .theme-toggle {
-  width: 34px;
-  height: 34px;
-  padding: 6px;
-}
-
-.arcane .theme-toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-.arcane #login button,
-.arcane #create-recipe button {
-  padding: 0.48rem 0.9rem;
-  font-size: 0.66rem;
-}
-
-.arcane .search-bar .MuiOutlinedInput-root {
-  min-height: 40px;
-}
-
-.arcane .search-bar .MuiInputBase-input {
-  padding-top: 9px;
-  padding-bottom: 9px;
-  font-size: 0.85rem;
-}
-
-@media screen and (max-width: 1200px) {
-  .arcane header {
-    padding: 12px;
-  }
-}
-
-/* Local experiment: solid grainy background, header aligned to content width */
-
-.arcane {
-  background: var(--arc-bg);
-}
-
-:root[data-theme="dark"] .arcane {
-  background: var(--arc-bg);
-}
-
-.arcane::before {
-  display: none;
-}
-
-.arcane::after {
-  opacity: 0.07;
-}
-
-:root[data-theme="dark"] .arcane::after {
-  opacity: 0.09;
-}
-
-.arcane header {
-  width: min(1336px, calc(100% - 64px));
-  margin: 10px auto 0;
-}
-
-@media screen and (max-width: 1200px) {
-  .arcane header {
-    width: calc(100% - 64px);
-    margin: 10px auto 0;
-    padding: 12px;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  .arcane header {
-    width: calc(100% - 36px);
-  }
-}
-
-/* Local experiment: more grain, no gold, calmer HUD buttons */
-
-.arcane {
-  --arc-accent-soft: rgba(31, 143, 95, 0.24);
-  --arc-gold: var(--arc-accent);
-  --arc-gold-soft: var(--arc-accent-soft);
-  --arc-amber: var(--arc-accent);
-  --arc-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-}
-
-:root[data-theme="dark"] .arcane {
-  --arc-accent-soft: rgba(126, 240, 166, 0.24);
-  --arc-gold: var(--arc-accent);
-  --arc-gold-soft: var(--arc-accent-soft);
-  --arc-amber: var(--arc-accent);
-}
-
-.arcane::after {
-  background-image: var(--arc-noise), var(--arc-noise);
-  background-size: 150px 150px, 280px 280px;
-  background-position: 0 0, 70px 90px;
-  opacity: 0.14;
-  mix-blend-mode: soft-light;
-}
-
-:root[data-theme="dark"] .arcane::after {
-  opacity: 0.18;
-}
-
-.arcane header {
-  border-color: var(--arc-accent-soft);
-}
-
-.arcane header::after {
-  background: linear-gradient(90deg, transparent, var(--arc-accent), transparent);
-  box-shadow: 0 0 14px var(--arc-glow);
-}
-
-.arcane #logo img {
-  filter: drop-shadow(0 0 20px var(--arc-glow));
-}
-
-.arcane #login button,
-.arcane #create-recipe button {
-  border: 1px solid var(--arc-accent-soft);
-  border-radius: 12px;
-  clip-path: none;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent),
-    var(--arc-surface-strong);
-  color: var(--arc-accent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 transparent;
-  text-shadow: none;
-}
-
-.arcane #login button:hover,
-.arcane #create-recipe button:hover {
-  background: var(--arc-accent);
-  color: #04110b;
-  border-color: transparent;
-  box-shadow: 0 0 28px var(--arc-glow);
-}
-
-.arcane .btn {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  clip-path: none;
-  background: linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2));
-  color: #04110b;
-  box-shadow: 0 0 26px var(--arc-glow);
-}
-
-.arcane .btn:hover {
-  background: linear-gradient(135deg, var(--arc-accent), var(--arc-accent-2));
-  box-shadow: 0 0 38px var(--arc-glow);
-}
-
-.arcane .filters {
-  border-color: var(--arc-line);
-}
-
-.arcane .filter-chip {
-  border: 1px solid var(--arc-line);
-  border-radius: 999px;
-  clip-path: none;
-  background: var(--arc-surface);
-  color: var(--arc-text);
-  box-shadow: none;
-}
-
-.arcane .filter-chip:hover {
-  background: var(--arc-line);
-  border-color: var(--arc-accent-soft);
-}
-
-.arcane .filter-chip.active,
-:root:not([data-theme="dark"]) .arcane .filter-chip.active {
-  background: var(--arc-accent);
-  color: #04110b;
-  border-color: transparent;
-  box-shadow: 0 0 22px var(--arc-glow);
-}
-
-.arcane .card,
-.arcane .imageCard,
-.arcane .recipe-card {
-  box-shadow:
-    0 20px 60px var(--arc-shadow),
-    inset 0 0 0 1px var(--arc-line);
-}
-
-.arcane .recipe-card .rating {
-  --color-bright: #d9ffe8;
-  --color-dark: var(--arc-accent);
-}
-
-.arcane .recipeLabel {
-  border-color: var(--arc-accent-soft);
-}
-
-:root[data-theme="dark"] .arcane .recipeLabel {
-  border-color: var(--arc-accent-soft);
-}
-
-/* Local experiment: compact recipe hero and step rail */
 
 .arcane .recipeHero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
-  min-height: 420px;
-  margin-bottom: 26px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
+  min-height: 400px;
+  margin-bottom: 28px;
   overflow: hidden;
-  background: var(--arc-surface);
   border: 1px solid var(--arc-line);
-  border-radius: 32px;
-  box-shadow: 0 24px 80px var(--arc-shadow);
-  backdrop-filter: blur(18px) saturate(140%);
+  border-radius: 26px;
+  background: var(--arc-surface);
+  box-shadow: var(--arc-shadow);
+}
+
+/* Without photos the hero is just the title card. */
+.arcane .recipeHero:has(.recipeHeroPlaceholder) {
+  grid-template-columns: 1fr;
+  min-height: 0;
+}
+
+.arcane .recipeHero:has(.recipeHeroPlaceholder) .recipeHeroMedia {
+  display: none;
 }
 
 .arcane .recipeHeroMedia {
   position: relative;
-  min-height: 420px;
+  min-height: 400px;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--arc-surface-strong), var(--arc-line));
+  background: var(--arc-surface-2);
 }
 
 .arcane .recipeHeroMedia .image-carousel,
@@ -1430,8 +983,9 @@ body:has(.arcane) {
 
 .arcane .recipeHeroMedia .carousel-image {
   height: 100%;
-  min-height: 420px;
+  min-height: 400px;
   border-radius: 0;
+  object-fit: cover;
 }
 
 .arcane .recipeHeroMedia .image-carousel-dots {
@@ -1443,7 +997,8 @@ body:has(.arcane) {
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  padding: clamp(24px, 3vw, 40px);
+  padding: clamp(24px, 3vw, 44px);
+  color: var(--arc-text);
 }
 
 .arcane .recipeHeroTopline {
@@ -1451,151 +1006,73 @@ body:has(.arcane) {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 32px;
 }
 
 .arcane .recipeHeroEyebrow {
   color: var(--arc-accent);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .arcane .recipeHeroInfo h2 {
   margin: 0;
-  font-size: clamp(2rem, 3.4vw, 3.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 .arcane .recipeHeroMeta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
 }
 
-.arcane .recipeHero .recipeLabel {
-  background: rgba(114, 217, 154, 0.12) !important;
-  border: 1px solid var(--arc-accent-soft);
-  color: var(--arc-accent) !important;
-  box-shadow: none;
-}
-
-.arcane .recipeHero .recipeLabel svg {
-  color: var(--arc-accent) !important;
-}
-
-:root[data-theme="dark"] .arcane .recipeHero .recipeLabel {
-  background: rgba(126, 240, 166, 0.1) !important;
+.arcane .recipeHeroMeta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .arcane .recipeHero .recipeDescription {
-  margin: 0;
+  max-width: 60ch;
+  margin: 2px 0 0;
   padding: 0;
-  max-width: 58ch;
-  background: transparent;
   border: 0;
   border-radius: 0;
+  background: none;
   color: var(--arc-muted);
-  font-size: 0.98rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .arcane .recipeHeroActions {
   flex-shrink: 0;
 }
 
-.arcane .recipeHeroPlaceholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 420px;
+.arcane .recipeHeroActions .MuiIconButton-root {
   color: var(--arc-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
-/* Compact numbered step rail */
-
-.arcane .recipeSteps {
-  margin-top: 26px;
+.arcane .recipeHeroActions .MuiIconButton-root:hover {
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
 }
 
-.arcane .recipeStep {
-  position: relative;
-  isolation: isolate;
-  align-items: flex-start;
-  gap: 12px;
-  padding-bottom: 18px;
-}
-
-.arcane .recipeStep:last-child {
-  padding-bottom: 0;
-}
-
-.arcane .stepCounter {
-  flex: 0 0 30px;
-  width: 30px;
-}
-
-.arcane .stepCounterCircle {
-  width: 30px;
-  height: 30px;
-  margin-right: 0;
-  border-width: 2px;
-  line-height: 26px;
-  font-size: 0.8rem;
-}
-
-.arcane .recipeStep:not(:first-child) .stepCounterTopLine,
-.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
-  left: 14px;
-  width: 2px;
-}
-
-.arcane .recipeStepContent {
-  margin: 0;
-  padding: 16px 18px;
-}
-
-.arcane .recipeStep .carousel-image {
-  width: 100%;
-  height: clamp(180px, 26vw, 300px);
-  border-radius: 14px;
-}
-
-@media screen and (max-width: 900px) {
-  .arcane .recipeHero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .arcane .recipeHeroMedia {
-    min-height: 280px;
-  }
-
-  .arcane .recipeHeroMedia .carousel-image {
-    min-height: 280px;
-    height: 280px;
-  }
-
-  .arcane .recipeHeroPlaceholder {
-    min-height: 280px;
-  }
-
-  .arcane .recipeHeroInfo {
-    padding: 24px;
-  }
-}
-
-/* Local experiment: two-column recipe body, cleaner ingredients and steps */
+/* ── Recipe page: ingredients and steps ── */
 
 .arcane .recipeBody {
   display: grid;
-  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
   gap: 32px;
   align-items: start;
 }
@@ -1604,23 +1081,26 @@ body:has(.arcane) {
   position: sticky;
   top: 92px;
   margin: 0;
-  padding: 22px;
-  border-radius: 26px;
+  padding: 24px;
+  border: 1px solid var(--arc-line);
+  border-radius: var(--arc-radius);
+  background: var(--arc-surface);
+  color: var(--arc-text);
+  box-shadow: var(--arc-shadow);
 }
 
 .arcane .recipeBody > .card > h2,
 .arcane .recipeBody .recipeSectionTitle {
   margin: 0 0 16px;
-  font-size: 1.4rem;
-  letter-spacing: -0.02em;
+  font-size: 1.45rem;
 }
 
 .arcane .recipeBody .ingredients-list {
   margin: 0;
   padding: 0;
-  background: transparent;
   border: 0;
   border-radius: 0;
+  background: none;
 }
 
 .arcane .recipeBody .portions-row {
@@ -1628,10 +1108,11 @@ body:has(.arcane) {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
-  margin: 0 0 14px;
-  padding-bottom: 14px;
+  margin: 0 0 12px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--arc-line);
 }
 
 .arcane .recipeBody .portions-row .warning-message {
@@ -1640,651 +1121,74 @@ body:has(.arcane) {
 }
 
 .arcane .recipeBody .portions-amount-and-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   width: auto;
-  gap: 8px;
+  gap: 10px;
+}
+
+.arcane .recipeBody .portions-label-container {
+  display: flex;
+  align-items: center;
 }
 
 .arcane .recipeBody .portions-label {
   color: var(--arc-muted);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.arcane .recipeBody .clickable-portions {
-  width: auto;
-  color: var(--arc-accent);
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.arcane .recipeBody .ingredient-item {
-  margin: 0;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--arc-line);
-}
-
-.arcane .recipeBody .ingredient-item:last-child {
-  border-bottom: 0;
-}
-
-.arcane .recipeBody .ingredient-amount-and-name {
-  align-items: baseline;
-  gap: 12px;
-}
-
+/* Amounts are editable: a quiet tinted pill, outlined on hover and focus. */
+.arcane .recipeBody .portions-amount,
 .arcane .recipeBody .ingredient-amount {
-  width: 62px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--arc-accent-soft);
   color: var(--arc-accent);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-
-.arcane .recipeBody .ingredient-name {
-  color: var(--arc-text);
-}
-
-.arcane .recipeBody .ingredients-list h3 {
-  margin: 18px 0 4px;
-  color: var(--arc-muted);
-  font-family: inherit;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.arcane .recipeBody .yeast-conversion {
-  color: var(--arc-muted);
-  font-size: 0.76rem;
-}
-
-.arcane .recipeBody .recipeSteps {
-  margin-top: 0;
-}
-
-.arcane .recipeBody .recipeStepContent {
-  margin: 0;
-  padding: 0 0 8px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.arcane .recipeBody .recipeStepContent .image-carousel {
-  margin-bottom: 12px;
-  border: 0;
-  border-radius: 16px;
-  box-shadow: none;
-}
-
-.arcane .recipeBody .recipeStep .carousel-image {
-  height: clamp(180px, 24vw, 280px);
-  border-radius: 16px;
-}
-
-.arcane .recipeBody .instructionText {
-  margin: 0;
-  max-width: 72ch;
-  color: var(--arc-text);
-  font-size: 1.06rem;
-  line-height: 1.7;
-}
-
-.arcane .recipeBody .recipeStep:not(:first-child) .stepCounterTopLine,
-.arcane .recipeBody .recipeStep:not(:last-child) .stepCounterBottomLine {
-  background: var(--arc-accent-soft);
-}
-
-.arcane .recipeBody .recipeStep {
-  padding-bottom: 20px;
-}
-
-.arcane .recipeBody .recipeStep:last-child {
-  padding-bottom: 0;
-}
-
-@media screen and (max-width: 900px) {
-  .arcane .recipeBody {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .arcane .recipeBody > .card {
-    position: static;
-    top: auto;
-  }
-}
-
-/* Local experiment: recipe page dark HUD panels */
-
-.arcane.recipePage {
-  --recipe-surface: rgba(8, 31, 22, 0.78);
-  --recipe-surface-strong: rgba(10, 39, 28, 0.92);
-  --recipe-border: rgba(126, 240, 166, 0.18);
-  --recipe-text: #e8f6ec;
-  --recipe-muted: #9fc0ac;
-}
-
-:root[data-theme="dark"] .arcane.recipePage {
-  --recipe-surface: rgba(6, 22, 16, 0.86);
-  --recipe-surface-strong: rgba(10, 30, 21, 0.94);
-  --recipe-border: rgba(126, 240, 166, 0.16);
-  --recipe-text: #e8f6ec;
-  --recipe-muted: #8fae9f;
-}
-
-.arcane .recipeHero {
-  background: var(--recipe-surface);
-  border-color: var(--recipe-border);
-  box-shadow:
-    0 24px 80px var(--arc-shadow),
-    0 0 50px var(--arc-glow);
-}
-
-.arcane .recipeHeroMedia {
-  background: linear-gradient(135deg, var(--recipe-surface-strong), var(--recipe-surface));
-}
-
-.arcane .recipeHeroInfo {
-  color: var(--recipe-text);
-}
-
-.arcane .recipeHeroInfo h2 {
-  color: var(--recipe-text);
-}
-
-.arcane .recipeHero .recipeDescription {
-  color: var(--recipe-muted);
-}
-
-.arcane .recipeHeroActions .MuiIconButton-root {
-  color: var(--recipe-muted);
-}
-
-.arcane .recipeHeroActions .MuiIconButton-root:hover {
-  color: var(--arc-accent);
-  background: rgba(126, 240, 166, 0.1);
-}
-
-.arcane .recipeBody > .card {
-  background: var(--recipe-surface);
-  border-color: var(--recipe-border);
-  color: var(--recipe-text);
-  box-shadow:
-    0 20px 60px var(--arc-shadow),
-    0 0 40px var(--arc-glow);
-}
-
-.arcane .recipeBody > .card > h2,
-.arcane .recipeBody .recipeSectionTitle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--recipe-text);
-}
-
-.arcane .recipeBody > .card > h2::after,
-.arcane .recipeBody .recipeSectionTitle::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--arc-accent-soft), transparent);
-}
-
-.arcane .recipeBody .portions-row {
-  padding: 10px 12px;
-  border: 1px solid var(--recipe-border);
-  border-radius: 12px;
-  background: var(--recipe-surface-strong);
-}
-
-.arcane .recipeBody .portions-label {
-  color: var(--recipe-muted);
-}
-
-.arcane .recipeBody .clickable-portions {
-  color: var(--arc-accent);
-}
-
-.arcane .recipeBody .ingredient-item {
-  border-bottom-color: var(--recipe-border);
-  border-radius: 8px;
-  padding: 8px 10px;
-  transition: background 0.2s ease;
-}
-
-.arcane .recipeBody .ingredient-item:hover {
-  background: rgba(126, 240, 166, 0.07);
-}
-
-.arcane .recipeBody .ingredient-amount {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  min-width: 64px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(126, 240, 166, 0.1);
-  color: var(--arc-accent);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
   white-space: nowrap;
+  cursor: text;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
-
-.arcane .recipeBody .clickable-amount {
-  width: auto;
-  color: var(--arc-accent);
-  font-weight: 800;
-  text-align: center;
-}
-
-.arcane .recipeBody .ingredient-name {
-  color: var(--recipe-text);
-}
-
-.arcane .recipeBody .ingredients-list h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--recipe-muted);
-}
-
-.arcane .recipeBody .ingredients-list h3::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--recipe-border);
-}
-
-.arcane .recipeBody .yeast-conversion {
-  color: var(--recipe-muted);
-}
-
-.arcane .recipeBody .recipeStepContent {
-  padding: 18px 20px;
-  background: var(--recipe-surface);
-  border: 1px solid var(--recipe-border);
-  border-radius: 18px;
-  box-shadow: 0 16px 40px var(--arc-shadow);
-  backdrop-filter: blur(16px);
-  color: var(--recipe-text);
-}
-
-.arcane .recipeBody .recipeStepContent .image-carousel {
-  margin-bottom: 14px;
-}
-
-.arcane .recipeBody .instructionText {
-  color: var(--recipe-text);
-}
-
-.arcane .recipeBody .stepCounterCircle {
-  background: var(--arc-accent);
-  border-color: var(--arc-accent);
-  color: #04110b;
-  box-shadow: 0 0 20px var(--arc-glow);
-}
-
-.arcane .recipeBody .recipeStep:not(:first-child) .stepCounterTopLine,
-.arcane .recipeBody .recipeStep:not(:last-child) .stepCounterBottomLine {
-  background: var(--arc-accent-soft);
-}
-
-.arcane .recipeBody .recipeStep {
-  padding-bottom: 18px;
-}
-
-.arcane.recipePage header {
-  background: var(--recipe-surface);
-  border-color: var(--recipe-border);
-}
-
-.arcane.recipePage .theme-toggle {
-  color: var(--recipe-text);
-}
-
-.arcane.recipePage .theme-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Local experiment: recipe page uses the shared gallery palette */
-
-.arcane .recipeHero {
-  background: var(--arc-surface);
-  border-color: var(--arc-line);
-  box-shadow: 0 24px 80px var(--arc-shadow);
-}
-
-.arcane .recipeHeroMedia {
-  background: linear-gradient(135deg, var(--arc-surface-strong), var(--arc-line));
-}
-
-.arcane .recipeHeroInfo,
-.arcane .recipeHeroInfo h2 {
-  color: var(--arc-text);
-}
-
-.arcane .recipeHero .recipeDescription {
-  color: var(--arc-muted);
-}
-
-.arcane .recipeHeroActions .MuiIconButton-root {
-  color: var(--arc-muted);
-}
-
-.arcane .recipeHeroActions .MuiIconButton-root:hover {
-  color: var(--arc-accent);
-  background: var(--arc-line);
-}
-
-.arcane .recipeBody > .card {
-  background: var(--arc-surface);
-  border-color: var(--arc-line);
-  color: var(--arc-text);
-  box-shadow: 0 20px 60px var(--arc-shadow);
-}
-
-.arcane .recipeBody > .card > h2,
-.arcane .recipeBody .recipeSectionTitle {
-  color: var(--arc-text);
-}
-
-.arcane .recipeBody .portions-row {
-  background: var(--arc-surface-strong);
-  border-color: var(--arc-line);
-}
-
-.arcane .recipeBody .portions-label {
-  color: var(--arc-muted);
-}
-
-.arcane .recipeBody .ingredient-item {
-  border-bottom-color: var(--arc-line);
-}
-
-.arcane .recipeBody .ingredient-item:hover {
-  background: var(--arc-line);
-}
-
-.arcane .recipeBody .ingredient-name {
-  color: var(--arc-text);
-}
-
-.arcane .recipeBody .ingredients-list h3 {
-  color: var(--arc-muted);
-}
-
-.arcane .recipeBody .ingredients-list h3::after {
-  background: var(--arc-line);
-}
-
-.arcane .recipeBody .yeast-conversion {
-  color: var(--arc-muted);
-}
-
-.arcane .recipeBody .recipeStepContent {
-  background: var(--arc-surface);
-  border-color: var(--arc-line);
-  color: var(--arc-text);
-  box-shadow: 0 16px 40px var(--arc-shadow);
-}
-
-.arcane .recipeBody .instructionText {
-  color: var(--arc-text);
-}
-
-.arcane .recipeBody .stepCounterCircle {
-  background: var(--arc-surface-strong);
-  border-color: var(--arc-accent);
-  color: var(--arc-accent);
-  box-shadow: 0 0 20px var(--arc-glow);
-}
-
-.arcane.recipePage header {
-  background: var(--arc-surface);
-  border-color: var(--arc-line);
-}
-
-.arcane.recipePage .theme-toggle {
-  color: var(--arc-text);
-}
-
-.arcane.recipePage .theme-toggle:hover {
-  background-color: var(--arc-line);
-}
-
-/* Local experiment: inline edit pills and section counters */
-
-.arcane .recipeBody .amount-input,
-.arcane .recipeBody .portions-input {
-  width: 68px;
-  min-width: 62px;
-  max-width: 78px;
-  padding: 3px 10px;
-  border: 1px solid var(--arc-accent-soft);
-  border-radius: 999px;
-  background: rgba(126, 240, 166, 0.1);
-  color: var(--arc-accent);
-  caret-color: var(--arc-accent);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  outline: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.arcane .recipeBody .amount-input:focus,
-.arcane .recipeBody .portions-input:focus {
-  border-color: var(--arc-accent);
-  background: var(--arc-surface-strong);
-  box-shadow: 0 0 0 3px var(--arc-glow);
-}
-
-/* Local experiment: seamless portions/amount edit transition */
 
 .arcane .recipeBody .portions-amount {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 68px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--arc-accent-soft);
-  border-radius: 999px;
-  background: rgba(126, 240, 166, 0.1);
-  box-shadow: inset 0 0 12px var(--arc-glow);
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.arcane .recipeBody .portions-amount:hover {
-  border-color: var(--arc-accent);
-  box-shadow:
-    inset 0 0 12px var(--arc-glow),
-    0 0 18px var(--arc-glow);
-}
-
-.arcane .recipeBody .clickable-portions {
-  width: 100%;
-  color: var(--arc-accent);
+  width: 56px;
+  height: 32px;
   font-size: 1rem;
-  font-weight: 800;
-  line-height: 1;
-  text-align: center;
 }
 
-.arcane .recipeBody .portions-input {
-  width: 68px;
-  min-width: 68px;
-  max-width: 78px;
-  height: 28px;
-  padding: 0 10px;
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.arcane .recipeBody .amount-input {
-  height: 24px;
-  padding: 0 8px;
+.arcane .recipeBody .ingredient-amount {
+  width: 80px;
+  min-width: 80px;
+  height: 26px;
   font-size: 0.82rem;
-  line-height: 1;
 }
 
-.arcane .recipeBody .ingredient-amount {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 64px;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid transparent;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
+.arcane .recipeBody .portions-amount:hover,
 .arcane .recipeBody .ingredient-amount:hover {
-  border-color: var(--arc-accent);
-  box-shadow: 0 0 14px var(--arc-glow);
+  border-color: var(--arc-accent-line);
 }
 
-.arcane .recipeBody .amount-input,
-.arcane .recipeBody .portions-input {
-  animation: inline-edit-in 0.16s ease-out;
-}
-
-@keyframes inline-edit-in {
-  from {
-    opacity: 0.6;
-    transform: scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arcane .recipeBody .amount-input,
-  .arcane .recipeBody .portions-input {
-    animation: none;
-  }
-}
-
-/* Local experiment: softer ingredient list rhythm */
-
-.arcane .recipeBody .portions-row {
-  border: 0;
-  margin-bottom: 16px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
-}
-
-.arcane .recipeBody .ingredient-item {
-  border-bottom: 0;
-  margin: 0 0 2px;
-  padding: 7px 10px;
-  border-radius: 10px;
-}
-
-.arcane .recipeBody .ingredient-item:hover {
-  background: var(--arc-line);
-}
-
-.arcane .recipeBody .ingredients-list h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 22px 0 7px;
-  padding: 0 2px;
-  color: var(--arc-muted);
-  font-family: inherit;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.arcane .recipeBody .ingredients-list h3::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--arc-accent);
-  box-shadow: 0 0 10px var(--arc-glow);
-}
-
-.arcane .recipeBody .ingredients-list h3::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--arc-line), transparent);
-  opacity: 0.8;
-}
-
-/* Local experiment: stable inline-edit wrappers */
-
-.arcane .recipeBody .ingredient-amount-and-name {
-  align-items: center;
-}
-
-.arcane .recipeBody .ingredient-amount {
-  width: 76px;
-  min-width: 76px;
-  max-width: 76px;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: rgba(126, 240, 166, 0.1);
-  color: var(--arc-accent);
-  box-shadow: inset 0 0 10px var(--arc-glow);
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.arcane .recipeBody .ingredient-amount:hover {
-  border-color: var(--arc-accent);
-  box-shadow: 0 0 16px var(--arc-glow);
-}
-
+.arcane .recipeBody .portions-amount:focus-within,
 .arcane .recipeBody .ingredient-amount:focus-within {
   border-color: var(--arc-accent);
-  background: var(--arc-surface-strong);
-  box-shadow: 0 0 0 3px var(--arc-glow);
+  background: var(--arc-surface);
 }
 
-.arcane .recipeBody .portions-amount {
-  width: 68px;
-  min-width: 68px;
-  max-width: 68px;
-  height: 28px;
-  padding: 0 10px;
-}
-
-.arcane .recipeBody .portions-amount:focus-within {
-  border-color: var(--arc-accent);
-  background: var(--arc-surface-strong);
-  box-shadow: 0 0 0 3px var(--arc-glow);
+.arcane .recipeBody .clickable-amount,
+.arcane .recipeBody .clickable-portions {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
 }
 
 .arcane .recipeBody .ingredient-amount .amount-input,
@@ -2300,563 +1204,451 @@ body:has(.arcane) {
   color: inherit;
   caret-color: var(--arc-accent);
   font: inherit;
-  font-weight: 800;
   line-height: 1;
   text-align: center;
   outline: none;
   box-shadow: none;
-  animation: none;
 }
 
-.arcane .recipeBody .clickable-amount,
-.arcane .recipeBody .clickable-portions {
-  width: 100%;
-  line-height: 1;
-  text-align: center;
+.arcane .recipeBody .ingredient-item {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition: background 0.15s ease;
 }
 
-/* Local experiment: quieter recipe page, fewer badges and glows */
-
-.arcane .recipeBody > .card > h2::after,
-.arcane .recipeBody .recipeSectionTitle::after {
-  content: none;
+.arcane .recipeBody .ingredient-item:hover {
+  background: var(--arc-surface-2);
 }
 
-.arcane .recipeBody .ingredients-list h3::before,
-.arcane .recipeBody .ingredients-list h3::after {
-  content: none;
-}
-
-.arcane .recipeHeroMeta {
+.arcane .recipeBody .ingredient-amount-and-name {
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+}
+
+.arcane .recipeBody .ingredient-name {
+  color: var(--arc-text);
+}
+
+.arcane .recipeBody .yeast-conversion {
   color: var(--arc-muted);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
+}
+
+.arcane .recipeBody .ingredients-list h3 {
+  margin: 20px 0 6px;
+  padding: 0 8px;
+  color: var(--arc-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.arcane .recipeMetaTime {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.arcane .recipeBody .recipeSteps {
+  margin-top: 0;
+}
+
+.arcane .recipeStep {
+  position: relative;
+  isolation: isolate;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+}
+
+.arcane .recipeStep:last-child {
+  padding-bottom: 0;
+}
+
+.arcane .stepCounter {
+  flex: 0 0 32px;
+  width: 32px;
+  padding-top: 14px;
+}
+
+.arcane .stepCounterCircle {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border: 1px solid var(--arc-accent-line);
+  border-radius: 50%;
+  background: var(--arc-surface);
   color: var(--arc-accent);
-}
-
-.arcane .recipeMetaCategory {
-  color: var(--arc-muted);
-}
-
-.arcane .recipeHeroMeta > span + span::before {
-  content: "·";
-  margin-right: 8px;
-  color: var(--arc-muted);
-  opacity: 0.45;
-}
-
-.arcane .recipeBody .portions-row {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 30px;
   box-shadow: none;
 }
 
-.arcane .recipeBody .ingredient-amount,
-.arcane .recipeBody .portions-amount {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.arcane .recipeBody .ingredient-amount:hover,
-.arcane .recipeBody .ingredient-amount:focus-within,
-.arcane .recipeBody .portions-amount:hover,
-.arcane .recipeBody .portions-amount:focus-within {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: inset 0 -1px 0 var(--arc-accent);
-}
-
-.arcane .recipeBody .stepCounterCircle {
-  background: transparent;
-  border-width: 1px;
-  border-color: var(--arc-line);
-  color: var(--arc-accent);
-  line-height: 28px;
-  box-shadow: none;
-}
-
-.arcane .recipeBody .recipeStep:not(:first-child) .stepCounterTopLine,
-.arcane .recipeBody .recipeStep:not(:last-child) .stepCounterBottomLine {
+.arcane .recipeStep:not(:first-child) .stepCounterTopLine,
+.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
+  left: 15px;
+  width: 2px;
   background: var(--arc-line);
 }
 
-.arcane.recipePage #logo img {
-  filter: drop-shadow(0 2px 8px var(--arc-shadow));
+.arcane .recipeStep:not(:first-child) .stepCounterTopLine {
+  height: 30px;
 }
 
-.arcane.recipePage #login button:hover,
-.arcane.recipePage #create-recipe button:hover {
-  box-shadow: none;
+.arcane .recipeStep:not(:last-child) .stepCounterBottomLine {
+  top: 46px;
+  height: auto;
 }
 
-/* Local experiment: badge system as compact keycap tags */
-
-.arcane .recipeHeroMeta {
-  gap: 6px;
-}
-
-.arcane .recipeHeroMeta > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
+.arcane .recipeStepContent {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 20px;
   border: 1px solid var(--arc-line);
-  border-radius: 4px;
-  background: rgba(126, 240, 166, 0.05);
-  color: var(--arc-muted);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.arcane .recipeMetaTime {
-  color: var(--arc-accent);
-}
-
-.arcane .recipeHeroMeta > span + span::before {
-  content: none;
-}
-
-.arcane .recipeBody .ingredient-amount,
-.arcane .recipeBody .portions-amount {
-  background: rgba(126, 240, 166, 0.06);
-  border: 1px solid transparent;
-  border-radius: 5px;
-  box-shadow: none;
-}
-
-.arcane .recipeBody .ingredient-amount:hover,
-.arcane .recipeBody .ingredient-amount:focus-within,
-.arcane .recipeBody .portions-amount:hover,
-.arcane .recipeBody .portions-amount:focus-within {
-  background: rgba(126, 240, 166, 0.1);
-  border-color: var(--arc-accent-soft);
-  box-shadow: none;
-}
-
-/* Local experiment: transparent ingredient rail */
-
-.arcane .recipeBody > .card {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  padding: 0;
-}
-
-.arcane .recipeBody .portions-row {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0 0 16px;
-}
-
-/* Local experiment: restore ingredient box and solid step counters */
-
-.arcane .recipeBody > .card {
+  border-radius: 16px;
   background: var(--arc-surface);
+  color: var(--arc-text);
+  box-shadow: var(--arc-shadow-sm);
+}
+
+.arcane .recipeStepContent > .image-carousel {
+  margin-bottom: 14px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.arcane .recipeStep .carousel-image {
+  width: 100%;
+  height: clamp(180px, 24vw, 300px);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.arcane .instructionText {
+  display: block;
+  max-width: 70ch;
+  margin: 0;
+  color: var(--arc-text);
+  font-family: var(--arc-serif);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+/* Legacy labels still used on recipe pages. */
+.arcane .recipeLabel {
+  border: 0;
+  background: var(--arc-accent-soft) !important;
+  color: var(--arc-accent) !important;
+  box-shadow: none;
+}
+
+.arcane .recipeLabel svg {
+  color: var(--arc-accent) !important;
+}
+
+/* ── Image carousel controls ── */
+
+.arcane .image-carousel-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 14, 10, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.arcane .image-carousel-btn:hover {
+  background: rgba(6, 14, 10, 0.75);
+}
+
+.arcane .image-carousel-dot {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.arcane .image-carousel-dot.active {
+  background: #fff;
+}
+
+/* ── Forms (login, registration) and legal pages ── */
+
+.arcane .content > form {
+  max-width: 440px;
+  margin: 8vh auto;
+  padding: 32px;
+  border: 1px solid var(--arc-line);
+  border-radius: 24px;
+  background: var(--arc-surface);
+  box-shadow: var(--arc-shadow);
+}
+
+.arcane .content > form .MuiOutlinedInput-root {
+  border-radius: var(--arc-radius-sm);
+}
+
+.arcane .content > form h3 {
+  margin-top: 0;
+  font-size: 1.9rem;
+}
+
+.arcane .content > .MuiAlert-root {
+  max-width: 440px;
+  margin: 20px auto 0;
+  border-radius: 14px;
+}
+
+.arcane .arcane-prose {
+  max-width: 860px;
+  margin: 40px auto 72px;
+  padding: clamp(24px, 4vw, 52px);
   border: 1px solid var(--arc-line);
   border-radius: 26px;
-  padding: 22px;
-  box-shadow: 0 20px 60px var(--arc-shadow);
-  backdrop-filter: blur(18px) saturate(140%);
+  background: var(--arc-surface);
+  box-shadow: var(--arc-shadow);
 }
 
-.arcane .recipeBody .stepCounterCircle {
-  background: var(--arc-bg);
-  border-color: var(--arc-line);
-  color: var(--arc-accent);
-  line-height: 28px;
-  box-shadow: none;
+.arcane .arcane-prose h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
 }
 
-/* Local experiment: ingredient list must share the outer card surface */
-
-.arcane .recipeBody .ingredients-list {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  backdrop-filter: none;
-  box-shadow: none;
+.arcane .arcane-prose h2 {
+  margin-top: 2.2rem;
+  font-size: 1.35rem;
 }
 
-/* Local experiment: align and size the portions label */
-
-.arcane .recipeBody .portions-amount-and-label {
-  align-items: center;
-}
-
-.arcane .recipeBody .portions-label-container {
-  display: flex;
-  align-items: center;
-  min-height: 28px;
-}
-
-.arcane .recipeBody .portions-label {
-  display: inline-flex;
-  align-items: center;
-  color: var(--arc-muted);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-/* Local experiment: recipe hero tags match gallery label pills */
-
-.arcane .recipeHeroMeta > span {
-  padding: 5px 10px;
-  border: 1px solid rgba(114, 217, 154, 0.2);
-  border-radius: 999px;
-  background: rgba(114, 217, 154, 0.12);
-  color: var(--arc-accent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-:root[data-theme="dark"] .arcane .recipeHeroMeta > span {
-  border-color: rgba(126, 240, 166, 0.18);
-  background: rgba(126, 240, 166, 0.1);
-}
-
-.arcane .recipeMetaCategory {
-  color: var(--arc-accent);
-}
-
-/* Local experiment: illustrated no-image gallery card */
-
-.arcane .recipe-card .missingImage {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--arc-line);
-  border-radius: 0;
-  background: #1b1e20;
-  color: var(--arc-accent);
-}
-
-/* Local experiment: blurred guardian backdrop for no-image cards */
-
-.arcane .recipe-card .missingImage::after {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  z-index: 0;
-  pointer-events: none;
-  background: url('/le-grand-gardien.png') center 38% / auto 46% no-repeat;
-  filter: blur(8px) saturate(0.95);
-  opacity: 0.6;
-  transform: scale(1.02);
-}
-
-/* Local experiment: gallery sort control blends into the theme */
-
-.arcane .sort-controls {
-  padding: 0 0 18px;
-}
-
-.arcane .sort-select .MuiOutlinedInput-root {
-  height: 40px;
-  padding: 0 36px 0 14px;
-  border-radius: 999px;
-  background: var(--arc-surface-strong) !important;
-  box-shadow: inset 0 0 0 1px var(--arc-line);
-}
-
-.arcane .sort-select .MuiOutlinedInput-root fieldset {
-  border-color: transparent !important;
-}
-
-.arcane .sort-select .MuiOutlinedInput-root:hover fieldset,
-.arcane .sort-select .MuiOutlinedInput-root.Mui-focused fieldset {
-  border-color: var(--arc-accent) !important;
-}
-
-.arcane .sort-select .MuiSelect-select {
-  display: flex;
-  align-items: center;
-  height: 40px;
-  padding: 0;
-  font-family: inherit;
-}
-
-.arcane .sort-select .MuiSelect-icon {
-  right: 14px;
-  color: var(--arc-accent);
-}
-
-.arcane .sort-value {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.arcane .arcane-prose p,
+.arcane .arcane-prose li {
   color: var(--arc-text);
-  font-size: 0.78rem;
-  font-weight: 700;
+  line-height: 1.75;
 }
 
-.arcane .sort-controls .MuiToggleButton-root {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--arc-line);
-  border-radius: 999px;
-  background: var(--arc-surface-strong);
-  color: var(--arc-accent);
-}
+/* ── Footer ── */
 
-.arcane .sort-controls .MuiToggleButton-root:hover {
-  background: var(--arc-line);
-}
-
-.arcane .sort-controls .MuiToggleButton-root svg {
-  font-size: 18px;
-}
-
-/* The menu is portaled outside .arcane, so use theme-aware literal colors. */
-
-.sort-menu-paper {
-  margin-top: 6px;
-  border: 1px solid rgba(31, 143, 95, 0.2);
-  border-radius: 12px;
-  background: #f7fbf7 !important;
-  color: #0e241a;
-  box-shadow: 0 18px 50px rgba(14, 36, 26, 0.18);
-}
-
-:root[data-theme="dark"] .sort-menu-paper {
-  border-color: rgba(126, 240, 166, 0.2);
-  background: #0f1f18 !important;
-  color: #e8f6ec;
-}
-
-.sort-menu-paper .MuiMenuItem-root {
-  color: inherit;
-  font-family: inherit;
+.arcane footer {
+  border-top: 1px solid var(--arc-line);
+  background: transparent;
+  color: var(--arc-muted);
   font-size: 0.82rem;
 }
 
-.sort-menu-paper .MuiMenuItem-root.Mui-selected {
-  background: rgba(31, 143, 95, 0.12);
+.arcane footer .link {
+  color: var(--arc-muted);
 }
 
-:root[data-theme="dark"] .sort-menu-paper .MuiMenuItem-root.Mui-selected {
-  background: rgba(126, 240, 166, 0.12);
+.arcane footer .link:hover {
+  color: var(--arc-accent);
+}
+
+/* ── Popovers rendered outside .arcane ── */
+
+.sort-menu-paper,
+.search-paper {
+  margin-top: 6px;
+  border: 1px solid var(--arc-line);
+  border-radius: 14px !important;
+  background: var(--arc-surface) !important;
+  color: var(--arc-text) !important;
+  box-shadow: var(--arc-shadow-lg) !important;
+}
+
+.sort-menu-paper .MuiMenuItem-root {
+  margin: 2px 6px;
+  border-radius: 8px;
+  color: inherit;
+  font-family: var(--arc-sans);
+  font-size: 0.88rem;
 }
 
 .sort-menu-paper .MuiMenuItem-root:hover {
-  background: rgba(31, 143, 95, 0.08);
+  background: var(--arc-surface-2);
 }
 
-:root[data-theme="dark"] .sort-menu-paper .MuiMenuItem-root:hover {
-  background: rgba(126, 240, 166, 0.08);
-}
-
-/* Local experiment: make the entire sort pill clickable */
-
-.arcane .sort-select .MuiOutlinedInput-root {
-  padding: 0;
-  cursor: pointer;
-}
-
-.arcane .sort-select .MuiSelect-select {
-  flex: 1 1 auto;
-  width: 100%;
-  height: 40px;
-  padding: 0 36px 0 14px;
-  cursor: pointer;
-}
-
-/* Local experiment: breathing room before the sort chevron */
-
-.arcane .sort-select .MuiSelect-select {
-  padding: 0 52px 0 14px;
-}
-
-.arcane .sort-select .MuiSelect-icon {
-  right: 14px;
-}
-
-/* Local experiment: full-width gallery filter bar */
-
-.arcane .filters {
-  width: 100%;
-  max-width: 100%;
-}
-
-/* Local experiment: filter chips and sort controls share one bar */
-
-.arcane .filters {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
-  overflow: visible;
-}
-
-.arcane .filter-list {
-  display: flex;
-  align-items: center;
-  flex: 1 1 auto;
-  min-width: 0;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.arcane .filter-list::-webkit-scrollbar {
-  display: none;
-}
-
-.arcane .filters .sort-controls {
-  padding: 0;
-  margin: 0;
-  flex-shrink: 0;
-}
-
-/* Local experiment: softer text gradient on placeholder cards */
-
-.arcane .recipe-card-placeholder .recipe-card-body,
-.arcane .recipe-card-placeholder:hover .recipe-card-body {
-  background: linear-gradient(
-    180deg,
-    rgba(4, 11, 8, 0) 0%,
-    rgba(4, 11, 8, 0.03) 20%,
-    rgba(4, 11, 8, 0.16) 42%,
-    rgba(4, 11, 8, 0.42) 64%,
-    rgba(4, 11, 8, 0.78) 100%
-  );
-}
-
-/* Local experiment: no colored glows in dark mode */
-
-:root[data-theme="dark"] .arcane {
-  --arc-glow: transparent;
-}
-
-:root[data-theme="dark"] .arcane header::after {
-  box-shadow: none;
-}
-
-/* Local experiment: styled recipe search results */
-
-.search-paper {
-  margin-top: 6px;
-  border: 1px solid rgba(31, 143, 95, 0.18);
-  border-radius: 14px;
-  background: #f7fbf7 !important;
-  box-shadow: 0 18px 50px rgba(14, 36, 26, 0.18) !important;
-  color: #0e241a;
-}
-
-:root[data-theme="dark"] .search-paper {
-  border-color: rgba(126, 240, 166, 0.2);
-  background: #0f1f18 !important;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45) !important;
-  color: #e8f6ec;
+.sort-menu-paper .MuiMenuItem-root.Mui-selected,
+.sort-menu-paper .MuiMenuItem-root.Mui-selected:hover {
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
+  font-weight: 600;
 }
 
 .search-paper .MuiAutocomplete-listbox {
-  padding: 6px;
   max-height: 320px;
+  padding: 6px;
 }
 
 .search-paper .MuiAutocomplete-option {
   margin: 2px 0;
-  padding: 2px 4px;
-  border-radius: 10px;
-  background: transparent;
+  padding: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
   color: inherit;
-}
-
-.search-paper .MuiAutocomplete-option:hover,
-.search-paper .MuiAutocomplete-option[aria-selected="true"],
-.search-paper .MuiAutocomplete-option.Mui-focused {
-  background: transparent;
 }
 
 .search-paper .search-result {
   display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 11px;
+  padding: 9px 12px;
   border-radius: 8px;
   color: inherit;
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: background 0.18s ease, color 0.18s ease;
+  font-family: var(--arc-sans);
+  font-size: 0.9rem;
+  font-weight: 550;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .search-paper .MuiAutocomplete-option:hover .search-result,
 .search-paper .MuiAutocomplete-option.Mui-focused .search-result,
 .search-paper .MuiAutocomplete-option[aria-selected="true"] .search-result {
-  background: rgba(31, 143, 95, 0.1);
-  color: #1f8f5f;
-}
-
-:root[data-theme="dark"] .search-paper .MuiAutocomplete-option:hover .search-result,
-:root[data-theme="dark"] .search-paper .MuiAutocomplete-option.Mui-focused .search-result,
-:root[data-theme="dark"] .search-paper .MuiAutocomplete-option[aria-selected="true"] .search-result {
-  background: rgba(126, 240, 166, 0.1);
-  color: #7ef0a6;
+  background: var(--arc-accent-soft);
+  color: var(--arc-accent);
 }
 
 .search-paper .MuiAutocomplete-noOptions,
 .search-paper .MuiAutocomplete-loading {
   padding: 12px;
-  color: #6b7c72;
-  font-size: 0.8rem;
+  color: var(--arc-muted);
+  font-family: var(--arc-sans);
+  font-size: 0.86rem;
 }
 
-:root[data-theme="dark"] .search-paper .MuiAutocomplete-noOptions,
-:root[data-theme="dark"] .search-paper .MuiAutocomplete-loading {
-  color: #8ca99a;
+/* ── Responsive ── */
+
+@media screen and (max-width: 1200px) {
+  .arcane header {
+    width: calc(100% - 48px);
+    gap: 16px;
+  }
+
+  .arcane .content {
+    padding: 24px 24px 64px;
+  }
 }
 
-/* Local experiment: extra gap before the sort chevron */
+@media screen and (max-width: 900px) {
+  .arcane .recipeHero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
 
-.arcane .sort-select .MuiSelect-select {
-  padding-right: 60px;
+  .arcane .recipeHeroMedia,
+  .arcane .recipeHeroMedia .carousel-image {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .arcane .recipeHeroInfo {
+    padding: 24px;
+  }
+
+  .arcane .recipeBody {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .arcane .recipeBody > .card {
+    position: static;
+  }
 }
 
-/* Local experiment: chevron is part of the select content */
+@media screen and (max-width: 700px) {
+  /* Two rows: logo and actions, then a full-width search. */
+  .arcane header {
+    position: sticky;
+    top: 8px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    width: calc(100% - 24px);
+    margin: 8px auto 0;
+    padding: 8px 8px 10px 14px;
+    border-radius: 16px;
+  }
 
-.arcane .sort-value {
-  gap: 14px;
+  .arcane #logo a {
+    width: 85px;
+    height: 34px;
+  }
+
+  .arcane .header-buttons {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .arcane .search-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+  }
+
+  .arcane .content {
+    padding: 18px 12px 56px;
+  }
+
+  /* Chips scroll in their own row; sorting sits below them. */
+  .arcane .filters {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .arcane .filter-list {
+    flex-basis: 100%;
+    margin-right: -12px;
+  }
+
+  .arcane #recipes {
+    gap: 16px;
+  }
+
+  .arcane .recipe-card,
+  .arcane .recipe-card img,
+  .arcane .recipe-card .missingImage {
+    min-height: 320px;
+  }
+
+  .arcane .recipe-card .recipe-card-body {
+    padding: 80px 16px 16px;
+  }
+
+  .arcane .recipeHero {
+    border-radius: 20px;
+  }
+
+  .arcane .recipeHeroMedia,
+  .arcane .recipeHeroMedia .carousel-image {
+    height: 260px;
+    min-height: 260px;
+  }
+
+  .arcane .recipeHeroInfo {
+    padding: 20px;
+  }
+
+  .arcane .recipeBody > .card {
+    padding: 18px;
+  }
+
+  .arcane .recipeStep {
+    gap: 10px;
+  }
+
+  .arcane .recipeStepContent {
+    padding: 14px 16px;
+  }
+
+  .arcane .content > form {
+    margin: 4vh auto;
+    padding: 24px;
+  }
 }
 
-.arcane .sort-chevron {
-  flex-shrink: 0;
-  color: var(--arc-accent);
-  font-size: 18px;
-}
+@media (prefers-reduced-motion: reduce) {
+  .arcane .recipe-card,
+  .arcane .recipe-card img,
+  .arcane .recipe-card .missingImage::after {
+    transition: none;
+  }
 
-.arcane .sort-select .MuiSelect-select {
-  padding: 0 14px;
-}
-
-.arcane .sort-select .MuiSelect-icon {
-  display: none;
-}
-
-/* Local experiment: balance the sort chevron spacing */
-
-.arcane .sort-value {
-  gap: 10px;
-}
-
-.arcane .sort-select .MuiSelect-select {
-  padding: 0 8px 0 14px;
+  .arcane .recipe-card:hover,
+  .arcane .recipe-card:hover img {
+    transform: none;
+  }
 }
