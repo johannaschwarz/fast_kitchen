@@ -1,5 +1,5 @@
 import { CircularProgress, Stack } from '@mui/material';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { API_BASE } from './Config';
 import Footer from './Footer.jsx';
 import './Gate.css';
@@ -16,12 +16,17 @@ const FAILED_ATTEMPT_MESSAGES = [
 const RATE_LIMIT_MESSAGE = 'Jetzt reicht’s. Le Grand Guardien hat die Abmahnung bereits unterschrieben. Bitte versuche es später noch einmal.';
 const CONNECTION_ERROR_MESSAGE = 'Le Grand Guardien schaut verwirrt. Das Portal antwortet gerade nicht. Bitte versuche es später erneut.';
 
+const reducedMotionQuery = () => window.matchMedia('(prefers-reduced-motion: reduce)');
+const prefersReducedMotion = () => reducedMotionQuery().matches;
+const subscribeReducedMotion = (listener) => {
+    reducedMotionQuery().addEventListener('change', listener);
+    return () => reducedMotionQuery().removeEventListener('change', listener);
+};
+
 function TypedPrompt({ text, reserveText = text }) {
-    const [reducedMotion] = useState(() => (
-        typeof window !== 'undefined'
-        && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ));
-    const [visibleText, setVisibleText] = useState(reducedMotion ? text : '');
+    // false on the server and while hydrating, so the HTML matches.
+    const reducedMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
+    const [visibleText, setVisibleText] = useState('');
 
     useEffect(() => {
         if (reducedMotion) {
@@ -45,7 +50,7 @@ function TypedPrompt({ text, reserveText = text }) {
         <p className="gate-prompt">
             <span className="gate-prompt-placeholder" aria-hidden="true">{reserveText}</span>
             <span className="gate-prompt-typed" aria-hidden="true">
-                {visibleText}
+                {reducedMotion ? text : visibleText}
             </span>
             <span className="sr-only">{text}</span>
         </p>

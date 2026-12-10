@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "rm -rf dist && vite build --outDir dist/client && vite build --ssr src/entry-server.jsx --outDir dist/server && cp server/server.mjs dist/server/",
+    "start": "node dist/server/server.mjs",
     "lint": "eslint .",
     "test": "node --test src/*.test.js",
     "preview": "vite preview"

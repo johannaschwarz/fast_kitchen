@@ -14,7 +14,7 @@ import { API_BASE, gateFetch, gateImageUrl } from './Config';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
 import './Recipe.css';
-import { AuthContext } from './contexts.js';
+import { AuthContext, InitialDataContext } from './contexts.js';
 import { getYeastConversion } from './yeastConversion.js';
 import { unitLabels } from './recipeDisplayLabels.js';
 
@@ -477,9 +477,15 @@ function DeleteAlertDialog({ recipe_id, token }) {
 
 function RecipePage() {
     const { recipeId } = useParams();
-    const [recipe, setRecipe] = useState(null);
+    const initialData = useContext(InitialDataContext);
+    const [recipe, setRecipe] = useState(() => (
+        String(initialData.recipe?.id_) === recipeId ? initialData.recipe : null
+    ));
 
     useEffect(() => {
+        if (recipe !== null && String(recipe.id_) === recipeId) {
+            return;
+        }
         gateFetch(API_BASE + 'recipe/specific/' + recipeId)
             .then((response) => {
                 if (!response.ok) {
@@ -488,7 +494,6 @@ function RecipePage() {
                 return response.json()
             })
             .then((data) => {
-                console.log(data)
                 setRecipe(data)
                 document.title = "FlotteKüche - " + data.title + " Rezept";
             })
@@ -496,7 +501,7 @@ function RecipePage() {
                 console.log(err.message)
                 window.location.href = '/';
             });
-    }, [recipeId]);
+    }, [recipeId, recipe]);
 
     return (
         <div className="recipePage main arcane">

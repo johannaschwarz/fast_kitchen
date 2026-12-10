@@ -1,40 +1,38 @@
 // Recipes.js
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { ThreeDots } from 'react-loader-spinner';
 import { Link } from "react-router-dom";
 import { API_BASE, gateFetch } from './Config';
 import RecipeCard from './RecipeCard';
+import { InitialDataContext } from './contexts.js';
+import { recipeListPath } from './recipeListParams.js';
 import './Recipes.css';
 
 function Recipes({ filters, search, sortByOption, sortOrder }) {
-    const [result, setResult] = useState({ key: null, recipes: null });
-    const queryKey = JSON.stringify([filters, search, sortByOption, sortOrder]);
-    const recipes = result.key === queryKey ? result.recipes : null;
+    const path = recipeListPath({ filters, search, sortByOption, sortOrder });
+    const initialData = useContext(InitialDataContext);
+    const [result, setResult] = useState(() => (
+        initialData.recipes?.path === path ? initialData.recipes : { path: null, recipes: null }
+    ));
+    const recipes = result.path === path ? result.recipes : null;
 
     useEffect(() => {
+        if (result.path === path) {
+            return;
+        }
         let ignore = false;
-        const params = new URLSearchParams();
-        params.append("sort_by", sortByOption);
-        params.append("sort_order", sortOrder);
-        const filtered = (filters != null && filters.length > 0) || (search != null && search.length > 0);
-        if (filters != null && filters.length > 0) {
-            filters.forEach((filter) => params.append("categories", filter));
-        }
-        if (search != null && search.length > 0) {
-            params.append("search", search);
-        }
 
-        gateFetch(API_BASE + (filtered ? 'recipe/filtered?' : 'recipe/all?') + params)
+        gateFetch(API_BASE + path)
             .then((response) => response.json())
             .then((data) => {
-                if (!ignore) setResult({ key: queryKey, recipes: data });
+                if (!ignore) setResult({ path, recipes: data });
             })
             .catch((error) => {
                 if (!ignore) console.error('Error fetching recipes:', error);
             });
 
         return () => { ignore = true; };
-    }, [filters, search, sortByOption, sortOrder, queryKey]);
+    }, [path, result.path]);
 
     return (
         <div>
