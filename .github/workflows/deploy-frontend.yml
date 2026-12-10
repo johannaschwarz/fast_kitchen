@@ -29,16 +29,20 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build
+    env:
+      SSH_AUTH_SOCK: /tmp/ssh_agent.sock
     steps:
       - name: Download production build artifact
         uses: actions/download-artifact@v8
         with:
           name: production-build
-      - name: 🚀 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.CORUSCANT }}
-          username: ${{ secrets.YODA }}
-          password: ${{ secrets.YODAS_SPELL }}
-          protocol: ftp
-          port: 21
+          path: dist
+      - name: 🪄 Setup ssh
+        run: |
+          mkdir -p ~/.ssh/
+          ssh-keyscan -H ${{ secrets.TATOOINE }} >> ~/.ssh/known_hosts
+          ssh-agent -a $SSH_AUTH_SOCK > /dev/null
+          ssh-add - <<< "${{ secrets.SITH_SPELL }}"
+      - name: 🚀 Deploy
+        run: |
+          tar -C dist -czf - . | ssh -T ${{ secrets.JEDI_NAME }}@${{ secrets.TATOOINE }} deploy-frontend
