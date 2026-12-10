@@ -345,21 +345,22 @@ footer .link {
 }
 
 :root[data-theme="dark"] {
-  --arc-bg: #0b1510;
-  --arc-surface: #13211a;
-  --arc-surface-2: #182a20;
-  --arc-header: rgba(19, 33, 26, 0.84);
-  --arc-text: #e5f1e9;
-  --arc-muted: #93ab9c;
-  --arc-accent: #6fd99b;
-  --arc-accent-hover: #8fe6b2;
-  --arc-on-accent: #07140d;
-  --arc-accent-soft: rgba(111, 217, 155, 0.12);
-  --arc-accent-line: rgba(111, 217, 155, 0.3);
-  --arc-line: rgba(229, 241, 233, 0.09);
-  --arc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --arc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.3);
-  --arc-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
+  /* Neutral warm charcoal; green is only the accent. */
+  --arc-bg: #151614;
+  --arc-surface: #1e201d;
+  --arc-surface-2: #262925;
+  --arc-header: rgba(30, 32, 29, 0.86);
+  --arc-text: #ecebe5;
+  --arc-muted: #a2a59c;
+  --arc-accent: #94c9a3;
+  --arc-accent-hover: #acd8b8;
+  --arc-on-accent: #121a14;
+  --arc-accent-soft: rgba(148, 201, 163, 0.12);
+  --arc-accent-line: rgba(148, 201, 163, 0.3);
+  --arc-line: rgba(236, 235, 229, 0.08);
+  --arc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --arc-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --arc-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.5);
 }
 
 /* ── Page ── */
@@ -906,31 +907,40 @@ body:has(.arcane) {
   font-weight: 600;
 }
 
-/* Recipes without a photo: the guardian keeps watch on a deep green tile. */
+/* Recipes without a photo: the guardian hides behind a soft blur, a small
+   easter egg for anyone who looks closely. */
 .arcane .recipe-card .missingImage {
   position: relative;
   display: block;
   overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 50% 25%, #2f5a43 0%, #1c3a2b 55%, #10241a 100%);
+  background: #1b1e20;
 }
 
 .arcane .recipe-card .missingImage::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url('/le-grand-gardien.png') center 30% / auto 52% no-repeat;
-  opacity: 0.92;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  inset: -8%;
+  pointer-events: none;
+  background: url('/le-grand-gardien.png') center 38% / auto 46% no-repeat;
+  filter: blur(8px) saturate(0.95);
+  opacity: 0.6;
+  transform: scale(1.02);
   transition: transform 0.5s ease;
 }
 
 .arcane .recipe-card-placeholder:hover .missingImage::after {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .arcane .recipe-card-placeholder .recipe-card-body {
-  background: linear-gradient(180deg, rgba(6, 14, 10, 0) 0%, rgba(6, 14, 10, 0.45) 55%, rgba(6, 14, 10, 0.7) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 11, 8, 0) 0%,
+    rgba(4, 11, 8, 0.03) 20%,
+    rgba(4, 11, 8, 0.16) 42%,
+    rgba(4, 11, 8, 0.42) 64%,
+    rgba(4, 11, 8, 0.78) 100%
+  );
 }
 
 /* ── Recipe page: hero ── */
@@ -941,8 +951,10 @@ body:has(.arcane) {
 
 .arcane .recipeHero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.6fr);
-  min-height: 400px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+  /* The text sets the height; the photo only fills it, so portrait photos
+     can't stretch the hero and long titles grow it instead of being cut. */
+  min-height: clamp(340px, 52vh, 480px);
   margin-bottom: 28px;
   overflow: hidden;
   border: 1px solid var(--arc-line);
@@ -963,9 +975,13 @@ body:has(.arcane) {
 
 .arcane .recipeHeroMedia {
   position: relative;
-  min-height: 400px;
   overflow: hidden;
   background: var(--arc-surface-2);
+}
+
+.arcane .recipeHeroMedia > .image-carousel {
+  position: absolute;
+  inset: 0;
 }
 
 .arcane .recipeHeroMedia .image-carousel,
@@ -982,8 +998,8 @@ body:has(.arcane) {
 }
 
 .arcane .recipeHeroMedia .carousel-image {
+  width: 100%;
   height: 100%;
-  min-height: 400px;
   border-radius: 0;
   object-fit: cover;
 }
@@ -1017,11 +1033,17 @@ body:has(.arcane) {
   text-transform: uppercase;
 }
 
+.arcane .recipeHeroInfo {
+  min-width: 0;
+}
+
 .arcane .recipeHeroInfo h2 {
   margin: 0;
-  font-size: clamp(2rem, 3.2vw, 3.1rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  /* Only breaks a word that would not fit on a line by itself. */
+  overflow-wrap: break-word;
 }
 
 .arcane .recipeHeroMeta {
@@ -1111,7 +1133,7 @@ body:has(.arcane) {
   justify-content: flex-start;
   gap: 10px;
   margin: 0 0 12px;
-  padding: 0 0 16px;
+  padding: 0 8px 16px;
   border-bottom: 1px solid var(--arc-line);
 }
 
@@ -1125,7 +1147,7 @@ body:has(.arcane) {
   align-items: center;
   justify-content: flex-start;
   width: auto;
-  gap: 10px;
+  gap: 12px;
 }
 
 .arcane .recipeBody .portions-label-container {
@@ -1134,8 +1156,8 @@ body:has(.arcane) {
 }
 
 .arcane .recipeBody .portions-label {
-  color: var(--arc-muted);
-  font-size: 0.9rem;
+  color: var(--arc-text);
+  font-size: inherit;
   font-weight: 500;
 }
 
@@ -1158,12 +1180,7 @@ body:has(.arcane) {
   transition: border-color 0.18s ease, background 0.18s ease;
 }
 
-.arcane .recipeBody .portions-amount {
-  width: 56px;
-  height: 32px;
-  font-size: 1rem;
-}
-
+.arcane .recipeBody .portions-amount,
 .arcane .recipeBody .ingredient-amount {
   width: 80px;
   min-width: 80px;
@@ -1527,10 +1544,8 @@ body:has(.arcane) {
     min-height: 0;
   }
 
-  .arcane .recipeHeroMedia,
-  .arcane .recipeHeroMedia .carousel-image {
-    height: 300px;
-    min-height: 300px;
+  .arcane .recipeHeroMedia {
+    height: clamp(240px, 45vw, 340px);
   }
 
   .arcane .recipeHeroInfo {
@@ -1612,11 +1627,6 @@ body:has(.arcane) {
     border-radius: 20px;
   }
 
-  .arcane .recipeHeroMedia,
-  .arcane .recipeHeroMedia .carousel-image {
-    height: 260px;
-    min-height: 260px;
-  }
 
   .arcane .recipeHeroInfo {
     padding: 20px;
