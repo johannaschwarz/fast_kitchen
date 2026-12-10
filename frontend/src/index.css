@@ -1666,3 +1666,14 @@ body:has(.arcane) {
     transform: none;
   }
 }
+
+/* iOS Safari zooms into any focused field whose text is under 16px. On touch
+   screens, keep text fields at 16px or more (1em: never smaller than the
+   text around them). */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
