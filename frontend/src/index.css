@@ -921,11 +921,15 @@ body:has(.arcane) {
   position: absolute;
   inset: -8%;
   pointer-events: none;
-  background: url('/le-grand-gardien.png') center 40% / auto 75% no-repeat;
+  background: url('/le-grand-gardien.png') center 62% / auto 88% no-repeat;
   filter: blur(24px) saturate(0.95);
   opacity: 0.6;
   transform: scale(1.02);
   transition: transform 0.5s ease;
+}
+
+.arcane .recipe-card .missingImage-furious::after {
+  background-image: url('/le-grand-gardien-furieux.png');
 }
 
 .arcane .recipe-card-placeholder:hover .missingImage::after {
