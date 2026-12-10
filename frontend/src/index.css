@@ -922,7 +922,7 @@ body:has(.arcane) {
   inset: -8%;
   pointer-events: none;
   background: url('/le-grand-gardien.png') center 38% / auto 46% no-repeat;
-  filter: blur(8px) saturate(0.95);
+  filter: blur(14px) saturate(0.95);
   opacity: 0.6;
   transform: scale(1.02);
   transition: transform 0.5s ease;
