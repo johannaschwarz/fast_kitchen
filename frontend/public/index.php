@@ -3,7 +3,7 @@
  * Pre-rendering entry point for FastKitchen.
  */
 
-const API_BASE = 'https://api.flottekueche.de/';
+const API_BASE = 'https://flottekueche.de/api/';
 
 $html = file_get_contents(__DIR__ . '/index.html');
 

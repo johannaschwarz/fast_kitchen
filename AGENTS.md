@@ -17,7 +17,7 @@
 - Reuse an existing compatible Python virtual environment for backend commands and dependencies. Use its Python to run `-m pip install -r backend/requirements.txt` from the repo root when dependencies are missing; create a new environment only if none is usable.
 - Connect the local backend to the remote database using config in `backend/assets/`. These files are excluded from Git by `.gitignore`; do not substitute a local database or force-add these files.
 - Temporarily set `API_BASE` in `frontend/src/Config.js` to `http://localhost:8000/` so the frontend uses the local backend. This file is tracked by Git, so explicitly exclude this local URL change from commits.
-- Never commit or push local testing overrides or credentials. Check staged changes before committing and keep the committed frontend API URL pointing to `https://api.flottekueche.de/`.
+- Never commit or push local testing overrides or credentials. Check staged changes before committing and keep the committed frontend API URL pointing to `https://flottekueche.de/api/`.
 
 ## Validation
 - For frontend changes, run `npm test` and `npm run build` from `frontend/`
