@@ -72,6 +72,12 @@
     width: 100%;
 }
 
+/* Recipe texts can hold links or long words without spaces; break them
+   anywhere rather than letting them run out of their box. */
+.recipePage .content {
+    overflow-wrap: anywhere;
+}
+
 .recipeDescription {
     margin: 0;
     padding: 16px;
